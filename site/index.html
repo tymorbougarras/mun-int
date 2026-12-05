@@ -153,6 +153,9 @@ section{position:relative}
 .nm-poster span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7a5a50;font-weight:600}
 .nm-info{display:flex;flex-direction:column;padding:6px 6px 4px 0}
 .nm-info .chip{align-self:flex-start}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--lilac)}
+.nm-p{font-size:15px;color:var(--soft);margin-top:12px;line-height:1.55}
+.nextmun.idle .nm-poster img{opacity:.3}
 .nm-k{margin-top:14px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lilac)}
 .nm-t{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase;margin-top:6px}
 .nm-t .it{display:block;text-transform:none;font-size:26px;color:var(--lilac);margin-top:2px}
@@ -373,7 +376,7 @@ section{position:relative}
 </style>
 <style id="mq">
 @media (max-width:960px){.hero .grid{grid-template-columns:1fr}.ident{order:-1}.nextmun{max-width:460px}}
-@media (max-width:620px){.nextmun{grid-template-columns:1fr}.nm-poster{width:min(100%,300px);justify-self:center}}
+@media (max-width:620px){.nextmun{grid-template-columns:1fr}.nextmun.idle .nm-poster{display:none}.nm-poster{width:min(100%,300px);justify-self:center}}
 @media (max-width:1180px){.links a{padding:8px 9px;font-size:14px}.nav{gap:10px}.nav .btn{padding:10px 14px}}
 @media (max-width:960px){
   .nav{flex-wrap:wrap;border-radius:26px;row-gap:8px}.nav .lang{margin-left:auto}
@@ -443,20 +446,19 @@ body.pc .pcbtn{display:inline-flex}
   <div class="blob" style="width:480px;height:480px;background:#5c1b84;right:-140px;top:-60px"></div>
   <svg class="curves" viewBox="0 0 1440 900" preserveAspectRatio="none"><path d="M-40,860 C140,800 260,930 470,890 C620,862 640,820 760,840 C880,858 900,900 1010,920"/><path class="r" d="M1480,90 C1360,150 1420,300 1290,330 C1180,356 1140,260 1050,300"/><path d="M1490,640 C1400,700 1450,820 1360,880"/></svg>
   <div class="wrap grid">
-    <aside class="nextmun rise d2">
-      <div class="nm-poster"><img src="img/logo_munint.png" alt=""><b><span class="fr">Affiche à fournir</span><span class="en">Poster to come</span></b><span>A4 · <span class="fr">jamais recadrée</span><span class="en">never cropped</span></span></div>
+    <aside class="nextmun idle rise d2">
+      <div class="nm-poster"><img src="img/logo_munint.png" alt=""><b><span class="fr">Prochaine affiche</span><span class="en">Next poster</span></b><span><span class="fr">Bientôt</span><span class="en">Coming soon</span></span></div>
       <div class="nm-info">
-        <span class="chip"><span class="pulse"></span><span class="fr">Prochain MUN</span><span class="en">Next MUN</span></span>
-        <small class="nm-k"><span class="fr">Procès historique</span><span class="en">Historical trial</span></small>
-        <h3 class="nm-t"><span class="fr">Le procès de</span><span class="en">The trial of</span> <span class="it">Harry Truman</span></h3>
+        <span class="chip"><span class="dot"></span><span class="fr">Entre deux séances</span><span class="en">Between sessions</span></span>
+        <small class="nm-k"><span class="fr">Prochaine simulation</span><span class="en">Next simulation</span></small>
+        <h3 class="nm-t"><span class="fr">Bientôt</span><span class="en">Coming</span> <span class="it"><span class="fr">annoncée.</span><span class="en">soon.</span></span></h3>
+        <p class="nm-p"><span class="fr">Le bureau prépare la suite. Les dates sont annoncées en premier sur WhatsApp et Instagram.</span><span class="en">The board is preparing what comes next. Dates are announced first on WhatsApp and Instagram.</span></p>
         <div class="nm-rows">
-          <div><small><span class="fr">Date</span><span class="en">Date</span></small><span><span class="fr">Jeu. 19 nov.</span><span class="en">Thu. 19 Nov</span></span></div>
-          <div><small><span class="fr">Heure</span><span class="en">Time</span></small><span class="todo"><span class="fr">À fournir</span><span class="en">To come</span></span></div>
-          <div><small><span class="fr">Comité</span><span class="en">Committee</span></small><span class="todo"><span class="fr">À fournir</span><span class="en">To come</span></span></div>
-          <div><small><span class="fr">Lieu</span><span class="en">Venue</span></small><span>Instagram</span></div>
+          <div><small><span class="fr">Dernière séance</span><span class="en">Last session</span></small><span><span class="fr">Procès Truman · 19 nov.</span><span class="en">Truman trial · 19 Nov</span></span></div>
+          <div><small><span class="fr">Déjà organisées</span><span class="en">Already held</span></small><span><span class="fr">3 simulations</span><span class="en">3 simulations</span></span></div>
         </div>
-        <div class="count"><div><b id="cd-d">6</b><span><span class="fr">jours</span><span class="en">days</span></span></div><div><b id="cd-h">00</b><span><span class="fr">h</span><span class="en">h</span></span></div><div><b id="cd-m">00</b><span>min</span></div></div>
-        <a class="btn" href="#simulations" style="width:100%;margin-top:14px"><span class="fr">S’inscrire</span><span class="en">Sign up</span> <span class="ar">→</span></a>
+        <a class="btn" href="#rejoindre" style="width:100%;margin-top:18px"><span class="fr">Être prévenu</span><span class="en">Get notified</span> <span class="ar">→</span></a>
+        <a class="btn ghost" href="#simulations" style="width:100%;margin-top:10px"><span class="fr">Voir nos simulations</span><span class="en">See our simulations</span></a>
       </div>
     </aside>
     <div class="ident">
@@ -502,7 +504,7 @@ body.pc .pcbtn{display:inline-flex}
     <div><small><span class="fr">Printemps 2026</span><span class="en">Spring 2026</span></small><h4><span class="fr">La communauté grandit</span><span class="en">The community grows</span></h4><p><span class="fr">65 membres sur WhatsApp et un débat de 1h30 à 20 sur le trafic d’armes illégales.</span><span class="en">65 members on WhatsApp and a 1.5-hour debate with 20 members on illegal arms trafficking.</span></p></div>
     <div><small><span class="fr">Sept. 2026</span><span class="en">Sept. 2026</span></small><h4><span class="fr">Deuxième rentrée</span><span class="en">Second year</span></h4><p><span class="fr">Nouvelle campagne d’inscriptions pour 2026-2027.</span><span class="en">A new sign-up campaign for 2026–2027.</span></p></div>
     <div><small><span class="fr">14 oct. 2026</span><span class="en">14 Oct. 2026</span></small><h4><span class="fr">Crise de Cuba</span><span class="en">Cuban crisis</span></h4><p><span class="fr">Première simulation de l’année, 25 délégations au Conseil de sécurité.</span><span class="en">First simulation of the year, 25 delegations at the Security Council.</span></p></div>
-    <div class="now"><small><span class="fr">19 nov. 2026</span><span class="en">19 Nov. 2026</span></small><h4><span class="fr">Procès Truman</span><span class="en">Truman trial</span></h4><p><span class="fr">Notre premier procès historique. Inscriptions ouvertes.</span><span class="en">Our first historical trial. Sign-ups are open.</span></p></div>
+    <div class="now"><small><span class="fr">19 nov. 2026</span><span class="en">19 Nov. 2026</span></small><h4><span class="fr">Procès Truman</span><span class="en">Truman trial</span></h4><p><span class="fr">Notre premier procès historique, sur la décision d’Hiroshima.</span><span class="en">Our first historical trial, on the Hiroshima decision.</span></p></div>
   </div>
   <div class="mission paper">
     <div class="seal"><img src="img/logo_munint_white.png" alt=""></div>
@@ -563,10 +565,21 @@ body.pc .pcbtn{display:inline-flex}
   <div class="wrap grid">
     <div><span class="eyebrow rise"><span class="fr">Simulations</span><span class="en">Simulations</span></span>
       <h1 class="rise d1"><span class="disp"><span class="fr">Nos</span><span class="en">Our</span></span><span class="it"><span class="fr">simulations.</span><span class="en">simulations.</span></span></h1>
-      <p class="lead rise d2"><span class="fr">Chaque simulation a son comité, son époque et son affiche. Voici celles que nous avons vécues, et celle qui arrive.</span><span class="en">Each simulation has its own committee, era and poster. Here are the ones we’ve done, and the one coming up.</span></p></div>
+      <p class="lead rise d2"><span class="fr">Chaque simulation a son comité, son époque et son affiche. Voici celles que nous avons vécues. La prochaine sera annoncée sur WhatsApp et Instagram.</span><span class="en">Each simulation has its own committee, era and poster. Here are the ones we’ve done. The next one will be announced on WhatsApp and Instagram.</span></p></div>
   </div>
 </section>
-<section class="sec" style="padding-top:60px"><div class="wrap">
+<section class="sec" style="padding-top:60px;padding-bottom:20px"><div class="wrap upcoming">
+  <div><span class="tag"><span class="fr">Simulation n° 03 · Procès historique</span><span class="en">Simulation no. 03 · Historical trial</span></span>
+    <h2 class="h2 disp" style="margin-top:16px"><span class="fr">Le procès de</span><span class="en">The trial of</span> <span class="it">Harry Truman.</span></h2>
+    <p class="lead" style="margin-top:14px"><span class="fr">Hiroshima et Nagasaki, août 1945. Pour la première fois, MUN’int est passé au format procès historique, pour rejuger la décision de larguer la bombe atomique.</span><span class="en">Hiroshima and Nagasaki, August 1945. For the first time, MUN’int switched to a historical trial format, to put the decision to drop the atomic bomb back on trial.</span></p>
+    <div class="facts">
+      <div class="info"><small><span class="fr">Date</span><span class="en">Date</span></small><strong><span class="fr">Jeu. 19 nov. 2026</span><span class="en">Thu. 19 Nov 2026</span></strong></div>
+      <div class="info"><small><span class="fr">Format</span><span class="en">Format</span></small><strong><span class="fr">Procès historique</span><span class="en">Historical trial</span></strong></div>
+      <div class="info"><small><span class="fr">Époque</span><span class="en">Era</span></small><strong>1945</strong></div>
+    </div></div>
+  <div class="sheet"><img class="lg" src="img/logo_munint.png" alt=""><h4><span class="fr">Procès historique</span><span class="en">Historical trial</span></h4><p>Hiroshima · Nagasaki · 1945</p></div>
+</div></section>
+<section class="sec" style="padding-top:80px"><div class="wrap">
   <div class="fiche">
     <div class="pw"><img src="img/affiche_cuba.png" alt="Affiche de la simulation Crise de Cuba"><p><span class="fr">Affiche de la simulation</span><span class="en">Simulation poster</span></p></div>
     <div><span class="tag"><span class="fr">Simulation n° 02 · Conseil de sécurité</span><span class="en">Simulation no. 02 · Security Council</span></span>
@@ -585,16 +598,6 @@ body.pc .pcbtn{display:inline-flex}
     </div>
   </div>
 </div></section>
-<section style="padding-bottom:30px"><div class="wrap"><div class="palm">
-  <svg class="curves" viewBox="0 0 1200 600" preserveAspectRatio="none"><path class="r" d="M-30,520 C120,460 220,620 420,570"/><path d="M1230,40 C1130,90 1170,210 1060,240"/></svg>
-  <span class="eyebrow" style="position:relative"><span class="fr">Palmarès · Crise de Cuba</span><span class="en">Awards · Cuban crisis</span></span>
-  <h2 class="h2 disp" style="margin-top:14px;position:relative"><span class="fr">Ils ont fait</span><span class="en">They made</span> <span class="it"><span class="fr">l’histoire.</span><span class="en">history.</span></span></h2>
-  <div class="awards" style="position:relative">
-    <div class="award"><div class="medal">II</div><small><span class="fr">Prix II</span><span class="en">Prize II</span></small><h4><span class="fr">Intitulé à fournir</span><span class="en">Title to come</span></h4><div class="who"><span class="todo"><span class="fr">Lauréat·e à fournir</span><span class="en">Winner to come</span></span><span class="fr">Délégation à fournir</span><span class="en">Delegation to come</span></div></div>
-    <div class="award gold"><div class="medal">I</div><small><span class="fr">Prix I</span><span class="en">Prize I</span></small><h4><span class="fr">Meilleur délégué</span><span class="en">Best delegate</span></h4><div class="who"><span class="todo"><span class="fr">Lauréat·e à fournir</span><span class="en">Winner to come</span></span><span class="fr">Délégation à fournir</span><span class="en">Delegation to come</span></div></div>
-    <div class="award"><div class="medal">III</div><small><span class="fr">Prix III</span><span class="en">Prize III</span></small><h4><span class="fr">Intitulé à fournir</span><span class="en">Title to come</span></h4><div class="who"><span class="todo"><span class="fr">Lauréat·e à fournir</span><span class="en">Winner to come</span></span><span class="fr">Délégation à fournir</span><span class="en">Delegation to come</span></div></div>
-  </div>
-</div></div></section>
 <section class="sec" style="padding-top:80px;padding-bottom:0"><div class="wrap">
   <div class="fiche">
     <div class="pw"><img src="img/affiche_armes.png" alt="Affiche de la séance du 25 mars 2026"><p><span class="fr">Affiche de la séance</span><span class="en">Session poster</span></p></div>
@@ -608,18 +611,6 @@ body.pc .pcbtn{display:inline-flex}
       </div>
     </div>
   </div>
-</div></section>
-<section class="sec" style="padding-top:80px"><div class="wrap upcoming">
-  <div><span class="tag"><span class="fr">Simulation n° 03 · À venir</span><span class="en">Simulation no. 03 · Coming up</span></span>
-    <h2 class="h2 disp" style="margin-top:16px"><span class="fr">Le procès de</span><span class="en">The trial of</span> <span class="it">Harry Truman.</span></h2>
-    <p class="lead" style="margin-top:14px"><span class="fr">Hiroshima et Nagasaki, août 1945. Pour la première fois, MUN’int passe au format procès historique. Préparez vos arguments.</span><span class="en">Hiroshima and Nagasaki, August 1945. For the first time, MUN’int moves to a historical trial format. Get your arguments ready.</span></p>
-    <div class="facts">
-      <div class="info"><small><span class="fr">Date</span><span class="en">Date</span></small><strong><span class="fr">Jeu. 19 nov. 2026</span><span class="en">Thu. 19 Nov 2026</span></strong></div>
-      <div class="info"><small><span class="fr">Heure · Comité</span><span class="en">Time · Committee</span></small><span class="todo"><span class="fr">À fournir</span><span class="en">To come</span></span></div>
-      <div class="info"><small><span class="fr">Lieu</span><span class="en">Venue</span></small><strong>Instagram</strong></div>
-    </div>
-    <div class="ctas"><a class="btn lg" href="#rejoindre"><span class="fr">S’inscrire</span><span class="en">Sign up</span> <span class="ar">→</span></a></div></div>
-  <div class="sheet"><img class="lg" src="img/logo_munint.png" alt=""><h4><span class="fr">Affiche à fournir</span><span class="en">Poster to come</span></h4><p><span class="fr">A4 portrait, jamais recadrée</span><span class="en">A4 portrait, never cropped</span></p></div>
 </div></section>
 </main>
 
@@ -637,26 +628,23 @@ body.pc .pcbtn{display:inline-flex}
 <section class="sec" style="padding-top:60px"><div class="wrap">
   <span class="eyebrow"><b>I.</b> <span class="fr">Bureau 2026-2027</span><span class="en">Board 2026–2027</span></span>
   <div class="team">
-    <div class="member"><div class="pp"><img src="img/logo_munint_white.png" alt=""><span class="todo"><span class="fr">Photo à fournir</span><span class="en">Photo to come</span></span></div>
-<span class="role"><span class="fr">Président</span><span class="en">President</span></span><h4>Tymor Bougarras</h4><div class="co"><span class="fr">Co-fondateur</span><span class="en">Co-founder</span></div><q><span class="todo"><span class="fr">Citation à fournir</span><span class="en">Quote to come</span></span></q></div>
+    <div class="member"><div class="pp"><img src="img/logo_munint_white.png" alt=""></div>
+<span class="role"><span class="fr">Président</span><span class="en">President</span></span><h4>Tymor Bougarras</h4><div class="co"><span class="fr">Co-fondateur</span><span class="en">Co-founder</span></div></div>
 <div class="member"><div class="pp has"><img class="pic" src="img/bureau_lou.jpg" alt="Lou Dixneuf"></div>
-<span class="role"><span class="fr">Vice-présidente</span><span class="en">Vice-President</span></span><h4>Lou Dixneuf</h4><div class="co"><span class="fr">Co-fondatrice</span><span class="en">Co-founder</span></div><q><span class="todo"><span class="fr">Citation à fournir</span><span class="en">Quote to come</span></span></q></div>
+<span class="role"><span class="fr">Vice-présidente</span><span class="en">Vice-President</span></span><h4>Lou Dixneuf</h4><div class="co"><span class="fr">Co-fondatrice</span><span class="en">Co-founder</span></div></div>
 <div class="member"><div class="pp has"><img class="pic" src="img/bureau_mathieu.jpg" alt="Mathieu Viala"></div>
-<span class="role"><span class="fr">Vice-président</span><span class="en">Vice-President</span></span><h4>Mathieu Viala</h4><q><span class="todo"><span class="fr">Citation à fournir</span><span class="en">Quote to come</span></span></q></div>
+<span class="role"><span class="fr">Vice-président</span><span class="en">Vice-President</span></span><h4>Mathieu Viala</h4></div>
 <div class="member"><div class="pp has"><img class="pic" src="img/bureau_timothee.jpg" alt="Timothée Truong"></div>
-<span class="role"><span class="fr">Secrétaire générale</span><span class="en">Secretary General</span></span><h4>Timothée Truong</h4><q><span class="todo"><span class="fr">Citation à fournir</span><span class="en">Quote to come</span></span></q></div>
+<span class="role"><span class="fr">Secrétaire générale</span><span class="en">Secretary General</span></span><h4>Timothée Truong</h4></div>
 <div class="member"><div class="pp has"><img class="pic" src="img/bureau_violette.jpg" alt="Violette Milian"></div>
-<span class="role"><span class="fr">Trésorière</span><span class="en">Treasurer</span></span><h4>Violette Milian</h4><q><span class="todo"><span class="fr">Citation à fournir</span><span class="en">Quote to come</span></span></q></div>
-<div class="member"><div class="pp"><img src="img/logo_munint_white.png" alt=""><span class="todo"><span class="fr">Photo à fournir</span><span class="en">Photo to come</span></span></div>
-<span class="role"><span class="fr">Responsable communication</span><span class="en">Head of Communications</span></span><h4>Emrick Rakotomahefason</h4><q><span class="todo"><span class="fr">Citation à fournir</span><span class="en">Quote to come</span></span></q></div>
+<span class="role"><span class="fr">Trésorière</span><span class="en">Treasurer</span></span><h4>Violette Milian</h4></div>
+<div class="member"><div class="pp"><img src="img/logo_munint_white.png" alt=""></div>
+<span class="role"><span class="fr">Responsable communication</span><span class="en">Head of Communications</span></span><h4>Emrick Rakotomahefason</h4></div>
 <div class="member"><div class="pp has"><img class="pic" src="img/bureau_marwa.jpg" alt="Marwa Ouaboun"></div>
-<span class="role"><span class="fr">Événementiel et logistique</span><span class="en">Events and Logistics</span></span><h4>Marwa Ouaboun</h4><q><span class="todo"><span class="fr">Citation à fournir</span><span class="en">Quote to come</span></span></q></div>
+<span class="role"><span class="fr">Événementiel et logistique</span><span class="en">Events and Logistics</span></span><h4>Marwa Ouaboun</h4></div>
 
     <div class="ask"><img src="img/logo_munint_white.png" alt=""><h4><span class="fr">Une question pour le bureau ?</span><span class="en">A question for the board?</span></h4><p>modelunitednationsint@gmail.com</p></div>
   </div>
-  <span class="eyebrow" style="margin-top:80px;display:flex"><b>II.</b> <span class="fr">Anciens bureaux</span><span class="en">Past boards</span></span>
-  <div class="past"><div><div class="y">2025-2026</div><p style="color:var(--soft);margin-top:6px"><span class="fr">Le bureau fondateur</span><span class="en">The founding board</span></p></div>
-    <div class="ppl"><span><i></i><span class="todo"><span class="fr">Nom · rôle à fournir</span><span class="en">Name · role to come</span></span></span><span><i></i><span class="todo"><span class="fr">Nom · rôle à fournir</span><span class="en">Name · role to come</span></span></span><span><i></i><span class="todo"><span class="fr">Nom · rôle à fournir</span><span class="en">Name · role to come</span></span></span><span><i></i><span class="todo"><span class="fr">Nom · rôle à fournir</span><span class="en">Name · role to come</span></span></span></div></div>
 </div></section>
 </main>
 
@@ -716,7 +704,7 @@ body.pc .pcbtn{display:inline-flex}
   <div style="position:relative;z-index:2"><span class="eyebrow" style="color:#e6dcf3"><b style="color:#e6dcf3">III.</b> <span class="fr">Communauté</span><span class="en">Community</span></span>
     <h2 class="h2 disp" style="margin-top:16px"><span class="fr">Tout commence</span><span class="en">It all starts</span> <span class="it"><span class="fr">sur WhatsApp.</span><span class="en">on WhatsApp.</span></span></h2>
     <p><span class="fr">Dates, salles, inscriptions, débats : tout passe par notre communauté. Le lien est aussi en bio de notre Instagram.</span><span class="en">Dates, rooms, sign-ups, debates: it all happens in our community. The link is also in our Instagram bio.</span></p></div>
-  <div class="side"><a class="btn lg"><span class="fr">Rejoindre la communauté</span><span class="en">Join the community</span> <span class="ar">→</span></a><small><span class="fr">65 membres déjà dedans</span><span class="en">65 members already in</span></small><div style="margin-top:10px"><span class="todo"><span class="fr">Lien à fournir</span><span class="en">Link to come</span></span></div></div>
+  <div class="side"><small><span class="fr">65 membres déjà dedans</span><span class="en">65 members already in</span></small></div>
 </div></div></section>
 <section class="sec" style="padding-top:90px"><div class="wrap">
   <span class="eyebrow"><b>IV.</b> <span class="fr">Questions fréquentes</span><span class="en">FAQ</span></span>
@@ -744,10 +732,10 @@ body.pc .pcbtn{display:inline-flex}
 </section>
 <section class="sec" style="padding-top:60px"><div class="wrap">
   <div class="chans">
-    <div class="chan a"><small>Instagram</small><h4><span class="fr">Les annonces et les coulisses</span><span class="en">News and behind the scenes</span></h4><p><span class="fr">Dates, salles, photos des simulations. Le lien WhatsApp est en bio.</span><span class="en">Dates, rooms, simulation photos. The WhatsApp link is in our bio.</span></p><div class="bot"><a class="btn"><span class="fr">Suivre MUN’int</span><span class="en">Follow MUN’int</span> <span class="ar">↗</span></a><span class="todo"><span class="fr">Lien à fournir</span><span class="en">Link to come</span></span></div></div>
-    <div class="chan b"><small>WhatsApp</small><h4><span class="fr">La communauté du club</span><span class="en">The club community</span></h4><p><span class="fr">Le meilleur moyen de ne rien manquer et de discuter avec les membres.</span><span class="en">The best way to never miss anything and chat with members.</span></p><div class="bot"><a class="btn"><span class="fr">Rejoindre</span><span class="en">Join</span> <span class="ar">↗</span></a><span class="todo"><span class="fr">Lien à fournir</span><span class="en">Link to come</span></span></div></div>
+    <div class="chan a"><small>Instagram</small><h4><span class="fr">Les annonces et les coulisses</span><span class="en">News and behind the scenes</span></h4><p><span class="fr">Dates, salles, photos des simulations. Le lien WhatsApp est en bio.</span><span class="en">Dates, rooms, simulation photos. The WhatsApp link is in our bio.</span></p><div class="bot"></div></div>
+    <div class="chan b"><small>WhatsApp</small><h4><span class="fr">La communauté du club</span><span class="en">The club community</span></h4><p><span class="fr">Le meilleur moyen de ne rien manquer et de discuter avec les membres.</span><span class="en">The best way to never miss anything and chat with members.</span></p><div class="bot"></div></div>
     <div class="chan c paper"><small>E-mail</small><h4>modelunitednationsint<br>@gmail.com</h4><p><span class="fr">Pour les demandes plus longues, les écoles et les partenaires.</span><span class="en">For longer requests, schools and partners.</span></p><div class="bot"><a class="btn red" href="mailto:modelunitednationsint@gmail.com"><span class="fr">Nous écrire</span><span class="en">Write to us</span> <span class="ar">→</span></a></div></div>
-    <div class="chan"><small>BDE</small><h4><span class="fr">Notre page sur le site du BDE</span><span class="en">Our student union page</span></h4><p><span class="fr">MUN’int est un club rattaché au BDE du campus.</span><span class="en">MUN’int is a club of the campus student union.</span></p><div class="bot"><a class="btn ghost"><span class="fr">Voir la page</span><span class="en">See the page</span> <span class="ar">↗</span></a><span class="todo"><span class="fr">Lien à fournir</span><span class="en">Link to come</span></span></div></div>
+    <div class="chan"><small>BDE</small><h4><span class="fr">Notre page sur le site du BDE</span><span class="en">Our student union page</span></h4><p><span class="fr">MUN’int est un club rattaché au BDE du campus.</span><span class="en">MUN’int is a club of the campus student union.</span></p><div class="bot"></div></div>
   </div>
 </div></section>
 </main>
@@ -758,7 +746,7 @@ body.pc .pcbtn{display:inline-flex}
     <div class="top">
       <div><div class="big">MUN’INT</div><p><span class="fr">Le club de Model United Nations du campus d’Évry. On débat, on négocie, on écrit des résolutions, comme à l’ONU.</span><span class="en">The Model United Nations club of the Évry campus. We debate, negotiate and write resolutions, just like at the UN.</span></p><a class="mail" href="mailto:modelunitednationsint@gmail.com">modelunitednationsint@gmail.com</a></div>
       <nav><h5><span class="fr">Navigation</span><span class="en">Menu</span></h5><a href="#accueil"><span class="fr">Accueil</span><span class="en">Home</span></a><a href="#club"><span class="fr">Le club</span><span class="en">The club</span></a><a href="#simulations">Simulations</a><a href="#bureau"><span class="fr">Le bureau</span><span class="en">The board</span></a><a href="#activites"><span class="fr">Activités</span><span class="en">Activities</span></a><a href="#rejoindre"><span class="fr">Rejoindre</span><span class="en">Join</span></a><a href="#contact">Contact</a></nav>
-      <div><h5><span class="fr">Nous suivre</span><span class="en">Follow us</span></h5><div class="soc"><a class="btn">Instagram <span class="ar">↗</span></a><a class="btn ghost"><span class="fr">Communauté WhatsApp</span><span class="en">WhatsApp community</span> <span class="ar">↗</span></a><span class="todo"><span class="fr">Liens à fournir</span><span class="en">Links to come</span></span></div></div>
+      <div><h5><span class="fr">Nous suivre</span><span class="en">Follow us</span></h5><div class="soc"><a class="btn ghost" href="mailto:modelunitednationsint@gmail.com">E-mail <span class="ar">↗</span></a></div></div>
     </div>
     <div class="schools"><div class="l"><div class="chipimg"><img src="img/logo_tsp.png" alt="Télécom SudParis"></div><div class="chipimg"><img src="img/logo_imtbs.png" alt="IMT Business School" style="height:44px"></div><em><span class="fr">Club de Télécom SudParis et IMT Business School</span><span class="en">A club of Télécom SudParis and IMT Business School</span></em></div><small>© 2026 MUN’int · <span class="fr">Rattaché au BDE</span><span class="en">Part of the student union</span></small></div>
   </div>
@@ -789,12 +777,6 @@ body.pc .pcbtn{display:inline-flex}
   document.getElementById("pcbtn").onclick=function(){setPC(!pc)};
   try{if(localStorage.getItem("munint-pc")==="1")setPC(true)}catch(e){}
   window.addEventListener("resize",function(){if(pc)document.body.style.zoom=window.innerWidth/1440});
-  var target=new Date("2026-11-19T00:00:00+01:00").getTime();
-  function tick(){var d=Math.max(0,target-Date.now());
-    document.getElementById("cd-d").textContent=Math.floor(d/864e5);
-    document.getElementById("cd-h").textContent=String(Math.floor(d/36e5)%24).padStart(2,"0");
-    document.getElementById("cd-m").textContent=String(Math.floor(d/6e4)%60).padStart(2,"0");}
-  tick(); setInterval(tick,30000);
 })();
 </script>
 </body>
