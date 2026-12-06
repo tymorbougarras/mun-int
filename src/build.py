@@ -13,46 +13,56 @@ LIENS = {
 MAIL = "modelunitednationsint@gmail.com"
 
 # Simulations, de la plus récente à la plus ancienne.
-# (n°, format FR||EN, titre FR||EN, date FR||EN, horaire, lieu, affiche, guide)
 SIMULATIONS = [
-    ("04", "Crise · G20||Crisis · G20", "La crise financière de 2008||The 2008 financial crisis",
-     "Jeu. 3 déc. 2026||Thu. 3 Dec 2026", "18h – 20h", "Amphi 10", "affiche_g20.jpg", "g20"),
+    # (n°, format, titre, date, horaire, lieu, affiche, guide, description,
+    #  (Best Delegate, mention honorable 1, mention honorable 2) : nom, ou "" tant qu'il n'est pas connu)
+    ("04", "Classique · G20||Classic · G20", "La crise financière de 2008||The 2008 financial crisis",
+     "Jeu. 3 déc. 2026||Thu. 3 Dec 2026", "18h – 20h", "Amphi 10", "affiche_g20.jpg", "g20",
+     "Washington, 14 novembre 2008. Les vingt délégations du G20 doivent s'accorder sur une déclaration commune pour sauver l'économie mondiale et éviter une nouvelle crise.||Washington, 14 November 2008. The twenty G20 delegations must agree on a joint declaration to rescue the world economy and prevent another crisis.",
+     ("", "", "")),
     ("03", "Procès historique||Historical trial", "Le procès de Harry Truman||The trial of Harry Truman",
-     "Jeu. 19 nov. 2026||Thu. 19 Nov 2026", "17h30 – 19h", "Amphi 10", "affiche_truman.jpg", "truman"),
-    ("02", "Crise · ONU||Crisis · UN", "La crise des missiles de Cuba||The Cuban Missile Crisis",
-     "Mer. 14 oct. 2026||Wed. 14 Oct 2026", "17h – 19h", "Amphi 11", "affiche_cuba.png", ""),
+     "Jeu. 19 nov. 2026||Thu. 19 Nov 2026", "17h30 – 19h", "Amphi 10", "affiche_truman.jpg", "truman",
+     "Hiroshima et Nagasaki, 1945. Un procès fictif rejuge la décision de Harry Truman de larguer deux bombes atomiques sur le Japon : accusation, défense, témoins et verdict.||Hiroshima and Nagasaki, 1945. A mock trial re-examines Harry Truman's decision to drop two atomic bombs on Japan: prosecution, defence, witnesses and verdict.",
+     ("", "", "")),
+    ("02", "Classique · ONU||Classic · UN", "La crise des missiles de Cuba||The Cuban Missile Crisis",
+     "Mer. 14 oct. 2026||Wed. 14 Oct 2026", "17h – 19h", "Amphi 11", "affiche_cuba.png", "",
+     "Octobre 1962. Des missiles soviétiques sont découverts à Cuba et le monde frôle la guerre nucléaire. Les délégations doivent trouver une issue avant l'escalade.||October 1962. Soviet missiles are found in Cuba and the world edges towards nuclear war. Delegations must find a way out before it escalates.",
+     ("", "", "")),
     ("01", "Débat||Debate", "Le trafic d'armes illégales||Illegal arms trafficking",
-     "Mer. 25 mars 2026||Wed. 25 March 2026", "19h30 – 22h", "", "affiche_armes.png", ""),
+     "Mer. 25 mars 2026||Wed. 25 March 2026", "19h30 – 22h", "J006", "affiche_armes.png", "",
+     "La séance découverte du club : un premier débat sur le trafic d'armes illégales pour apprendre les règles d'un MUN.||The club's introductory session: a first debate on illegal arms trafficking to learn the rules of a MUN.",
+     ("", "", "")),
 ]
 
-# Guides d'étude : images dans site/guides/<id>/NN.webp (zoom) et NN-s.webp (liste), PDF dans site/docs/
+# Prochaine simulation : None tant qu'aucune n'est programmée. Sinon, par exemple :
+# PROCHAINE = {"format": "Classique · ONU||Classic · UN", "titre": "Titre FR||Title EN",
+#              "date": "Jeu. 15 janv. 2027||Thu. 15 Jan 2027", "heure": "18h – 20h", "lieu": "Amphi 10",
+#              "affiche": "affiche_xxx.jpg", "guide": "", "description": "Texte FR||Text EN"}
+PROCHAINE = None
+
+# Study guides : images dans site/guides/<id>/NN.webp (zoom) et NN-s.webp (liste), PDF dans site/docs/
 GUIDES = [
     {"id": "g20", "pages": 31, "pdf": "docs/guide-g20-crise-2008.pdf", "taille": "18 Mo",
-     "titre": "La crise financière de 2008||The 2008 financial crisis",
-     "sous": "Sommet du G20, Washington, 14 et 15 novembre 2008.||G20 summit, Washington, 14–15 November 2008.",
-     "seance": "Simulation n° 04 · 3 déc. 2026||Simulation no. 04 · 3 Dec 2026"},
+     "titre": "La crise financière de 2008||The 2008 financial crisis"},
     {"id": "truman", "pages": 47, "pdf": "docs/guide-proces-truman.pdf", "taille": "11 Mo",
-     "titre": "Le procès de Harry Truman||The trial of Harry Truman",
-     "sous": "Hiroshima et Nagasaki, 1945 : un président devant ses juges.||Hiroshima and Nagasaki, 1945: a president before his judges.",
-     "seance": "Simulation n° 03 · 19 nov. 2026||Simulation no. 03 · 19 Nov 2026"},
+     "titre": "Le procès de Harry Truman||The trial of Harry Truman"},
 ]
 
-# Bureau : (rôle FR, rôle EN, nom, mention "FR||EN" ou "")
-BUREAU = [
-    ("Président", "President", "Tymor Bougarras", "Co-fondateur||Co-founder"),
-    ("Vice-présidente", "Vice-President", "Lou Dixneuf", "Co-fondatrice||Co-founder"),
-    ("Vice-président", "Vice-President", "Mathieu Viala", ""),
-    ("Secrétaire générale", "Secretary General", "Timothée Truong", ""),
-    ("Trésorière", "Treasurer", "Violette Milian", ""),
-    ("Responsable communication", "Head of Communications", "Emrick Rakotomahefason", ""),
-    ("Événementiel et logistique", "Events and Logistics", "Marwa Ouaboun", ""),
+BUREAU = [  # (rôle FR, rôle EN, prénom, nom, photo, école, mention) — d'après le trombinoscope
+    ("Président", "President", "Tymor", "Bougarras", "tymor", "IMT-BS", "Co-fondateur||Co-founder"),
+    ("Vice-présidente", "Vice-President", "Lou", "Dixneuf", "lou", "IMT-BS", "Co-fondatrice||Co-founder"),
+    ("Vice-président", "Vice-President", "Mathieu", "Viala", "mathieu", "Télécom SudParis", ""),
+    ("Secrétaire générale", "Secretary General", "Timothée", "Truong", "timothee", "IMT-BS", ""),
+    ("Trésorière", "Treasurer", "Violette", "Milian", "violette", "IMT-BS", ""),
+    ("Responsable communication", "Head of Communications", "Emrick", "Rakotomahefason", "emrick", "IMT-BS", ""),
+    ("Responsable événementiel", "Head of Events", "Marwa", "Ouaboun", "marwa", "IMT-BS", ""),
 ]
-PHOTOS = {"Lou Dixneuf": "lou", "Mathieu Viala": "mathieu", "Timothée Truong": "timothee",
-          "Violette Milian": "violette", "Marwa Ouaboun": "marwa"}
 
 # Bandeau défilant de l'accueil (délégations de nos simulations)
-DELEGATIONS = ["États-Unis", "URSS", "Cuba", "Royaume-Uni", "France", "Chine", "Japon", "Allemagne",
-               "Brésil", "Inde", "Union européenne", "Ghana", "Égypte", "Irlande", "Russie", "Arabie saoudite"]
+DELEGATIONS = [("États-Unis", "us"), ("URSS", "su"), ("Cuba", "cu"), ("Royaume-Uni", "gb"), ("France", "fr"),
+               ("Chine", "cn"), ("Japon", "jp"), ("Allemagne", "de"), ("Brésil", "br"), ("Inde", "in"),
+               ("Union européenne", "eu"), ("Ghana", "gh"), ("Égypte", "eg"), ("Irlande", "ie"), ("Russie", "ru"),
+               ("Arabie saoudite", "sa")]
 
 # =================================================================================
 
@@ -77,22 +87,43 @@ def contact3(src):
 
 
 def chans():
-    return (f'<div class="chan c1"><span class="o">{{{{1 · Le plus rapide||1 · Fastest}}}}</span><h3>WhatsApp</h3><p>{{{{La communauté du club : dates, salles, inscriptions.||The club community: dates, rooms, sign-ups.}}}}</p>'
-            f'<a class="btn lg" data-lien="whatsapp" data-track="contact-whatsapp">{ICON["wa"]}{{{{Rejoindre||Join}}}} <span class="ar">→</span></a></div>'
-            f'<div class="chan c2"><span class="o">{{{{2 · Les annonces||2 · Announcements}}}}</span><h3>Instagram</h3><p>@modelun_int</p>'
-            f'<a class="btn lg" data-lien="instagram" data-track="contact-instagram">{ICON["ig"]}{{{{Suivre||Follow}}}} <span class="ar">↗</span></a></div>'
-            f'<div class="chan c3"><span class="o">{{{{3 · Écoles et partenaires||3 · Schools and partners}}}}</span><h3>E-mail</h3><p>{MAIL}</p>'
-            f'<a class="btn lg" href="mailto:{MAIL}" data-track="contact-mail">{ICON["ml"]}{{{{Écrire||Write}}}} <span class="ar">→</span></a></div>')
+    """Les 3 contacts, dans l'ordre : WhatsApp, Instagram, e-mail."""
+    ligne = '<a class="chan {c}" {lien} data-track="contact-{k}"><span class="ic">{ico}</span><div><h3>{nom}</h3><p>{sous}</p></div><span class="go"><b>{act}</b><i>{fl}</i></span></a>'
+    return (ligne.format(c="c1", lien='data-lien="whatsapp"', k="whatsapp", ico=ICON["wa"], nom="WhatsApp",
+                         sous="{{La communauté du club||The club community}}", act="{{Rejoindre||Join}}", fl="→")
+            + ligne.format(c="c2", lien='data-lien="instagram"', k="instagram", ico=ICON["ig"], nom="Instagram",
+                           sous="@modelun_int", act="{{Suivre||Follow}}", fl="↗")
+            + ligne.format(c="c3", lien=f'href="mailto:{MAIL}"', k="mail", ico=ICON["ml"], nom="E-mail",
+                           sous=MAIL, act="{{Écrire||Write}}", fl="→"))
+
+
+def prochaine():
+    p = PROCHAINE
+    if not p:
+        return ('<div class="nx nx-empty"><div class="hang">' + STR + '<div class="fr-frame"><div></div></div></div>'
+                '<div><h2>{{Aucune simulation n\'est programmée pour le moment.||No simulation is scheduled yet.}}</h2>'
+                '<p>{{La prochaine sera annoncée ici et sur WhatsApp.||The next one will be announced here and on WhatsApp.}}</p>'
+                f'<a class="btn wa lg" data-lien="whatsapp" data-track="prochaine-whatsapp">{ICON["wa"]}{{{{Rejoindre le WhatsApp||Join the WhatsApp}}}}</a></div></div>')
+    g = (f'<a class="btn ghost lg" href="#guide-{p["guide"]}" data-track="prochaine-guide">{{{{Lire le study guide||Read the study guide}}}}</a>' if p.get("guide") else "")
+    return (f'<div class="nx">{frame(p["affiche"], "Affiche : " + p["titre"].split("||")[0], lazy=False)}'
+            f'<div><span class="fmt">{{{{{p["format"]}}}}}</span><h2 class="ti">{{{{{p["titre"]}}}}}</h2>'
+            f'<div class="info"><div><span>Date</span><b>{{{{{p["date"]}}}}}</b></div><div><span>{{{{Horaire||Time}}}}</span><b>{p["heure"]}</b></div><div><span>{{{{Salle||Room}}}}</span><b>{p["lieu"]}</b></div></div>'
+            f'<p class="d">{{{{{p["description"]}}}}}</p>'
+            f'<div class="ctas"><a class="btn wa lg" data-lien="whatsapp" data-track="prochaine-inscription">{ICON["wa"]}{{{{S\'inscrire sur WhatsApp||Sign up on WhatsApp}}}}</a>{g}</div></div></div>')
 
 
 def gallery():
     out = ""
-    for n, fmt, titre, date, heure, lieu, img, guide in SIMULATIONS:
-        w = " <i>·</i> ".join(x for x in (f"{{{{{date}}}}}", heure, lieu) if x)
-        g = (f'<a class="btn ink sm" href="#guide-{guide}" data-track="galerie-guide-{guide}">{{{{Lire le guide||Read the guide}}}} <span class="ar">→</span></a>' if guide else "")
+    for n, fmt, titre, date, heure, lieu, img, guide, desc, prix in SIMULATIONS:
+        w = " · ".join(x for x in (f"{{{{{date}}}}}", heure, lieu) if x)
+        g = (f'<a class="lk" href="#guide-{guide}" data-track="galerie-guide-{guide}">{{{{Lire le study guide||Read the study guide}}}} →</a>' if guide else "")
         alt = titre.split("||")[0]
-        out += (f'<article class="gi">{frame(img, "Affiche : " + alt)}'
-                f'<span class="eb">N° {n} · {{{{{fmt}}}}}</span><h3>{{{{{titre}}}}}</h3><p class="w">{w}</p>{g}</article>\n')
+        labels = ["Best Delegate", "{{Mention honorable||Honourable mention}}", "{{Mention honorable||Honourable mention}}"]
+        aw = "".join(f'<div class="aw{" b" if k == 0 else ""}"><span>{labels[k]}</span><b>{p or "—"}</b></div>' for k, p in enumerate(prix))
+        out += (f'<article class="sim"><div class="sim-p">{frame(img, "Affiche : " + alt)}</div>'
+                f'<div class="sim-h"><div class="meta"><span class="no">N° {n}</span><span class="fmt">{{{{{fmt}}}}}</span></div>'
+                f'<h3>{{{{{titre}}}}}</h3><p class="w">{w}</p></div>'
+                f'<div class="sim-b"><p class="d">{{{{{desc}}}}}</p><div class="awards">{aw}</div>{g}</div></article>\n')
     return out
 
 
@@ -102,17 +133,6 @@ def fan():
     return "".join(f'<a href="#simulations" data-track="accueil-affiche">{frame(s[6], "Affiche : " + s[2].split("||")[0], lazy=False)}</a>' for s in (c, a, b))
 
 
-def guide_cards():
-    out = ""
-    for g in GUIDES:
-        i = g["id"]
-        out += (f'<article class="gcard"><a class="pola" href="#guide-{i}" data-track="guides-couverture-{i}"><div class="ph"><img src="guides/{i}/01-s.webp" alt="Couverture du guide" loading="lazy"></div><div class="pc"></div></a>'
-                f'<span class="eb" style="margin-top:28px">{{{{{g["seance"]}}}}}</span><h3>{{{{{g["titre"]}}}}}</h3><p class="sub">{{{{{g["sous"]}}}}}</p>'
-                f'<div class="ctas"><a class="btn ink" href="#guide-{i}" data-track="guides-lire-{i}">{{{{Lire en ligne||Read online}}}} <span class="ar">→</span></a>'
-                f'<a class="btn ghost" href="{g["pdf"]}" download data-track="guides-pdf-{i}">PDF · {g["pages"]} pages · {g["taille"]}</a></div></article>\n')
-    return out
-
-
 def readers():
     out = ""
     for g in GUIDES:
@@ -120,7 +140,7 @@ def readers():
         figs = "".join(f'<figure class="rd-p" data-i="{k}"><img src="guides/{i}/{k:02d}-s.webp" data-hd="guides/{i}/{k:02d}.webp" width="1000" height="563" alt="Page {k}"{" loading=\"lazy\"" if k > 2 else ""}><figcaption>{k}</figcaption></figure>' for k in range(1, n + 1))
         out += f'''<main class="page reader" id="p-guide-{i}">
 <div class="rd-bar"><div class="wrap">
-  <a class="btn ghost sm" href="#guides" data-track="lecteur-retour">←<span class="lbl"> {{{{Guides||Guides}}}}</span></a>
+  <a class="btn ghost sm" href="#simulations" data-track="lecteur-retour">←<span class="lbl"> Simulations</span></a>
   <div class="rd-t"><b>{{{{{g["titre"]}}}}}</b><span><span class="lbl">Page </span><span class="cur">1</span> / {n}</span></div>
   <div class="rd-z" role="group" aria-label="Zoom"><button type="button" aria-label="Plus petit">−</button><button type="button" aria-label="Plus grand">+</button></div>
   <button class="btn ink sm rd-full" type="button" data-track="lecteur-plein-ecran-{i}">{{{{Plein écran||Full screen}}}}</button>
@@ -133,25 +153,26 @@ def readers():
 
 
 def team():
-    out = ""
-    for fr, en, nom, co in BUREAU:
-        ph = PHOTOS.get(nom)
-        img = (f'<div class="ph"><img src="img/bureau_{ph}.jpg" alt="{nom}" loading="lazy"></div>' if ph
-               else '<div class="ph logo"><img src="img/logo_munint_hd.webp" alt="" loading="lazy"></div>')
+    def carte(m):
+        fr, en, pre, nom, ph, ecole, co = m
         c = f'<p class="co">{{{{{co}}}}}</p>' if co else ""
-        out += f'<div class="pola">{img}<div class="pc"><span class="role">{{{{{fr}||{en}}}}}</span><h4>{nom}</h4>{c}</div></div>\n'
-    return out
+        return (f'<article class="mb"><div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"><span class="bar"></span></div>'
+                f'<div class="mb-t"><span class="role">{{{{{fr}||{en}}}}}</span><h4><span class="S">{pre}</span><span class="A">{nom}</span></h4>{c}<span class="sch">{ecole}</span></div></article>\n')
+    return ('<div class="team top">' + "".join(carte(m) for m in BUREAU[:3]) + '</div>'
+            '<div class="team">' + "".join(carte(m) for m in BUREAU[3:]) + '</div>')
 
 
 t = open(os.path.join(ICI, "template.html")).read()
 t = (t.replace("[[ICON_WA]]", ICON["wa"])
-      .replace("[[MARQ]]", "".join(f"<span>{d}</span>" for d in DELEGATIONS))
+      .replace("[[MARQ]]", "".join(f'<span><img src="img/drapeaux/{c}.svg" alt="" width="36" height="27">{d}</span>' for d, c in DELEGATIONS))
       .replace("[[FAN]]", fan())
       .replace("[[GALLERY]]", gallery())
-      .replace("[[GUIDE_CARDS]]", guide_cards())
       .replace("[[READERS]]", readers())
       .replace("[[TEAM]]", team())
-      .replace("[[CHANS]]", chans()))
+      .replace("[[CHANS]]", chans())
+      .replace("[[MAIL]]", MAIL)
+      .replace("[[PROCHAINE]]", prochaine())
+      .replace("[[NEXT_CLS]]", "" if PROCHAINE else "vide"))
 t = t.replace("[[CONTACT3]]", contact3("menu"))
 
 for cle, url in LIENS.items():
