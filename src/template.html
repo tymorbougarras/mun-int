@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MUN'int – Model United Nations · Télécom SudParis & IMT-BS</title>
-<meta name="description" content="MUN'int, le club de Model United Nations de Télécom SudParis et IMT Business School, à Évry : simulations de l'ONU, procès historiques, crises et guides d'étude.">
-<link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="description" content="MUN'int, le club de Model United Nations de Télécom SudParis et IMT Business School, à Évry : simulations de l'ONU, procès historiques, crises et study guides.">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=3">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
-/* Direction artistique : celle des guides d'étude MUN'int.
+/* Direction artistique : celle des study guides MUN'int.
    Papier crème, titres Playfair Display gras droits (jamais d'italique), Inter pour le texte, Anton pour les cris.
    Bordeaux + violet, filet bicolore en haut, cadres d'affiches suspendus, polaroïds, cercles numérotés.
    La nuit (prune) pour l'ouverture et le pied de page. Des mots géants qui débordent du cadre. */
 @font-face{font-family:"Anton";src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Inter";src:url(fonts/inter-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
@@ -24,9 +24,9 @@
 @font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{
   --night:#150a1c;--plum:#22102b;--plum2:#2d1638;
-  --bx:#7a0a0a;--bx2:#a01818;--vi:#55187a;--vi2:#7a35a6;--lil:#d2c2f0;
+  --bx:#7a0a0a;--bx2:#a01818;--vi:#55187a;--vi2:#7a35a6;--lil:#e8d6ae;
   --paper:#efe2c7;--card:#f8f1e2;--ink:#24130f;--muted:#5e4b41;--pline:rgba(70,40,25,.2);
-  --text:#f8f1f7;--soft:#d0c2da;--line:rgba(248,241,247,.15);
+  --text:#f8f1f7;--soft:#d8ccbb;--line:rgba(248,241,247,.15);
   --A:"Anton",Impact,"Arial Narrow",sans-serif;--S:"Playfair Display",Georgia,serif;--I:"Inter",system-ui,-apple-system,sans-serif;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --navh:76px;
@@ -48,23 +48,20 @@ h1,h2,h3{text-wrap:balance}
 .A{font-family:var(--A);font-weight:400;text-transform:uppercase;letter-spacing:.005em}
 .S{font-family:var(--S);font-weight:800;letter-spacing:-.01em}
 .I{font-family:var(--I);font-weight:800;letter-spacing:-.02em}
-.O{font-family:var(--A);font-weight:400;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px currentColor}
-.eb{display:block;font:700 13px/1.2 var(--I);letter-spacing:.22em;text-transform:uppercase;color:var(--vi)}
-.night .eb,.dark .eb{color:var(--lil)}
-.t{font:800 clamp(38px,5vw,72px)/1.04 var(--S);color:var(--bx);letter-spacing:-.015em;margin-top:12px}
-.night .t,.dark .t{color:var(--text)}
+
+.t{display:flex;align-items:center;gap:24px;font:800 clamp(30px,3.4vw,46px)/1.1 var(--S);color:var(--ink);letter-spacing:-.01em}
+.t:after,.sub-t:after{content:"";flex:1;min-width:30px;height:1.5px;background:rgba(36,19,15,.22);transform:translateY(3px)}
+
 .bar{width:124px;height:5px;margin-top:20px;background:linear-gradient(90deg,var(--bx) 50%,var(--vi) 50%)}
 .lead{font-size:clamp(17px,1.5vw,20px);max-width:62ch;margin-top:22px;color:var(--muted)}
-.night .lead,.dark .lead{color:var(--soft)}
+
 .mix{line-height:1.02}
 .mix .A{font-size:1.06em}
 .mix .S{color:var(--bx)}
-.night .mix .S,.dark .mix .S{color:var(--lil)}
 
 /* ---------- grounds ---------- */
 .paper{background:var(--paper) var(--grain);color:var(--ink)}
-.night{background:var(--night);color:var(--text)}
-.stripes{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 44px),linear-gradient(100deg,var(--bx) 0%,#5b0f3c 50%,var(--vi) 100%);color:#fff}
+
 .band{padding:clamp(70px,9vw,130px) 0}
 .topline{position:fixed;inset:0 0 auto;height:5px;z-index:70;background:linear-gradient(90deg,var(--bx) 50%,var(--vi) 50%)}
 
@@ -75,7 +72,7 @@ h1,h2,h3{text-wrap:balance}
 .btn.wa{background:#1fa855;color:#fff}
 .btn.ig{background:linear-gradient(90deg,#c13584,#e1306c 50%,#f77737);color:#fff}
 .btn.ml{background:var(--bx);color:#fff}
-.btn.vi{background:var(--vi);color:#fff}
+
 .btn.ink{background:var(--ink);color:var(--paper)}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 .btn.lg{min-height:58px;padding:17px 30px;font-size:17px}
@@ -86,16 +83,21 @@ h1,h2,h3{text-wrap:balance}
 /* ---------- nav ---------- */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1240px,100% - 24px);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 10px;border-radius:999px;background:rgba(28,13,36,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;flex:none}
-.brand img{width:48px;height:auto;aspect-ratio:1072/992;border-radius:6px;background:#fff;display:block}
+.brand img{width:50px;height:auto;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .brand span{font:400 23px/1 var(--A);letter-spacing:.03em}
 .links{display:flex;gap:2px;margin:0 auto}
 .links a{padding:10px 14px;border-radius:999px;font-size:15px;font-weight:600;color:var(--soft);transition:background .2s,color .2s;white-space:nowrap}
 .links a:hover{color:var(--text);background:rgba(255,255,255,.07)}
 .links a.on{background:var(--lil);color:var(--night)}
+.links a.vide:not(.on),.menu a.m.vide:not(.on){opacity:.45}
+.links a.vide:hover{opacity:.8}
 .lang{display:flex;padding:4px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid var(--line);flex:none}
 .lang button{min-width:40px;min-height:36px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--soft)}
 .lang button.on{background:var(--text);color:var(--night)}
 .nav .btn{flex:none}
+.nav-wa{margin-left:auto;animation:pulse 2.8s ease-in-out infinite}
+.nav-wa svg{width:19px;height:19px}
+.nav-wa .sm-l{display:none}
 .burger{display:none;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08);flex:none;align-items:center;justify-content:center;flex-direction:column;gap:6px}
 .burger i{display:block;width:20px;height:2px;border-radius:2px;background:var(--text);transition:transform .3s,opacity .3s}
 body.menu-on .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
@@ -104,19 +106,18 @@ body.menu-on .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .menu{position:fixed;inset:0;z-index:55;background:var(--night) var(--grain);padding:100px 24px 30px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;overflow-y:auto}
 body.menu-on .menu{opacity:1;visibility:visible}
 body.menu-on{overflow:hidden}
-.menu a.m{font:400 clamp(40px,11vw,64px)/1.08 var(--A);text-transform:uppercase;color:var(--soft);padding:4px 0}
+.menu a.m{font:400 clamp(40px,11vw,64px)/1.08 var(--A);text-transform:uppercase;color:var(--soft);padding:4px 0;opacity:0;transform:translateY(26px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),color .2s}
 .menu a.m.on{color:var(--text)}
 .menu a.m.on:before{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--bx2);margin-right:.25em;vertical-align:.18em}
-.menu .contact3{margin-top:auto;padding-top:30px}
+.menu .contact3{margin-top:auto;padding-top:30px;opacity:0;transform:translateY(20px);transition:opacity .5s .3s,transform .6s .3s cubic-bezier(.2,.8,.2,1)}
 .menu .contact3 .btn{font-size:15px;padding-left:14px;padding-right:14px;white-space:normal;text-align:center}
 
 /* ---------- pages ---------- */
 .page{display:none}
 body.home .foot{display:none}
-.page.on{display:block;animation:pin .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes pin{from{opacity:.3}to{opacity:1}}
+.page.on{display:block;animation:pgin .7s cubic-bezier(.2,.8,.2,1) both}
 .rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
 @keyframes rise{from{opacity:.001;transform:translateY(24px)}to{opacity:1;transform:none}}
 
 /* ---------- hero (accueil) : exactement un écran ---------- */
@@ -125,49 +126,42 @@ body.home .foot{display:none}
 .hero:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.6;pointer-events:none}
 .ghost-word{position:absolute;left:-1.5vw;bottom:42px;font:400 27vw/.8 var(--A);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none}
 .hero-in{flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding-top:calc(var(--navh) + 20px);position:relative;z-index:2}
-.seal{width:clamp(78px,8vw,112px);aspect-ratio:1072/992;border-radius:8px;background:#fff url(img/logo_munint_hd.webp) center/100% 100% no-repeat;box-shadow:0 16px 34px -10px rgba(0,0,0,.6)}
-.hero h1{margin-top:18px}
+.seal{width:clamp(84px,8.5vw,120px);aspect-ratio:543/479;background:url(img/logo-club.webp) center/contain no-repeat;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+.hero h1{margin-top:6px}
+.hero .seal{position:relative;width:clamp(130px,min(15vw,22vh),230px)}
+.hero .seal:before{content:"";position:absolute;inset:-28%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(232,214,174,.30),rgba(122,10,10,.18) 55%,transparent 75%);animation:halo 5s ease-in-out infinite alternate}
+@keyframes halo{from{transform:scale(.92);opacity:.75}to{transform:scale(1.06);opacity:1}}
 .hero h1 .big{display:block;font:400 clamp(86px,12.4vw,200px)/.84 var(--A);text-transform:uppercase;letter-spacing:.005em;margin-left:-.04em}
 .hero .tag{display:block;margin-top:18px;font-size:clamp(24px,2.7vw,40px);font-weight:400}
 .hero .tag .I{font-weight:500;color:var(--soft)}
 .hero .tag .A{color:var(--lil)}
 .hero .tag .S{color:#fff}
-.hero .where{margin-top:16px;font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+
 .fan{position:relative;height:min(62vh,560px);align-self:center}
 .fan a{position:absolute;width:min(44%,250px);transition:transform .5s cubic-bezier(.2,.8,.2,1),z-index 0s}
 .fan a:hover{transform:rotate(0) translateY(-10px) scale(1.03)!important;z-index:5}
 .fan a:nth-child(1){left:2%;top:12%;transform:rotate(-9deg)}
 .fan a:nth-child(2){left:30%;top:2%;transform:rotate(3deg);z-index:2}
 .fan a:nth-child(3){right:0;top:16%;transform:rotate(10deg);z-index:1}
-.fan .hang{position:relative;margin-top:34px}
+.fan .hang{position:relative;margin-top:34px;transform-origin:50% -34px;animation:swing 4.8s ease-in-out infinite alternate}
 .marq{position:relative;z-index:3;overflow:hidden;border-top:1px solid var(--line);background:rgba(10,4,14,.55);padding:14px 0;flex:none}
 .marq .tr{display:flex;width:max-content;animation:mq 60s linear infinite}
-.marq span{display:inline-flex;align-items:center;font-size:24px;line-height:1;padding:0 18px;white-space:nowrap;color:var(--soft)}
-.marq span:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--bx2);margin-left:36px}
-.marq span:nth-child(odd){font-family:var(--A);text-transform:uppercase}
-.marq span:nth-child(even){font-family:var(--S);font-weight:800;color:var(--lil)}
+.marq span{display:inline-flex;align-items:center;gap:14px;font:400 24px/1 var(--A);text-transform:uppercase;letter-spacing:.02em;padding:0 30px;white-space:nowrap;color:var(--soft)}
+.marq span img{width:46px;height:36px;object-fit:cover;padding:3px;background:#f3e6cb;border:3px solid #24130f;outline:1px solid rgba(232,214,174,.55);outline-offset:2px;box-shadow:0 6px 14px rgba(0,0,0,.5);animation:wave 2.6s ease-in-out infinite;transform-origin:0 50%}
+.marq span:nth-child(3n+1) img{animation-delay:-.9s}.marq span:nth-child(3n+2) img{animation-delay:-1.7s}
+@keyframes wave{0%,100%{transform:perspective(120px) rotateY(0) skewY(0)}50%{transform:perspective(120px) rotateY(-14deg) skewY(-2deg)}}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- cadre d'affiche suspendu (comme dans les guides) ---------- */
 .hang{position:relative;display:block}
 .hang .str{position:absolute;left:12%;right:12%;top:-34px;height:36px;width:76%;overflow:visible}
 .hang .str path{fill:none;stroke:#3a2a22;stroke-width:1.6}
-.night .hang .str path,.dark .hang .str path,.hero .hang .str path{stroke:rgba(255,255,255,.5)}
+.hero .hang .str path{stroke:rgba(255,255,255,.5)}
 .hang .str circle{fill:#5a4a40}
-.night .hang .str circle,.hero .hang .str circle{fill:#bbb}
+.hero .hang .str circle{fill:#bbb}
 .fr-frame{background:#1b1210;padding:9px;box-shadow:0 34px 50px -22px rgba(0,0,0,.7),0 2px 0 rgba(255,255,255,.06) inset}
 .fr-frame>div{background:#faf5ea;padding:7%}
 .fr-frame img{width:100%;aspect-ratio:707/1000;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-.cap{font:italic 500 13.5px/1.4 var(--I);color:var(--muted);margin-top:12px}
-.night .cap,.dark .cap{color:var(--soft)}
-
-/* ---------- polaroïd ---------- */
-.pola{background:#fcf8ef;padding:10px 10px 0;box-shadow:0 22px 34px -18px rgba(0,0,0,.6);transform:rotate(var(--r,-2deg));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.pola:hover{transform:rotate(0) scale(1.02)}
-.pola .ph{aspect-ratio:4/5;background:#e9dcc3;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.pola .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
-.pola .ph.logo img{width:64%;height:auto;object-fit:contain}
-.pola .pc{padding:12px 4px 16px;color:var(--ink)}
 
 /* ---------- cercles numérotés (guides) ---------- */
 .num{flex:none;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 26px/1 var(--S);color:#fff;background:var(--bx);box-shadow:0 10px 18px -10px rgba(0,0,0,.6)}
@@ -175,28 +169,23 @@ body.home .foot{display:none}
 .steps{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:22px;margin-top:44px;counter-reset:s}
 .steps>div{position:relative}
 .steps>div:not(:last-child):after{content:"→";position:absolute;top:14px;right:-18px;font:700 22px/1 var(--I);color:#b49a7f}
-.night .steps>div:not(:last-child):after,.dark .steps>div:not(:last-child):after{color:rgba(255,255,255,.35)}
+
 .steps h4{font:800 20px/1.2 var(--I);margin-top:18px}
 .steps p{font-size:15.5px;color:var(--muted);margin-top:6px}
-.night .steps p,.dark .steps p{color:var(--soft)}
-.steps small{display:block;font:700 12px/1 var(--I);letter-spacing:.14em;text-transform:uppercase;color:var(--bx);margin-top:14px}
-.night .steps small,.dark .steps small{color:var(--lil)}
+
+.steps small{display:block;font:700 13.5px/1 var(--I);color:var(--bx);margin-top:14px}
 
 /* ---------- lexique / cartes ---------- */
 .lex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:36px}
 .lex>div{border-top:2px solid var(--pline);padding:20px 0 24px}
 .lex h4{font:800 22px/1.2 var(--I);color:var(--bx)}
 .lex p{margin-top:6px;color:var(--ink)}
-.night .lex>div,.dark .lex>div{border-color:var(--line)}
-.night .lex h4,.dark .lex h4{color:var(--lil)}
-.night .lex p,.dark .lex p{color:var(--soft)}
+
 .cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:18px;margin-top:40px}
 .card{background:var(--card);border:1px solid rgba(60,30,20,.12);padding:28px 24px 26px;position:relative;box-shadow:0 14px 24px -20px rgba(0,0,0,.5)}
 .card .num{position:absolute;top:-22px;left:20px;width:44px;height:44px;font-size:20px}
 .card h4{font:800 21px/1.2 var(--S);color:var(--bx);margin-top:10px}
 .card p{margin-top:8px;font-size:15.5px;color:var(--ink)}
-.quote{border-left:5px solid var(--bx);padding:4px 0 4px 26px;margin-top:34px;font:700 clamp(20px,2vw,26px)/1.35 var(--S);color:var(--bx);max-width:40ch}
-.night .quote,.dark .quote{color:var(--text);border-color:var(--bx2)}
 
 /* ---------- page heads ---------- */
 .ph-head{position:relative;overflow:hidden;padding:calc(var(--navh) + 70px) 0 70px;background:radial-gradient(60% 90% at 100% 0%,rgba(85,24,122,.6),transparent 70%),radial-gradient(50% 80% at 0% 100%,rgba(122,10,10,.45),transparent 70%),var(--night)}
@@ -204,45 +193,13 @@ body.home .foot{display:none}
 .ph-head .ghost-word{bottom:-3vw;font-size:19vw;left:auto;right:-2vw}
 .ph-head h1{position:relative;z-index:2;font-size:clamp(46px,7.4vw,112px);line-height:.98}
 .ph-head h1 .A{display:inline}
-.ph-head .eb{position:relative;z-index:2;color:var(--lil)}
+
 .ph-head .mix .S{color:var(--lil)}
 .ph-head .mix .A{color:#fff}
-
-/* ---------- accueil : sections ---------- */
-.home-mun{display:grid;grid-template-columns:1.05fr .95fr;min-height:560px}
-.home-mun .l{padding:clamp(60px,8vw,110px) clamp(24px,5vw,80px) clamp(60px,8vw,110px) max(24px,calc((100vw - 1200px)/2))}
-.home-mun .r{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:50px 30px}
-.home-mun .r .O{position:absolute;font-size:clamp(120px,17vw,260px);line-height:.8;color:rgba(255,255,255,.16);left:-8%;bottom:-4%;white-space:nowrap}
-.formats{position:relative;z-index:2;display:grid;gap:14px;width:min(420px,100%)}
-.formats a{display:flex;align-items:center;gap:18px;padding:18px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);transition:background .2s,transform .25s}
-.formats a:hover{background:rgba(255,255,255,.16);transform:translateX(6px)}
-.formats b{font:800 22px/1.1 var(--S)}
-.formats small{display:block;font-size:14px;color:#f1dde8;margin-top:3px}
-.formats .num{background:#fff;color:var(--bx);width:50px;height:50px;font-size:22px}
-.formats a:nth-child(2) .num{color:var(--vi)}
-.rail{display:flex;gap:clamp(22px,3vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;padding:60px max(24px,calc((100vw - 1200px)/2)) 30px;margin-top:10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
-.rail>a{flex:0 0 clamp(200px,22vw,270px);scroll-snap-align:start}
-.rail>a:nth-child(odd) .fr-frame{transform:rotate(-1.5deg)}
-.rail>a:nth-child(even) .fr-frame{transform:rotate(1.5deg)}
-.rail .fr-frame{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.rail>a:hover .fr-frame{transform:rotate(0) translateY(-6px)}
-.rail h3{font:800 20px/1.2 var(--S);margin-top:16px}
-.rail .k{font:700 12px/1 var(--I);letter-spacing:.16em;text-transform:uppercase;color:var(--lil);margin-top:18px;display:block}
-.home-guides{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
-.covers{position:relative;height:clamp(300px,34vw,440px);margin-top:-130px}
-.covers a{position:absolute;width:72%;display:block}
-.covers a:nth-child(1){left:0;top:10%;--r:-5deg;z-index:1}
-.covers a:nth-child(2){right:0;top:34%;--r:4deg;z-index:2}
-.covers .pola .ph{aspect-ratio:16/9}
-.covers .pola .pc{font:italic 500 13.5px/1.3 var(--I);color:var(--muted)}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
-.trio .btn{width:100%;min-height:64px;font-size:17px}
-.trio-cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px;font-size:13.5px;text-align:center;opacity:.8}
-.cta{overflow:hidden}
-.cta .O{position:absolute;right:-3vw;bottom:-5vw;font-size:22vw;line-height:.8;color:rgba(255,255,255,.12);white-space:nowrap;pointer-events:none}
-.cta h2{font-size:clamp(46px,7vw,104px);line-height:.98;position:relative}
-.cta h2 .S{color:#fff}
-.cta h2 .A{color:#fff}
+/* une seule police par phrase : la couleur fait l'accent */
+.mix>span{font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important}
+.ph-head h1.mix{font-family:var(--A);font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+.hero .tag.mix{font-family:var(--I);font-weight:700;letter-spacing:-.015em}
 
 /* ---------- MUN : onglets ---------- */
 .tabs{display:flex;gap:8px;margin-top:38px;flex-wrap:wrap;position:sticky;top:calc(var(--navh) + 18px);z-index:20;padding:8px;background:rgba(239,226,199,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--pline);border-radius:999px;width:max-content;max-width:100%}
@@ -251,69 +208,48 @@ body.home .foot{display:none}
 .tabs button:nth-child(2)[aria-selected=true]{background:var(--vi)}
 .tabs button:nth-child(3)[aria-selected=true]{background:var(--ink)}
 .tp{display:none;padding-top:40px}
-.tp.on{display:block;animation:pin .45s ease}
+.tp.on{display:block;animation:tpin .55s cubic-bezier(.2,.8,.2,1) both}
 .tp-head{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:end}
 .tp-head .A{font-size:clamp(70px,10vw,150px);line-height:.8;color:var(--bx)}
 .tp:nth-of-type(2) .tp-head .A{color:var(--vi)}
 .tp:nth-of-type(3) .tp-head .A{color:var(--ink)}
 .tp-head p{font:700 clamp(19px,1.8vw,24px)/1.35 var(--S);color:var(--ink);max-width:36ch;padding-bottom:8px}
-.sub-t{font:800 clamp(26px,2.6vw,36px)/1.1 var(--S);color:var(--bx);margin-top:64px}
+.sub-t{display:flex;align-items:center;gap:18px;font:800 clamp(22px,2.2vw,28px)/1.2 var(--S);color:var(--ink);margin-top:60px}
 .roles{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px;margin-top:26px}
 .roles>div{background:var(--card);border-top:5px solid var(--bx);padding:22px 22px 24px;box-shadow:0 14px 24px -20px rgba(0,0,0,.5)}
 .roles>div:nth-child(even){border-color:var(--vi)}
 .roles h5{font:800 20px/1.2 var(--I)}
-.roles small{display:block;font:700 12px/1 var(--I);letter-spacing:.14em;text-transform:uppercase;color:var(--vi);margin-top:6px}
+.roles small{display:block;font:700 13.5px/1 var(--I);color:var(--vi);margin-top:6px}
 .roles p{margin-top:8px;font-size:15.5px;color:var(--muted)}
-.say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
-.say>div{background:var(--ink);color:var(--paper);padding:22px 24px}
-.say b{display:block;font:700 12px/1 var(--I);letter-spacing:.16em;text-transform:uppercase;color:#e7b9b9}
-.say q{display:block;font:700 19px/1.4 var(--S);margin-top:10px;quotes:"« " " »"}
 .ex{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.ex>span{font:700 12px/1 var(--I);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ex>span{font:700 13.5px/1 var(--I);color:var(--muted)}
 
 /* ---------- simulations ---------- */
-.sim{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,90px);align-items:center}
-.sim.rev{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
-.sim.rev .po{order:2}
-.sim .po{max-width:380px;justify-self:center;width:100%;padding-top:34px}
-.sim .po .fr-frame{transform:rotate(-2deg)}
-.sim.rev .po .fr-frame{transform:rotate(2deg)}
-.sim .no{font:400 clamp(90px,11vw,170px)/.8 var(--A);color:transparent;-webkit-text-stroke:1.5px rgba(122,10,10,.35);position:absolute;right:max(24px,calc((100vw - 1200px)/2));top:40px;pointer-events:none}
-.night .sim .no{-webkit-text-stroke-color:rgba(255,255,255,.14)}
-.when{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin-top:26px;font:800 clamp(15px,1.4vw,18px)/1.2 var(--I);letter-spacing:.02em;text-transform:uppercase}
-.when span{display:inline-flex;align-items:center}
-.when span+span:before{content:"";width:3px;height:22px;background:var(--bx);margin:0 16px}
-.when span:nth-child(3):before{background:var(--vi)}
-.night .when span+span:before{background:var(--bx2)}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.facts span{padding:8px 14px;border:1px solid var(--pline);font-size:14.5px;font-weight:600}
-.night .facts span{border-color:var(--line)}
-.camps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
-.camps>div{padding:16px;border-top:4px solid #3b62c8;background:rgba(255,255,255,.05)}
-.camps>div:nth-child(2){border-color:var(--bx2)}
-.camps>div:nth-child(3){border-color:#c9a24a}
-.camps h5{font:800 15px/1.2 var(--I)}
-.camps p{font-size:14px;color:var(--soft);margin-top:6px}
 
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 28px;padding-top:30px}
-.gi{display:flex;flex-direction:column}
-.gi .hang{cursor:zoom-in}
-.gi .fr-frame{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.gi:hover .fr-frame{transform:translateY(-6px)}
-.gi .eb{margin-top:22px;font-size:11.5px;letter-spacing:.18em}
-.gi h3{font:800 21px/1.18 var(--S);color:var(--bx);margin-top:8px}
-.gi .w{font:700 13px/1.5 var(--I);letter-spacing:.04em;text-transform:uppercase;margin-top:10px;color:var(--ink)}
-.gi .w i{font-style:normal;color:var(--bx);padding:0 6px}
-.gi .btn{margin-top:14px;align-self:flex-start}
-/* ---------- guides ---------- */
-.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,60px);margin-top:50px}
-.gcard .pola{--r:-1.5deg}
-.gcard:nth-child(2) .pola{--r:1.5deg}
-.gcard .pola .ph{aspect-ratio:16/9}
-.gcard h3{font:800 clamp(26px,2.6vw,36px)/1.1 var(--S);color:var(--bx);margin-top:30px}
-.gcard .sub{font-size:16.5px;color:var(--muted);margin-top:8px}
-.gcard .when{font-size:14px;margin-top:16px}
-.gcard .ctas{margin-top:20px}
+.sims{max-width:1080px;margin:0 auto;padding-top:20px}
+.sim{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-areas:"p h" "p b";column-gap:60px;align-content:start;padding:56px 0;border-bottom:1.5px solid rgba(36,16,24,.16)}
+.sim:last-child{border-bottom:0}
+.sim-p{grid-area:p;align-self:start}
+.sim-p .hang{cursor:zoom-in}
+.sim-p .fr-frame{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sim-p .hang:hover .fr-frame{transform:rotate(-1.5deg) translateY(-4px)}
+.sim-h{grid-area:h;padding-top:30px}
+.sim-b{grid-area:b}
+.sim .meta{display:flex;align-items:baseline;gap:14px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.sim .no{font:400 30px/1 var(--A);color:var(--bx)}
+.sim .fmt{font:700 13.5px/1.2 var(--I);color:var(--vi)}
+.sim h3{font:800 clamp(26px,2.8vw,38px)/1.08 var(--S);color:var(--ink);margin-top:16px}
+.sim .w{font:600 14px/1.5 var(--I);color:var(--muted);margin-top:10px}
+.sim .d{font:500 16px/1.65 var(--I);color:var(--ink);margin-top:22px;max-width:60ch}
+.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.aw{padding:14px 14px 13px;background:rgba(255,255,255,.42);border:1.5px solid rgba(36,16,24,.14);border-top:3px solid var(--vi)}
+.aw.b{border-top-color:var(--bx);background:rgba(255,255,255,.65)}
+.aw span{display:block;font:700 13.5px/1.25 var(--I);color:var(--muted)}
+.aw.b span{color:var(--bx)}
+.aw b{display:block;margin-top:8px;font:800 17px/1.2 var(--S);color:var(--ink)}
+.sim .lk{display:inline-block;margin-top:22px;font:700 14.5px/1.2 var(--I);color:var(--bx);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.sim .lk:hover{color:var(--vi)}
+
 .reader{background:var(--paper) var(--grain);color:var(--ink);min-height:100vh}
 .rd-bar{position:sticky;top:0;z-index:40;padding:calc(var(--navh) + 22px) 0 12px;background:linear-gradient(var(--paper) 82%,rgba(239,226,199,0))}
 .rd-bar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -345,17 +281,30 @@ body.home .foot{display:none}
 .lb-hint{text-align:center;color:rgba(255,255,255,.6);font-size:13px;padding:8px 14px max(12px,env(safe-area-inset-bottom))}
 
 /* ---------- bureau ---------- */
-.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 30px;margin-top:56px}
-.team .pola:nth-child(3n+1){--r:-2.5deg}.team .pola:nth-child(3n+2){--r:1.8deg}.team .pola:nth-child(3n){--r:-1deg}
-.team .role{display:inline-block;padding:5px 10px;font:700 11px/1.2 var(--I);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--bx)}
-.team .pola:nth-child(even) .role{background:var(--vi)}
-.team h4{font:800 22px/1.15 var(--S);margin-top:10px}
-.team .co{font:italic 500 14px/1.3 var(--I);color:var(--muted);margin-top:4px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:64px 30px;margin-top:40px}
+.team.top{grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 44px;max-width:1040px;margin:30px auto 0}
+.team.top+.team{margin-top:90px}
+.mb{position:relative}
+.mb-st{position:relative;aspect-ratio:4/5}
+.mb-st:before{content:"";position:absolute;left:0;right:0;bottom:0;top:22%;background:linear-gradient(160deg,var(--bx) 0%,#4a0a2a 55%,var(--vi) 100%);box-shadow:0 26px 40px -22px rgba(0,0,0,.7)}
+.mb-st:after{content:"";position:absolute;left:0;right:0;bottom:0;top:22%;background:var(--grain);opacity:.5;pointer-events:none;mix-blend-mode:overlay}
+.mb:nth-child(even) .mb-st:before{background:linear-gradient(200deg,var(--vi) 0%,#3a0d3e 55%,var(--bx) 100%)}
+.mb-st img{position:absolute;left:0;bottom:0;width:100%;height:auto;z-index:1;transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
+.mb:hover .mb-st img{transform:scale(1.04)}
+.mb-st .bar{position:absolute;left:0;right:0;bottom:0;width:auto;height:6px;z-index:2;margin:0}
+.mb-t{padding-top:16px}
+.mb .role{display:block;font:800 13.5px/1.3 var(--I);color:var(--bx)}
+.mb:nth-child(even) .role{color:var(--vi)}
+.mb h4{margin-top:6px;line-height:1.02;color:var(--ink)}
+.mb h4 .S{display:block;font:800 26px/1.05 var(--S);color:var(--bx)}
+.mb h4 .A{display:block;font:800 26px/1.05 var(--S);letter-spacing:-.01em;text-transform:none;overflow-wrap:anywhere}
+.mb .sch{display:inline-block;margin-top:10px;padding:4px 9px;border:1.5px solid currentColor;border-radius:999px;font:700 13.5px/1.2 var(--I);color:var(--muted)}
+.mb .co{font:600 13px/1.3 var(--I);color:var(--muted);margin-top:6px}
+.team.top .mb h4 .S,.team.top .mb h4 .A{font-size:30px}
 
 /* ---------- rejoindre / contact ---------- */
 .conds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:30px}
-.big-wa{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.big-wa h2{font-size:clamp(42px,5.6vw,84px);line-height:1}
+
 .faq{margin-top:30px;border-top:2px solid var(--pline)}
 .faq details{border-bottom:2px solid var(--pline)}
 .faq summary{list-style:none;cursor:pointer;padding:22px 50px 22px 0;font:800 clamp(18px,1.7vw,22px)/1.3 var(--S);color:var(--bx);position:relative}
@@ -363,62 +312,74 @@ body.home .foot{display:none}
 .faq summary:after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font:400 30px/1 var(--I);color:var(--ink)}
 .faq details[open] summary:after{content:"−"}
 .faq p{padding:0 0 24px;max-width:70ch}
-.chans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
-.chan{display:flex;flex-direction:column;padding:30px 26px;min-height:250px;position:relative;overflow:hidden}
-.chan.c1{background:#1fa855;color:#fff}
-.chan.c2{background:linear-gradient(135deg,#8a2387,#e1306c 60%,#f77737);color:#fff}
-.chan.c3{background:var(--bx);color:#fff}
-.chan .o{font:700 12px/1 var(--I);letter-spacing:.18em;text-transform:uppercase;opacity:.85}
-.chan h3{font:400 clamp(40px,4vw,58px)/.95 var(--A);text-transform:uppercase;margin-top:14px}
-.chan p{font-weight:600;margin-top:10px;word-break:break-word}
-.chan .btn{margin-top:auto;align-self:flex-start;background:#fff;color:var(--ink)}
-.chan .bigi{position:absolute;right:-24px;bottom:-30px;width:170px;height:170px;opacity:.14}
+.chans{margin-top:40px;border-top:2px solid var(--ink)}
+.chan{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:26px;padding:26px 8px;border-bottom:1.5px solid var(--pline);color:var(--ink);position:relative;transition:padding .35s cubic-bezier(.2,.8,.2,1),background .35s}
+.chan .ic{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.chan .ic svg{width:30px;height:30px}
+.chan.c1 .ic{background:#1fa855}
+.chan.c2 .ic{background:linear-gradient(135deg,#8a2387,#e1306c 60%,#f77737)}
+.chan.c3 .ic{background:var(--bx)}
+.chan h3{font:800 clamp(26px,2.8vw,38px)/1.05 var(--S);color:var(--ink)}
+.chan p{font:600 15.5px/1.4 var(--I);color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.chan .go{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 var(--I);color:var(--ink);white-space:nowrap}
+.chan .go i{font-style:normal;display:inline-flex;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,color .35s}
+.chan:hover{background:rgba(255,255,255,.4);padding-left:18px;padding-right:18px}
+.chan:hover .ic{transform:rotate(-8deg) scale(1.06)}
+.chan:hover .go i{background:var(--ink);color:var(--paper);transform:translateX(4px)}
 
 /* ---------- pied de page ---------- */
 .foot{position:relative;overflow:hidden;padding:90px 0 30px;background:var(--night)}
 .foot .huge{font:400 clamp(90px,21vw,330px)/.8 var(--A);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.14);white-space:nowrap;margin:0 0 -.12em -.04em;pointer-events:none}
 .foot .top{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;position:relative}
-.foot .seal{width:84px}
-.foot h5{font:700 12px/1 var(--I);letter-spacing:.18em;text-transform:uppercase;color:var(--lil);margin-bottom:16px}
+.foot .seal{width:96px}
 .foot nav a{display:block;padding:5px 0;color:var(--soft);font-weight:500}
 .foot nav a:hover{color:var(--text)}
 .foot .contact3{display:grid;gap:10px}
 .foot .contact3 .btn{justify-content:flex-start}
 .foot .bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:50px;padding-top:24px}
-.schools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.schools .ch{background:#fff;border-radius:10px;padding:8px 12px;display:flex;align-items:center;height:58px}
-.schools .ch img{height:40px;width:auto}
+.schools{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.schools .ch{display:flex;align-items:center}
+.schools .ch img{height:52px;width:auto;display:block}
 .foot small{color:var(--soft);font-size:13.5px}
 .contact3{display:grid;gap:10px}
 .contact3 .btn{width:100%}
 
 /* ---------- responsive ---------- */
 @media (max-width:1120px){
-  .links,.nav>.btn{display:none}
+  .links{display:none}
   .burger{display:flex}
-  .nav .lang{margin-left:auto}
+  .nav .lang{margin-left:0}
+  .nav-wa{margin-left:auto}
 }
 @media (max-width:980px){
   .hero-in{grid-template-columns:1fr;gap:0;align-content:center}
   .fan{display:none}
-  .home-mun,.home-guides,.sim,.sim.rev,.big-wa,.foot .top{grid-template-columns:1fr}
-  .home-mun .l{padding:70px 24px 60px}
-  .home-mun .r{padding:60px 24px 70px}
-  .covers{margin-top:0;height:min(80vw,440px)}
-  .sim.rev .po{order:0}
+  .foot .top{grid-template-columns:1fr}
+
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps>div:after{display:none}
   .lex,.cards,.roles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .team,.gal{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .chans{grid-template-columns:1fr}
+  .team{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sim{grid-template-columns:minmax(0,240px) minmax(0,1fr);column-gap:36px}
+  .team.top{gap:40px 24px}
+  .team.top .mb h4 .S,.team.top .mb h4 .A{font-size:24px}
+  .chan{grid-template-columns:48px minmax(0,1fr) auto;gap:14px;padding:20px 2px}
+  .chan .ic{width:48px;height:48px}.chan .ic svg{width:23px;height:23px}
+  .chan h3{font-size:22px}
+  .chan p{font-size:13.5px}
+  .chan .go b{display:none}
+  .chan .go i{width:40px;height:40px}
 }
 @media (max-width:640px){
   :root{--navh:66px}
   body{font-size:16px}
   .wrap{width:calc(100% - 36px)}
   .nav{top:10px;width:calc(100% - 16px);padding:6px 6px 6px 8px;gap:8px}
+  .nav-wa .lg-l{display:none}.nav-wa .sm-l{display:inline}
+  .nav-wa{padding:8px 13px;gap:7px;font-size:13.5px;min-height:40px}
   .brand img{width:44px}
   .brand span{font-size:21px}
+  .nav{gap:6px}
   .lang button{min-width:38px;min-height:36px}
   .hero{min-height:560px}
   .hero-in{padding-top:calc(var(--navh) + 14px)}
@@ -430,18 +391,28 @@ body.home .foot{display:none}
   .marq span{font-size:19px}
   .band{padding:64px 0}
   .ph-head{padding:calc(var(--navh) + 46px) 0 46px}
-  .steps,.lex,.cards,.roles,.say,.conds,.camps,.gcards{grid-template-columns:1fr}
+  .steps,.lex,.cards,.roles,.conds{grid-template-columns:1fr}
   .cards{gap:34px}
   .steps>div{display:grid;grid-template-columns:58px 1fr;column-gap:16px}
   .steps>div .num{grid-row:span 3}
   .steps h4{margin-top:4px}
-  .team,.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
-  .gal{gap:44px 16px}
-  .gi h3{font-size:17px}
-  .gi .w{font-size:11.5px}
-  .team h4{font-size:18px}
-  .trio,.trio-cap{grid-template-columns:1fr}
-  .trio-cap{display:none}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
+  .sim{grid-template-columns:minmax(0,40%) minmax(0,1fr);grid-template-areas:"p h" "b b";column-gap:18px;padding:40px 0}
+  .sim-h{padding-top:24px}
+  .sim .no{font-size:24px}.sim .meta{flex-wrap:wrap;gap:4px 10px}.sim .fmt{font-size:12.5px}
+  .sim h3{font-size:21px}
+  .sim .w{font-size:12.5px}
+  .sim .d{font-size:15px}
+  .awards{grid-template-columns:1fr;gap:8px}
+  .aw{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 13px}
+  .aw b{margin-top:0;font-size:16px}
+  .team,.team.top{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 16px}
+  .team.top .mb:first-child{grid-column:1/-1;width:68%;justify-self:center}
+  .team.top+.team{margin-top:44px}
+  .mb h4 .S,.team.top .mb h4 .S,.mb h4 .A,.team.top .mb h4 .A{font-size:min(19px,4.6vw);overflow-wrap:normal}
+  .team.top .mb:first-child h4 .S,.team.top .mb:first-child h4 .A{font-size:24px}
+  .mb .role{font-size:12.5px}
+
   .tabs{width:100%;border-radius:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px}
   .tabs button{padding:10px 6px;font-size:14px;border-radius:14px}
   .tp-head{grid-template-columns:1fr;gap:10px}
@@ -455,34 +426,146 @@ body.home .foot{display:none}
   .rd-bar{padding-top:calc(var(--navh) + 12px)}
   .rd-bar .wrap{gap:8px}
   .rd-full{padding:9px 12px}
-  .sim .no{top:24px;font-size:84px}
   .foot{padding-top:60px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- sous-onglets MUN ---------- */
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:44px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.subnav button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 18px 9px 10px;border-radius:999px;border:1.5px solid rgba(36,19,15,.25);font:700 14.5px/1 var(--I);color:var(--ink);transition:background .25s,color .25s,border-color .25s,transform .25s}
+.subnav button i{font-style:normal;display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:rgba(36,19,15,.08);font-size:12.5px}
+.subnav button:hover{border-color:var(--ink);transform:translateY(-2px)}
+.subnav button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.subnav button[aria-selected=true] i{background:var(--bx);color:#fff}
+.sp{display:none;padding-top:10px}
+.sp.on{display:block;animation:tpin .5s cubic-bezier(.2,.8,.2,1) both}
+.sp>.sub-t:first-child{margin-top:40px}
+.sp-intro{font:500 17px/1.65 var(--I);color:var(--ink);max-width:68ch;margin-top:14px}
+.tl{margin-top:30px;border-left:3px solid var(--bx);padding-left:0}
+.tl>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;padding:18px 0 18px 26px;position:relative;border-bottom:1px solid var(--pline)}
+.tl>div:before{content:"";position:absolute;left:-9px;top:25px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--bx)}
+.tl>div:nth-child(even):before{border-color:var(--vi)}
+.tl time{font:400 24px/1 var(--A);color:var(--bx);padding-top:3px}
+.tl time small{display:block;font:700 13.5px/1 var(--I);color:var(--muted);margin-top:8px}
+.tl h4{font:800 19px/1.25 var(--I);color:var(--ink)}
+.tl p{font-size:15.5px;color:var(--muted);margin-top:5px;max-width:64ch}
+.phr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.phr>div{background:var(--card);border-left:5px solid var(--bx);padding:18px 22px;box-shadow:0 14px 24px -20px rgba(0,0,0,.5)}
+.phr>div:nth-child(even){border-left-color:var(--vi)}
+.phr b{display:block;font:700 13.5px/1.2 var(--I);color:var(--muted)}
+.phr q{display:block;font:700 18px/1.45 var(--S);color:var(--ink);margin-top:8px;quotes:"« " " »"}
+.phr small{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+.rules{margin-top:26px;display:grid;gap:10px;max-width:780px;counter-reset:r}
+.rules li{list-style:none;position:relative;padding:14px 18px 14px 58px;background:var(--card);box-shadow:0 14px 24px -20px rgba(0,0,0,.5);font-weight:600;color:var(--ink);counter-increment:r}
+.rules li:before{content:counter(r);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--bx);color:#fff;font:400 16px/30px var(--A);text-align:center}
+.rules li span{display:block;font-weight:500;font-size:15px;color:var(--muted);margin-top:2px}
+.doc{margin-top:30px;max-width:760px;background:#fffaf0;padding:38px 42px 34px;box-shadow:0 26px 44px -26px rgba(0,0,0,.6);border-top:6px solid var(--bx);position:relative}
+.doc .hd{font:700 13.5px/1.3 var(--I);color:var(--muted)}
+.doc h4{font:800 24px/1.2 var(--S);color:var(--ink);margin-top:6px}
+.doc p{margin-top:14px;font-size:16px;line-height:1.65;color:var(--ink)}
+.doc p em{font-style:normal;font-weight:800;color:var(--bx)}
+.doc .lbl{display:inline-block;margin-top:22px;font:700 13.5px/1 var(--I);color:#fff;background:var(--vi);padding:5px 9px}
+.verbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.verbs span{padding:7px 13px;border-radius:999px;background:var(--card);border:1.5px solid rgba(36,19,15,.18);font:700 14px/1 var(--I);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.obj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.obj>div{background:var(--card);padding:20px 22px;box-shadow:0 14px 24px -20px rgba(0,0,0,.5);border-top:4px solid var(--ink)}
+.obj small{font:700 13.5px/1 var(--I);color:var(--vi)}
+.obj h4{font:800 19px/1.2 var(--I);color:var(--bx)}
+.obj p{font-size:15px;color:var(--muted);margin-top:5px}
+.note{margin-top:22px;padding:14px 18px;border:1.5px dashed rgba(36,19,15,.35);font-weight:600;color:var(--ink);max-width:780px}
+/* ---------- prochaine simulation ---------- */
+.nx{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:64px;align-items:center;max-width:1040px;margin:0 auto;padding:30px 0 20px}
+.nx-empty .fr-frame{background:none;padding:0;border:2px dashed rgba(36,19,15,.28);box-shadow:none}
+.nx-empty .fr-frame>div{aspect-ratio:707/1000;background:none}
+.nx-empty .hang .str path{stroke:rgba(36,19,15,.3)}.nx-empty .hang .str circle{fill:rgba(36,19,15,.35)}
+.nx-empty h2{font:800 clamp(26px,2.8vw,38px)/1.15 var(--S);color:var(--muted)}
+.nx-empty p{margin-top:14px;font-size:17px;color:var(--muted)}
+.nx-empty .btn{margin-top:28px}
+.nx h2.ti{font:800 clamp(30px,3.4vw,48px)/1.08 var(--S);color:var(--ink)}
+.nx .fmt{font:700 13.5px/1.2 var(--I);color:var(--vi)}
+.nx .info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;border-top:2px solid var(--ink);border-bottom:1.5px solid var(--pline)}
+.nx .info>div{padding:14px 14px 14px 0}
+.nx .info span{display:block;font:700 13.5px/1.2 var(--I);color:var(--muted)}
+.nx .info b{display:block;font:800 19px/1.25 var(--S);color:var(--ink);margin-top:6px}
+.nx .d{font:500 17px/1.65 var(--I);color:var(--ink);margin-top:22px;max-width:60ch}
+.nx .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* ---------- mentions légales ---------- */
+.legal{max-width:820px}
+.legal h2{font:800 clamp(24px,2.4vw,32px)/1.15 var(--S);color:var(--bx);margin-top:54px}
+.legal h2:first-child{margin-top:0}
+.legal p,.legal li{font-size:16.5px;line-height:1.7;color:var(--ink);margin-top:12px}
+.legal ul{padding-left:22px}
+.legal a{color:var(--bx);text-decoration:underline;text-underline-offset:3px}
+.foot .legal-l{color:var(--soft);text-decoration:underline;text-underline-offset:3px;margin-left:14px}
+/* ---------- animations ---------- */
+.wipe{position:fixed;inset:0;z-index:90;pointer-events:none;transform:translateX(-101%);background:linear-gradient(100deg,var(--bx) 0 50%,var(--vi) 50% 100%)}
+.wipe:after{content:"";position:absolute;inset:0;background:url(img/logo-club.webp) center/min(30vw,220px) auto no-repeat;opacity:.95}
+.wipe.run{animation:wipe .72s cubic-bezier(.77,0,.18,1) both}
+@keyframes wipe{0%{transform:translateX(-101%)}42%,56%{transform:translateX(0)}100%{transform:translateX(101%)}}
+.prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:71;pointer-events:none;background:rgba(255,255,255,.75);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+@keyframes pgin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.page.on .ph-head .ghost-word{animation:drift 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drift{from{opacity:0;transform:translateX(12%)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.mb.rv .mb-st img{transform:translateY(14%);transition:transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .15s)}
+.mb.rv.in .mb-st img{transform:none}
+.mb.rv.in:hover .mb-st img{transform:scale(1.04);transition-delay:0s}
+.aw.rv{transform:translateY(14px) scale(.97)}
+.aw.rv.in{transform:none}
+@keyframes tpin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+body.menu-on .menu a.m{opacity:1;transform:none}
+body.menu-on .menu a.m:nth-child(2){transition-delay:.05s}body.menu-on .menu a.m:nth-child(3){transition-delay:.1s}body.menu-on .menu a.m:nth-child(4){transition-delay:.15s}body.menu-on .menu a.m:nth-child(5){transition-delay:.2s}body.menu-on .menu a.m:nth-child(6){transition-delay:.25s}
+body.menu-on .menu .contact3{opacity:1;transform:none}
+.fan a:nth-child(2) .hang{animation-delay:-1.6s;animation-duration:5.4s}
+.fan a:nth-child(3) .hang{animation-delay:-3s;animation-duration:5.1s}
+@keyframes swing{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,168,85,.5)}55%{box-shadow:0 0 0 9px rgba(31,168,85,0)}}
+.lk{transition:color .2s,text-underline-offset .25s}.lk:hover{text-underline-offset:8px}
+/* ---------- tablette et téléphone (après les styles de base, pour les remplacer) ---------- */
+@media (max-width:980px){
+  .phr,.obj,.two{grid-template-columns:1fr}
+  .nx{grid-template-columns:1fr;gap:34px;padding-top:10px}
+  .nx>.hang,.nx>div:first-child{max-width:240px}
+  .nx .info{grid-template-columns:1fr}
+  .nx .info>div{padding:10px 0;border-bottom:1px solid var(--pline)}
+  .nx-empty{text-align:left}
+  .two{gap:0}
+  .tl>div{grid-template-columns:1fr;gap:6px;padding-left:22px}
+  .tl time{font-size:20px}.tl time small{display:inline;margin:0 0 0 8px}
+  .doc{padding:26px 20px 24px}
+  .subnav{flex-wrap:nowrap;overflow-x:auto;margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px;scrollbar-width:none}
+  .subnav::-webkit-scrollbar{display:none}
+  .subnav button{flex:none}
+}
+@media (max-width:480px){
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.wipe,.prog{display:none}}
 </style>
 </head>
 <body class="lang-fr">
-<div class="topline" aria-hidden="true"></div>
+<div class="topline" aria-hidden="true"></div><div class="prog" aria-hidden="true"></div><div class="wipe" aria-hidden="true"></div>
 
 <header class="nav" id="top">
-  <a class="brand" href="#accueil" aria-label="MUN'int, accueil"><img src="img/logo_munint_hd.webp" alt=""><span>MUN'INT</span></a>
+  <a class="brand" href="#accueil" aria-label="MUN'int, accueil"><img src="img/logo-club.webp" alt="" width="543" height="479"><span>MUN'INT</span></a>
   <nav class="links" aria-label="Menu">
     <a href="#accueil" data-p="accueil">{{Accueil||Home}}</a>
+    <a class="[[NEXT_CLS]]" href="#prochaine" data-p="prochaine" data-track="nav-prochaine">{{Prochaine simulation||Next simulation}}</a>
     <a href="#mun" data-p="mun">{{Qu'est-ce qu'un MUN ?||What is a MUN?}}</a>
     <a href="#simulations" data-p="simulations">Simulations</a>
-    <a href="#guides" data-p="guides">{{Guides d'étude||Study guides}}</a>
     <a href="#bureau" data-p="bureau">{{Le bureau||The board}}</a>
     <a href="#contact" data-p="contact">Contact</a>
   </nav>
+  <a class="btn wa sm nav-wa" data-lien="whatsapp" data-track="nav-whatsapp">[[ICON_WA]]<span class="lg-l">{{Rejoindre le WhatsApp||Join the WhatsApp}}</span><span class="sm-l">WhatsApp</span></a>
   <div class="lang" role="group" aria-label="Langue"><button id="b-fr" class="on" type="button">FR</button><button id="b-en" type="button">EN</button></div>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
   <a class="m" href="#accueil" data-p="accueil">{{Accueil||Home}}</a>
+  <a class="m [[NEXT_CLS]]" href="#prochaine" data-p="prochaine">{{Prochaine simulation||Next simulation}}</a>
   <a class="m" href="#mun" data-p="mun">{{Le MUN||MUN}}</a>
   <a class="m" href="#simulations" data-p="simulations">Simulations</a>
-  <a class="m" href="#guides" data-p="guides">{{Guides||Guides}}</a>
   <a class="m" href="#bureau" data-p="bureau">{{Le bureau||The board}}</a>
   <a class="m" href="#contact" data-p="contact">Contact</a>
   <div class="contact3">[[CONTACT3]]</div>
@@ -497,7 +580,6 @@ body.home .foot{display:none}
       <div class="seal rise" role="img" aria-label="Logo MUN'int"></div>
       <h1 class="rise d1"><span class="big">MUN'INT</span>
         <span class="tag mix"><span class="I">{{Le club de||The}}</span> <span class="A">{{débat onusien||UN-style debate}}</span> <span class="S">{{de l'INT.||club of INT.}}</span></span></h1>
-      <p class="where rise d2">Télécom SudParis · IMT Business School · Évry</p>
       <div class="ctas rise d3">
         <a class="btn wa lg" data-lien="whatsapp" data-track="hero-whatsapp">[[ICON_WA]]{{Rejoindre la communauté||Join the community}}</a>
         <a class="btn ghost lg" href="#simulations" data-track="hero-simulations">{{Nos simulations||Our simulations}} <span class="ar">→</span></a>
@@ -510,17 +592,22 @@ body.home .foot{display:none}
 
 </main>
 
+<!-- ===================== PROCHAINE SIMULATION ===================== -->
+<main class="page" id="p-prochaine">
+<section class="ph-head"><div class="wrap">
+  <h1 class="mix rise d1"><span class="A">{{Prochaine simulation||Next simulation}}</span></h1>
+</div></section>
+<section class="paper band"><div class="wrap">[[PROCHAINE]]</div></section>
+</main>
+
 <!-- ===================== QU'EST-CE QU'UN MUN ===================== -->
 <main class="page" id="p-mun">
 <section class="ph-head"><div class="ghost-word" aria-hidden="true">MUN</div><div class="wrap">
-  <span class="eb rise">Model United Nations</span>
-  <h1 class="mix rise d1" style="margin-top:14px"><span class="S">{{Qu'est-ce qu'un||What is a}}</span> <span class="A">MUN ?</span></h1>
+  <h1 class="mix rise d1"><span class="S">{{Qu'est-ce qu'un||What is a}}</span> <span class="A">MUN ?</span></h1>
 </div></section>
 
 <section class="paper band" style="padding-top:70px"><div class="wrap">
-  <span class="eb">{{Le principe||The idea}}</span>
   <h2 class="t">{{Une simulation de l'ONU||A UN simulation}}</h2>
-  <div class="bar"></div>
   <p class="lead" style="color:var(--ink)">{{Chaque participant représente un pays et défend sa position, pas son avis personnel. On parle à la troisième personne (« La France estime que… »), on lève sa pancarte pour demander la parole, et c'est la présidence qui la donne.||Each participant represents a country and defends its position, not their personal opinion. You speak in the third person ("France believes that…"), raise your placard to ask for the floor, and the chair gives it.}}</p>
 
   <div class="tabs" role="tablist" aria-label="Formats">
@@ -531,90 +618,313 @@ body.home .foot{display:none}
 
   <!-- MUN classique -->
   <div class="tp on" id="mun-classique" role="tabpanel" aria-labelledby="t-classique">
-    <div class="tp-head"><span class="A">{{Classique||Classic}}</span><p>{{Un comité de l'ONU, des pays, et un texte à faire voter : la résolution.||A UN committee, countries, and a text to vote on: the resolution.}}</p></div>
-    <h3 class="sub-t">{{Qui fait quoi||Who does what}}</h3>
-    <div class="roles" style="--n:3">
-      <div><h5>{{La présidence||The chair}}</h5><p>{{Ouvre la séance, donne la parole, tient le temps, accepte ou refuse les motions et organise le vote.||Opens the session, gives the floor, keeps time, accepts or rejects motions and runs the vote.}}</p></div>
-      <div><h5>{{Les délégations||The delegations}}</h5><p>{{Chacun représente un pays. On défend la position de son pays et on cherche des alliés.||Each represents a country, defends its position and looks for allies.}}</p></div>
-      <div><h5>{{Les rédacteurs||The drafters}}</h5><p>{{Plusieurs délégations signent ensemble un projet de résolution. Les autres peuvent l'amender.||Several delegations sign a draft resolution together. The others can amend it.}}</p></div>
+    <div class="tp-head"><span class="A">{{Classique||Classic}}</span><p>{{Un comité, des pays, et un texte à faire voter.||A committee, countries, and a text to vote on.}}</p></div>
+    <div class="subnav" role="tablist" aria-label="Classique">
+      <button type="button" role="tab" aria-selected="true" data-sp="c-base"><i>1</i>{{L'essentiel||The basics}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="c-deroule"><i>2</i>{{Le déroulé||Step by step}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="c-motions"><i>3</i>{{Motions et points||Motions and points}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="c-phrases"><i>4</i>{{Les phrases||What to say}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="c-texte"><i>5</i>{{Le texte final||The final text}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="c-discours"><i>6</i>{{Le discours||The speech}}</button>
     </div>
-    <h3 class="sub-t">{{Le déroulé||How it goes}}</h3>
-    <div class="steps alt" style="--n:5">
-      <div><span class="num">1</span><h4>{{L'appel||Roll call}}</h4><p>{{Chaque délégation répond « présente ».||Each delegation answers "present".}}</p></div>
-      <div><span class="num">2</span><h4>{{Les discours||Speeches}}</h4><p>{{Une minute par délégation pour poser sa position.||One minute per delegation to set out its position.}}</p></div>
-      <div><span class="num">3</span><h4>{{Les débats||Debates}}</h4><p>{{Débat modéré, puis débat libre pour négocier et rédiger.||Moderated debate, then free debate to negotiate and draft.}}</p></div>
-      <div><span class="num">4</span><h4>{{Les amendements||Amendments}}</h4><p>{{On modifie les projets de résolution.||Draft resolutions are modified.}}</p></div>
-      <div><span class="num">5</span><h4>{{Le vote||The vote}}</h4><p>{{Une délégation, une voix.||One delegation, one vote.}}</p></div>
+
+    <div class="sp on" id="c-base">
+      <h3 class="sub-t">{{Qui fait quoi||Who does what}}</h3>
+      <div class="roles" style="--n:3">
+        <div><h5>{{La présidence||The chair}}</h5><p>{{Ouvre la séance, donne la parole, tient le temps, accepte ou refuse les motions et organise le vote.||Opens the session, gives the floor, keeps time, accepts or rejects motions and runs the vote.}}</p></div>
+        <div><h5>{{Les délégations||The delegations}}</h5><p>{{Chacun représente un pays. On défend la position de son pays, pas son avis personnel, et on cherche des alliés.||Each represents a country, defends its position rather than a personal opinion, and looks for allies.}}</p></div>
+        <div><h5>{{Les signataires||The sponsors}}</h5><p>{{Au moins 3 délégations signent un projet de texte et le présentent ensemble. Les autres peuvent l'amender.||At least 3 delegations sign a draft and present it together. The others can amend it.}}</p></div>
+      </div>
+      <h3 class="sub-t">{{Les règles d'or||The golden rules}}</h3>
+      <ol class="rules">
+        <li>{{On parle au nom de sa délégation, jamais en son nom propre.||You speak for your delegation, never for yourself.}}<span>{{« La France estime que… », pas « je pense que… ».||"France believes that…", not "I think that…".}}</span></li>
+        <li>{{On lève sa pancarte pour parler, pour poser une motion et pour voter.||You raise your placard to speak, to make a motion and to vote.}}<span>{{C'est la présidence qui donne la parole.||The chair gives the floor.}}</span></li>
+        <li>{{On respecte son temps de parole.||You keep to your speaking time.}}<span>{{Le temps restant peut être cédé à la présidence ou à une autre délégation.||Remaining time can be yielded to the chair or to another delegation.}}</span></li>
+        <li>{{Une délégation, une voix.||One delegation, one vote.}}<span>{{Un texte est adopté à la majorité simple. Une abstention ne compte ni pour ni contre.||A text passes by simple majority. An abstention counts neither for nor against.}}</span></li>
+        <li>{{On ne sort pas de la date de la simulation.||You stay at the date of the simulation.}}<span>{{Aucun argument ne peut s'appuyer sur ce qui s'est passé après.||No argument may rely on what happened afterwards.}}</span></li>
+      </ol>
     </div>
-    <h3 class="sub-t">{{Motions et points||Motions and points}}</h3>
-    <div class="lex">
-      <div><h4>{{Débat modéré||Moderated debate}}</h4><p>{{Un sujet précis, des orateurs tour à tour, un temps fixé.||A precise topic, speakers in turn, a set time.}}</p></div>
-      <div><h4>{{Débat libre||Free debate}}</h4><p>{{On se lève, on circule, on négocie et on rédige.||You get up, move around, negotiate and draft.}}</p></div>
-      <div><h4>{{Clôture du débat||Closure of debate}}</h4><p>{{On passe au vote.||Move to the vote.}}</p></div>
-      <div><h4>{{Point d'ordre||Point of order}}</h4><p>{{La procédure n'est pas respectée.||The procedure is not being followed.}}</p></div>
-      <div><h4>{{Point d'information||Point of information}}</h4><p>{{Une question à l'orateur, après son discours.||A question to the speaker, after their speech.}}</p></div>
-      <div><h4>{{Point de privilège||Point of privilege}}</h4><p>{{Un problème pratique : on n'entend pas, il fait froid…||A practical problem: you can't hear, it's cold…}}</p></div>
+
+    <div class="sp" id="c-deroule">
+      <h3 class="sub-t">{{Une séance de deux heures||A two-hour session}}</h3>
+      <p class="sp-intro">{{Les temps sont indicatifs : la présidence les ajuste selon le rythme des débats.||Timings are a guide: the chair adjusts them to the pace of debate.}}</p>
+      <div class="tl">
+        <div><time>0:00<small>10 min</small></time><div><h4>{{Accueil et rappel des règles||Welcome and rules}}</h4><p>{{Chacun reçoit sa délégation et sa fiche pays.||Everyone receives their delegation and country brief.}}</p></div></div>
+        <div><time>0:10<small>5 min</small></time><div><h4>{{L'appel||Roll call}}</h4><p>{{La présidence appelle chaque pays, qui répond « présente ».||The chair calls each country, which answers "present".}}</p></div></div>
+        <div><time>0:15<small>25 min</small></time><div><h4>{{Les discours d'ouverture||Opening speeches}}</h4><p>{{Une minute par délégation pour poser sa position. On repère ses alliés.||One minute per delegation to set out its position. Spot your allies.}}</p></div></div>
+        <div><time>0:40<small>15 min</small></time><div><h4>{{Le débat modéré||Moderated debate}}</h4><p>{{Sur un sujet précis, les orateurs prennent la parole tour à tour, avec un temps fixé.||On a precise topic, speakers take the floor in turn, with a set time.}}</p></div></div>
+        <div><time>0:55<small>25 min</small></time><div><h4>{{Le débat libre||Free debate}}</h4><p>{{On se lève, on circule, on négocie et on rédige les projets de texte.||Everyone gets up, moves around, negotiates and drafts.}}</p></div></div>
+        <div><time>1:20<small>10 min</small></time><div><h4>{{La présentation des projets||Presenting the drafts}}</h4><p>{{Les signataires lisent leur texte (2 minutes), puis répondent aux questions.||Sponsors read their text (2 minutes), then answer questions.}}</p></div></div>
+        <div><time>1:30<small>15 min</small></time><div><h4>{{Les amendements||Amendments}}</h4><p>{{On ajoute, supprime ou modifie un paragraphe. Chaque amendement est voté.||A paragraph is added, removed or changed. Each amendment is voted on.}}</p></div></div>
+        <div><time>1:45<small>10 min</small></time><div><h4>{{Le vote||The vote}}</h4><p>{{Les projets sont votés dans l'ordre de présentation. Dès qu'un texte est adopté, la séance s'arrête là.||Drafts are voted in the order presented. As soon as one passes, the session ends there.}}</p></div></div>
+        <div><time>1:55<small>5 min</small></time><div><h4>{{La clôture||Closing}}</h4><p>{{La présidence lève la séance.||The chair closes the session.}}</p></div></div>
+      </div>
     </div>
-    <div class="say">
-      <div><b>{{Pour demander la parole||To take the floor}}</b><q>{{La délégation de la France propose un débat libre de 15 minutes.||The delegation of France moves for a 15-minute free debate.}}</q></div>
-      <div><b>{{Pour négocier||To negotiate}}</b><q>{{Nous pourrions soutenir votre texte si vous ajoutez un paragraphe sur…||We could support your text if you add a paragraph on…}}</q></div>
+
+    <div class="sp" id="c-motions">
+      <div class="two">
+        <div>
+          <h3 class="sub-t">{{Les motions||Motions}}</h3>
+          <p class="sp-intro">{{Une motion propose de changer ce que fait le comité. La présidence l'accepte ou la refuse, puis le comité vote.||A motion proposes to change what the committee does. The chair accepts or rejects it, then the committee votes.}}</p>
+          <div class="lex" style="grid-template-columns:1fr">
+            <div><h4>{{Débat modéré||Moderated debate}}</h4><p>{{Un sujet précis, une durée totale et un temps par orateur.||A precise topic, a total time and a time per speaker.}}</p></div>
+            <div><h4>{{Débat libre||Free debate}}</h4><p>{{Une durée : on circule, on négocie, on rédige.||A duration: move around, negotiate, draft.}}</p></div>
+            <div><h4>{{Présentation d'un projet||Introducing a draft}}</h4><p>{{Les signataires présentent leur texte au comité.||Sponsors present their text to the committee.}}</p></div>
+            <div><h4>{{Clôture du débat||Closure of debate}}</h4><p>{{On arrête de débattre et on passe au vote.||Debate stops and the vote begins.}}</p></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="sub-t">{{Les points||Points}}</h3>
+          <p class="sp-intro">{{Un point ne change pas le débat : il signale un problème ou pose une question.||A point does not change the debate: it flags a problem or asks a question.}}</p>
+          <div class="lex" style="grid-template-columns:1fr">
+            <div><h4>{{Point d'ordre||Point of order}}</h4><p>{{La procédure n'est pas respectée.||The procedure is not being followed.}}</p></div>
+            <div><h4>{{Point d'information||Point of information}}</h4><p>{{Une question à l'orateur, après son discours.||A question to the speaker, after their speech.}}</p></div>
+            <div><h4>{{Point de privilège||Point of privilege}}</h4><p>{{Un problème pratique : on n'entend pas, il fait froid…||A practical problem: you can't hear, it's cold…}}</p></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="ex"><span>{{Nos simulations de ce format||Our sessions in this format}}</span><a class="btn ink sm" href="#simulations" data-track="mun-ex-classique">{{Le trafic d'armes illégales||Illegal arms trafficking}} <span class="ar">→</span></a></div>
+
+    <div class="sp" id="c-phrases">
+      <h3 class="sub-t">{{En séance||In session}}</h3>
+      <div class="phr">
+        <div><b>{{Proposer un débat modéré||Moving a moderated debate}}</b><q>{{La délégation du Japon propose un débat modéré de 10 minutes sur le FMI.||The delegation of Japan moves for a 10-minute moderated debate on the IMF.}}</q></div>
+        <div><b>{{Proposer un débat libre||Moving a free debate}}</b><q>{{La délégation de la France propose un débat libre de 15 minutes.||The delegation of France moves for a 15-minute free debate.}}</q></div>
+        <div><b>{{Passer au vote||Moving to the vote}}</b><q>{{La délégation du Canada propose de clore le débat et de passer au vote.||The delegation of Canada moves to close debate and move to the vote.}}</q></div>
+        <div><b>{{Commencer un discours||Opening a speech}}</b><q>{{Monsieur le Président, chers collègues…||Mr President, fellow delegates…}}</q></div>
+      </div>
+      <h3 class="sub-t">{{En coulisses||Behind the scenes}}</h3>
+      <div class="phr">
+        <div><b>{{Poser ses conditions||Setting conditions}}</b><q>{{Nous pourrions soutenir votre texte si vous ajoutez un paragraphe sur…||We could support your text if you add a paragraph on…}}</q></div>
+        <div><b>{{Tenir sa ligne||Holding your line}}</b><q>{{Sur ce point, notre délégation ne peut pas aller plus loin.||On this point, our delegation cannot go further.}}</q></div>
+        <div><b>{{Rallier des signataires||Gathering sponsors}}</b><q>{{Nos positions sont proches : rejoignez-nous comme signataires.||Our positions are close: join us as sponsors.}}</q></div>
+        <div><b>{{Bloqué ?||Stuck?}}</b><q>{{Allez voir un pays de votre bloc, ou proposez un amendement d'une phrase.||Go and see a country in your bloc, or propose a one-sentence amendment.}}</q></div>
+      </div>
+    </div>
+
+    <div class="sp" id="c-texte">
+      <h3 class="sub-t">{{Un texte en deux parties||A text in two parts}}</h3>
+      <div class="two">
+        <div>
+          <p class="sp-intro"><b>{{Le préambule||The preamble}}</b> : {{le constat, ce que l'on observe et ce qui inquiète.||the findings: what is observed and what is of concern.}}</p>
+          <div class="verbs"><span>{{Constatant||Noting}}</span><span>{{Préoccupés par||Concerned by}}</span><span>{{Rappelant||Recalling}}</span><span>{{Reconnaissant||Recognising}}</span></div>
+        </div>
+        <div>
+          <p class="sp-intro"><b>{{Le dispositif||The operative part}}</b> : {{les décisions, numérotées, une idée par paragraphe.||the decisions, numbered, one idea per paragraph.}}</p>
+          <div class="verbs"><span>{{Décide||Decides}}</span><span>{{Demande||Requests}}</span><span>{{Appelle||Calls upon}}</span><span>{{S'engage à||Commits to}}</span></div>
+        </div>
+      </div>
+      <div class="doc">
+        <span class="hd">{{Exemple fictif, tiré du study guide G20||Fictional example, from the G20 study guide}}</span>
+        <h4>{{Déclaration du sommet de Washington||Washington summit declaration}}</h4>
+        <p>{{Nous, dirigeants du G20, réunis à Washington le 15 novembre 2008,||We, the leaders of the G20, meeting in Washington on 15 November 2008,}}</p>
+        <span class="lbl">{{Préambule||Preamble}}</span>
+        <p><em>{{Constatant||Noting}}</em> {{que la crise financière menace désormais l'emploi dans tous nos pays,||that the financial crisis now threatens jobs in all our countries,}}</p>
+        <p><em>{{Préoccupés par||Concerned by}}</em> {{le risque de voir chaque pays fermer ses frontières,||the risk of each country closing its borders,}}</p>
+        <span class="lbl">{{Dispositif||Operative part}}</span>
+        <p>1. <em>{{Nous nous engageons à||We commit to}}</em> {{soutenir nos banques pour que le crédit circule à nouveau ;||support our banks so that credit flows again;}}</p>
+        <p>2. <em>{{Nous décidons||We decide}}</em> {{de renforcer les moyens du Fonds monétaire international ;||to strengthen the resources of the International Monetary Fund;}}</p>
+        <p>3. <em>{{Nous demandons||We ask}}</em> {{à nos ministres des Finances de proposer de nouvelles règles avant le printemps.||our finance ministers to propose new rules before the spring.}}</p>
+      </div>
+    </div>
+
+    <div class="sp" id="c-discours">
+      <h3 class="sub-t">{{Une minute pour convaincre||One minute to convince}}</h3>
+      <p class="sp-intro">{{Environ 120 mots, en trois temps.||About 120 words, in three parts.}}</p>
+      <div class="steps alt" style="--n:3">
+        <div><span class="num">1</span><h4>{{Le constat||The situation}}</h4><p>{{Comment le sujet touche votre pays.||How the issue affects your country.}}</p></div>
+        <div><span class="num">2</span><h4>{{La priorité||The priority}}</h4><p>{{Ce que vous voulez obtenir.||What you want to achieve.}}</p></div>
+        <div><span class="num">3</span><h4>{{La proposition||The proposal}}</h4><p>{{Une mesure concrète et un appel aux alliés.||A concrete measure and a call to allies.}}</p></div>
+      </div>
+      <div class="doc">
+        <span class="hd">{{Exemple fictif, tiré du study guide G20||Fictional example, from the G20 study guide}}</span>
+        <h4>{{Délégation du Brésil||Delegation of Brazil}}</h4>
+        <p>{{Monsieur le Président, chers collègues,||Mr President, fellow delegates,}}</p>
+        <p><em>1.</em> {{Cette crise n'est pas née au Brésil, mais elle nous frappe de plein fouet : nos entreprises ne trouvent plus de crédit et les capitaux quittent nos marchés.||This crisis was not born in Brazil, but it hits us hard: our companies can no longer find credit and capital is leaving our markets.}}</p>
+        <p><em>2.</em> {{Notre priorité est claire : les pays émergents doivent avoir leur place là où se prennent les décisions.||Our priority is clear: emerging countries must have their place where decisions are made.}}</p>
+        <p><em>3.</em> {{Le Brésil propose de réformer le FMI pour donner plus de voix aux émergents, et de ne dresser aucune nouvelle barrière commerciale. Nous sommes prêts à travailler avec tous ceux qui partagent cet objectif. Merci.||Brazil proposes reforming the IMF to give emerging countries more say, and raising no new trade barriers. We are ready to work with all who share this goal. Thank you.}}</p>
+      </div>
+    </div>
+    <div class="ex"><a class="btn ink sm" href="#simulations" data-track="mun-ex-classique">{{Nos simulations||Our simulations}} <span class="ar">→</span></a><a class="btn ghost sm" href="#guide-g20" data-track="mun-guide-g20">{{Lire le study guide G20||Read the G20 study guide}}</a></div>
   </div>
 
   <!-- MUN procès -->
   <div class="tp" id="mun-proces" role="tabpanel" aria-labelledby="t-proces">
-    <div class="tp-head"><span class="A">{{Procès||Trial}}</span><p>{{On rejuge une décision historique. Un accusé, deux camps, des juges, un verdict.||A historical decision is put on trial. One defendant, two sides, judges, a verdict.}}</p></div>
-    <h3 class="sub-t">{{Comment ça marche||How it works}}</h3>
-    <div class="steps alt" style="--n:4">
-      <div><span class="num">1</span><h4>{{L'accusation||The prosecution}}</h4><p>{{Attaque l'accusé.||Attacks the defendant.}}</p></div>
-      <div><span class="num">2</span><h4>{{La défense||The defence}}</h4><p>{{Le défend.||Defends him.}}</p></div>
-      <div><span class="num">3</span><h4>{{Les questions||Questions}}</h4><p>{{On interroge l'accusé et les témoins.||The defendant and witnesses are questioned.}}</p></div>
-      <div><span class="num">4</span><h4>{{Le verdict||The verdict}}</h4><p>{{Les juges tranchent.||The judges decide.}}</p></div>
+    <div class="tp-head"><span class="A">{{Procès||Trial}}</span><p>{{On rejuge une décision historique : un accusé, deux camps, des juges, un verdict.||A historical decision is put on trial: one defendant, two sides, judges, a verdict.}}</p></div>
+    <div class="subnav" role="tablist" aria-label="Procès">
+      <button type="button" role="tab" aria-selected="true" data-sp="pr-base"><i>1</i>{{L'essentiel||The basics}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="pr-deroule"><i>2</i>{{Le déroulé||Step by step}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="pr-regles"><i>3</i>{{Les règles||The rules}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="pr-objections"><i>4</i>{{Les objections||Objections}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="pr-phrases"><i>5</i>{{Les phrases||What to say}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="pr-lexique"><i>6</i>{{Le lexique||Glossary}}</button>
     </div>
-    <h3 class="sub-t">{{Les rôles||The roles}}</h3>
-    <div class="roles" style="--n:3">
-      <div><h5>{{Les juges||The judges}}</h5><p>{{Dirigent l'audience, délibèrent et rendent le verdict.||Run the hearing, deliberate and deliver the verdict.}}</p></div>
-      <div><h5>{{Les procureurs||The prosecutors}}</h5><p>{{L'accusation : ils veulent la condamnation.||The prosecution: they want a conviction.}}</p></div>
-      <div><h5>{{Les avocats||The lawyers}}</h5><p>{{La défense : ils défendent l'accusé.||The defence: they defend the accused.}}</p></div>
-      <div><h5>{{L'accusé||The accused}}</h5><p>{{Le personnage historique jugé.||The historical figure on trial.}}</p></div>
-      <div><h5>{{Les victimes||The victims}}</h5><p>{{Témoignent des conséquences de la décision.||Testify to the consequences of the decision.}}</p></div>
-      <div><h5>{{Le témoin||The witness}}</h5><p>{{Appelé à la barre pour éclairer les faits.||Called to the stand to shed light on the facts.}}</p></div>
+
+    <div class="sp on" id="pr-base">
+      <h3 class="sub-t">{{Comment ça marche||How it works}}</h3>
+      <div class="steps alt" style="--n:4">
+        <div><span class="num">1</span><h4>{{L'accusation||The prosecution}}</h4><p>{{Attaque l'accusé, chef par chef.||Attacks the defendant, count by count.}}</p></div>
+        <div><span class="num">2</span><h4>{{La défense||The defence}}</h4><p>{{Le défend : l'acquittement, ou au moins le doute.||Defends him: acquittal, or at least doubt.}}</p></div>
+        <div><span class="num">3</span><h4>{{Les questions||Questions}}</h4><p>{{On interroge l'accusé.||The defendant is questioned.}}</p></div>
+        <div><span class="num">4</span><h4>{{Le verdict||The verdict}}</h4><p>{{Les juges tranchent : coupable ou non coupable.||The judges decide: guilty or not guilty.}}</p></div>
+      </div>
+      <h3 class="sub-t">{{Les rôles||The roles}}</h3>
+      <div class="roles" style="--n:3">
+        <div><h5>{{Les juges||The judges}}</h5><small>{{3 personnes||3 people}}</small><p>{{Dirigent l'audience et rendent le verdict, en restant neutres.||Run the hearing and deliver the verdict, staying neutral.}}</p></div>
+        <div><h5>{{Les procureurs||The prosecutors}}</h5><small>{{4 personnes||4 people}}</small><p>{{Prouvent que l'accusé est coupable, chef par chef.||Prove the defendant guilty, count by count.}}</p></div>
+        <div><h5>{{Les avocats||The lawyers}}</h5><small>{{4 personnes||4 people}}</small><p>{{Défendent l'accusé.||Defend the accused.}}</p></div>
+        <div><h5>{{Les victimes||The victims}}</h5><small>{{2 personnes||2 people}}</small><p>{{Parlent au nom des survivants et demandent réparation.||Speak for the survivors and ask for redress.}}</p></div>
+        <div><h5>{{L'accusé||The accused}}</h5><small>{{1 personne||1 person}}</small><p>{{Le personnage historique jugé. Il parle en dernier.||The historical figure on trial. He speaks last.}}</p></div>
+        <div><h5>{{Le témoin||The witness}}</h5><small>{{optionnel||optional}}</small><p>{{Appelé à la barre pour éclairer les faits.||Called to the stand to shed light on the facts.}}</p></div>
+      </div>
+      <p class="note">{{La règle d'or : on n'utilise que ce qui était connu à la date du procès.||The golden rule: only use what was known on the date of the trial.}}</p>
     </div>
-    <h3 class="sub-t">{{Le petit lexique||A short glossary}}</h3>
-    <div class="lex">
-      <div><h4>{{Chef d'accusation||Count}}</h4><p>{{Un crime reproché à l'accusé.||A crime the accused is charged with.}}</p></div>
-      <div><h4>{{Acte d'accusation||Indictment}}</h4><p>{{Le texte lu au début du procès.||The text read at the start of the trial.}}</p></div>
-      <div><h4>{{Objection||Objection}}</h4><p>{{Contester une question de l'autre camp.||Challenging a question from the other side.}}</p></div>
-      <div><h4>{{Réquisitoire||Closing for the prosecution}}</h4><p>{{Le discours final de l'accusation.||The prosecution's final speech.}}</p></div>
-      <div><h4>{{Plaidoirie||Closing for the defence}}</h4><p>{{Le discours final de la défense.||The defence's final speech.}}</p></div>
-      <div><h4>{{Délibération||Deliberation}}</h4><p>{{Les juges se retirent pour décider : coupable ou non coupable.||The judges withdraw to decide: guilty or not guilty.}}</p></div>
+
+    <div class="sp" id="pr-deroule">
+      <h3 class="sub-t">{{Une audience d'1h30||A 90-minute hearing}}</h3>
+      <p class="sp-intro">{{L'exemple du procès de Harry Truman, en trois chefs d'accusation.||The example of the trial of Harry Truman, on three counts.}}</p>
+      <div class="tl">
+        <div><time>17h30<small>10 min</small></time><div><h4>{{Accueil||Welcome}}</h4><p>{{Chacun reçoit son rôle.||Everyone receives their role.}}</p></div></div>
+        <div><time>17h40<small>15 min</small></time><div><h4>{{Préparation||Preparation}}</h4><p>{{Par équipes : accusation, défense, victimes, juges.||In teams: prosecution, defence, victims, judges.}}</p></div></div>
+        <div><time>17h55<small>5 min</small></time><div><h4>{{Ouverture||Opening}}</h4><p>{{Les juges ouvrent l'audience et lisent l'acte d'accusation.||The judges open the hearing and read the indictment.}}</p></div></div>
+        <div><time>18h00<small>6 min</small></time><div><h4>{{Déclarations d'ouverture||Opening statements}}</h4><p>{{Chaque camp : 2 minutes.||Each side: 2 minutes.}}</p></div></div>
+        <div><time>18h06<small>30 min</small></time><div><h4>{{Les chefs d'accusation||The counts}}</h4><p>{{10 minutes par chef : accusation 2 min, défense 2 min, questions de l'accusation puis des victimes 3 min, la défense interroge l'accusé 1 min, les juges 2 min.||10 minutes per count: prosecution 2 min, defence 2 min, questions from the prosecution then the victims 3 min, the defence questions the accused 1 min, the judges 2 min.}}</p></div></div>
+        <div><time>18h36<small>5 min</small></time><div><h4>{{Le témoin||The witness}}</h4><p>{{Optionnel.||Optional.}}</p></div></div>
+        <div><time>18h41<small>6 min</small></time><div><h4>{{Réquisitoire et plaidoirie||Closing speeches}}</h4><p>{{Réquisitoire 2 min, plaidoirie 2 min, demande finale des victimes 1 min. L'accusé a le dernier mot.||Prosecution 2 min, defence 2 min, victims' final request 1 min. The accused has the last word.}}</p></div></div>
+        <div><time>18h47<small></small></time><div><h4>{{Délibération et verdict||Deliberation and verdict}}</h4><p>{{Les juges se retirent, décident à la majorité, puis rendent un verdict motivé.||The judges withdraw, decide by majority, then give a reasoned verdict.}}</p></div></div>
+      </div>
     </div>
-    <p class="quote">{{On dit « Votre Honneur » aux juges, « Maître » aux avocats.||You say "Your Honour" to the judges and "Counsel" to the lawyers.}}</p>
-    <div class="ex"><span>{{Nos simulations de ce format||Our sessions in this format}}</span><a class="btn vi sm" href="#simulations" data-track="mun-ex-proces">{{Le procès de Harry Truman||The trial of Harry Truman}} <span class="ar">→</span></a><a class="btn ghost sm" href="#guide-truman" data-track="mun-guide-truman">{{Lire le guide||Read the guide}}</a></div>
+
+    <div class="sp" id="pr-regles">
+      <h3 class="sub-t">{{Les règles de l'audience||Courtroom rules}}</h3>
+      <ol class="rules">
+        <li>{{On se lève pour parler.||You stand to speak.}}</li>
+        <li>{{On parle aux juges : « Votre Honneur ».||You address the judges: "Your Honour".}}<span>{{On dit « Maître » aux avocats.||Lawyers are addressed as "Counsel".}}</span></li>
+        <li>{{Un seul à la fois.||One at a time.}}</li>
+        <li>{{Pas de bavardage : des notes écrites.||No chatting: pass written notes.}}</li>
+        <li>{{Des juges, pas de jury.||Judges, no jury.}}<span>{{Ils décident seuls, à la majorité.||They decide alone, by majority.}}</span></li>
+        <li>{{L'accusé parle en dernier.||The accused speaks last.}}</li>
+        <li>{{Pas de peine, juste un verdict.||No sentence, only a verdict.}}</li>
+      </ol>
+    </div>
+
+    <div class="sp" id="pr-objections">
+      <h3 class="sub-t">{{Contester||Objecting}}</h3>
+      <div class="steps alt" style="--n:3">
+        <div><span class="num">1</span><h4>{{On se lève||Stand up}}</h4><p>{{« Objection, Votre Honneur ! »||"Objection, Your Honour!"}}</p></div>
+        <div><span class="num">2</span><h4>{{On donne le motif||Give the ground}}</h4><p>{{En un mot.||In one word.}}</p></div>
+        <div><span class="num">3</span><h4>{{Le juge tranche||The judge rules}}</h4><p>{{Retenue ou rejetée.||Sustained or overruled.}}</p></div>
+      </div>
+      <h3 class="sub-t">{{Pendant les questions||During questions}}</h3>
+      <div class="obj">
+        <div><h4>{{Pertinence||Relevance}}</h4><p>{{Hors sujet.||Off topic.}}</p></div>
+        <div><h4>{{Question suggestive||Leading question}}</h4><p>{{La réponse est dans la question.||The answer is in the question.}}</p></div>
+        <div><h4>{{Spéculation||Speculation}}</h4><p>{{On demande de deviner.||Asking someone to guess.}}</p></div>
+        <div><h4>{{Ouï-dire||Hearsay}}</h4><p>{{« Quelqu'un m'a dit que… »||"Someone told me that…"}}</p></div>
+        <div><h4>{{Intimidation||Badgering}}</h4><p>{{On agresse la personne.||Attacking the person.}}</p></div>
+        <div><h4>{{Déformation||Misquoting}}</h4><p>{{On déforme ce qui a été dit.||Twisting what was said.}}</p></div>
+      </div>
+      <h3 class="sub-t">{{Contre une source||Against a source}}</h3>
+      <div class="obj">
+        <div><h4>{{Authenticité||Authenticity}}</h4><p>{{Citation inventée.||Made-up quote.}}</p></div>
+        <div><h4>{{Fiabilité||Reliability}}</h4><p>{{Source douteuse.||Doubtful source.}}</p></div>
+        <div><h4>{{Anachronisme||Anachronism}}</h4><p>{{Fait connu après la date du procès.||A fact known after the date of the trial.}}</p></div>
+      </div>
+    </div>
+
+    <div class="sp" id="pr-phrases">
+      <h3 class="sub-t">{{Une phrase par rôle||A line for each role}}</h3>
+      <div class="phr">
+        <div><b>{{Les juges||The judges}}</b><q>{{L'audience est ouverte.||The hearing is open.}}</q><q>{{Objection retenue. / Rejetée.||Objection sustained. / Overruled.}}</q></div>
+        <div><b>{{Les procureurs||The prosecutors}}</b><q>{{L'accusation va démontrer que…||The prosecution will show that…}}</q><q>{{Monsieur Truman, saviez-vous que… ?||Mr Truman, did you know that…?}}</q></div>
+        <div><b>{{Les avocats||The lawyers}}</b><q>{{La défense conteste ce tribunal.||The defence challenges this court.}}</q><q>{{Monsieur le Président, pourquoi ?||Mr President, why?}}</q></div>
+        <div><b>{{Les victimes||The victims}}</b><q>{{Nous parlons pour ceux qui ne peuvent plus parler.||We speak for those who can no longer speak.}}</q><q>{{Avez-vous pensé aux civils ?||Did you think of the civilians?}}</q></div>
+        <div><b>{{Tout le monde||Everyone}}</b><q>{{Objection, Votre Honneur !||Objection, Your Honour!}}</q></div>
+      </div>
+    </div>
+
+    <div class="sp" id="pr-lexique">
+      <h3 class="sub-t">{{Les mots du procès||Trial vocabulary}}</h3>
+      <div class="lex">
+        <div><h4>{{Chef d'accusation||Count}}</h4><p>{{Un crime reproché à l'accusé.||A crime the accused is charged with.}}</p></div>
+        <div><h4>{{Acte d'accusation||Indictment}}</h4><p>{{Le texte lu au début du procès.||The text read at the start of the trial.}}</p></div>
+        <div><h4>{{L'accusation||The prosecution}}</h4><p>{{Les procureurs : ils veulent la condamnation.||The prosecutors: they want a conviction.}}</p></div>
+        <div><h4>{{La défense||The defence}}</h4><p>{{Les avocats : ils défendent l'accusé.||The lawyers: they defend the accused.}}</p></div>
+        <div><h4>{{Réquisitoire||Prosecution's closing}}</h4><p>{{Le discours final de l'accusation.||The prosecution's final speech.}}</p></div>
+        <div><h4>{{Plaidoirie||Defence's closing}}</h4><p>{{Le discours final de la défense.||The defence's final speech.}}</p></div>
+        <div><h4>{{Objection||Objection}}</h4><p>{{Contester une question de l'autre camp.||Challenging a question from the other side.}}</p></div>
+        <div><h4>{{Délibération||Deliberation}}</h4><p>{{Les juges se retirent pour décider.||The judges withdraw to decide.}}</p></div>
+        <div><h4>{{Verdict||Verdict}}</h4><p>{{Coupable ou non coupable.||Guilty or not guilty.}}</p></div>
+      </div>
+    </div>
+    <div class="ex"><a class="btn ink sm" href="#simulations" data-track="mun-ex-proces">{{Nos simulations||Our simulations}} <span class="ar">→</span></a><a class="btn ghost sm" href="#guide-truman" data-track="mun-guide-truman">{{Lire le study guide Truman||Read the Truman study guide}}</a></div>
   </div>
 
   <!-- MUN de crise -->
   <div class="tp" id="mun-crise" role="tabpanel" aria-labelledby="t-crise">
-    <div class="tp-head"><span class="A">{{Crise||Crisis}}</span><p>{{Une vraie crise, à une date précise. Les délégations doivent réagir vite et s'accorder sur un texte commun.||A real crisis, on a precise date. Delegations must react fast and agree on a common text.}}</p></div>
-    <h3 class="sub-t">{{Les règles du jeu||The rules}}</h3>
-    <div class="cards" style="--n:3">
-      <div class="card"><span class="num">1</span><h4>{{On est à une date précise||A precise date}}</h4><p>{{Aucun argument ne peut s'appuyer sur ce qui s'est passé après.||No argument may rely on what happened afterwards.}}</p></div>
-      <div class="card"><span class="num">2</span><h4>{{Des pays tirés au sort||Countries drawn by lot}}</h4><p>{{Chacun reçoit sa délégation et sa fiche au début de la séance.||Everyone gets their delegation and brief at the start.}}</p></div>
-      <div class="card"><span class="num">3</span><h4>{{Des blocs, pas des équipes||Blocs, not teams}}</h4><p>{{Un bon délégué sait passer d'un bloc à l'autre. Un petit pays peut tout faire basculer.||A good delegate can move between blocs. A small country can tip the balance.}}</p></div>
+    <div class="tp-head"><span class="A">{{Crise||Crisis}}</span><p>{{Une crise qui évolue en direct : chaque décision a des conséquences.||A crisis unfolding live: every decision has consequences.}}</p></div>
+    <div class="subnav" role="tablist" aria-label="Crise">
+      <button type="button" role="tab" aria-selected="true" data-sp="cr-base"><i>1</i>{{L'essentiel||The basics}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="cr-directives"><i>2</i>{{Les directives||Directives}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="cr-deroule"><i>3</i>{{Le déroulé||Step by step}}</button>
+      <button type="button" role="tab" aria-selected="false" data-sp="cr-phrases"><i>4</i>{{Les phrases||What to say}}</button>
     </div>
-    <h3 class="sub-t">{{Du projet au vote||From draft to vote}}</h3>
-    <div class="steps alt" style="--n:4">
-      <div><span class="num">1</span><h4>{{Rédiger||Draft}}</h4><p>{{Au moins 3 délégations signent un projet de déclaration.||At least 3 delegations sign a draft declaration.}}</p></div>
-      <div><span class="num">2</span><h4>{{Présenter||Present}}</h4><p>{{Les signataires le présentent ensemble.||The signatories present it together.}}</p></div>
-      <div><span class="num">3</span><h4>{{Amender||Amend}}</h4><p>{{Les autres proposent des modifications.||The others propose changes.}}</p></div>
-      <div><span class="num">4</span><h4>{{Voter||Vote}}</h4><p>{{Chaque délégation votante a une voix.||Each voting delegation has one vote.}}</p></div>
+
+    <div class="sp on" id="cr-base">
+      <h3 class="sub-t">{{Ce qui change||What changes}}</h3>
+      <div class="cards" style="--n:3">
+        <div class="card"><span class="num">1</span><h4>{{Des personnages||Characters}}</h4><p>{{On joue souvent une personne (ministre, général, conseiller) plutôt qu'un pays, avec ses propres pouvoirs.||You often play a person (minister, general, adviser) rather than a country, with their own powers.}}</p></div>
+        <div class="card"><span class="num">2</span><h4>{{La cellule de crise||The crisis team}}</h4><p>{{Les organisateurs font avancer l'histoire et répondent aux décisions du comité.||The organisers move the story forward and respond to the committee's decisions.}}</p></div>
+        <div class="card"><span class="num">3</span><h4>{{Le temps presse||Time is short}}</h4><p>{{Pas de long texte final : on agit vite, par directives.||No long final text: you act fast, through directives.}}</p></div>
+      </div>
+      <h3 class="sub-t">{{Qui fait quoi||Who does what}}</h3>
+      <div class="roles" style="--n:3">
+        <div><h5>{{La présidence||The chair}}</h5><p>{{Dirige les débats du comité et fait voter les directives communes.||Runs committee debate and puts joint directives to the vote.}}</p></div>
+        <div><h5>{{Les membres du comité||Committee members}}</h5><p>{{Débattent, s'allient, et agissent avec les pouvoirs de leur personnage.||Debate, form alliances, and act with their character's powers.}}</p></div>
+        <div><h5>{{La cellule de crise||The crisis team}}</h5><p>{{Lit les directives, décide de leurs effets et annonce les nouveaux événements.||Reads directives, decides their effects and announces new events.}}</p></div>
+      </div>
     </div>
-    <div class="say">
-      <div><b>{{Bloqué ?||Stuck?}}</b><q>{{Allez voir un pays de votre bloc, ou proposez un amendement d'une phrase.||Go and see a country in your bloc, or propose a one-sentence amendment.}}</q></div>
-      <div><b>{{Pour négocier||To negotiate}}</b><q>{{Nos positions sont proches : rejoignez-nous comme signataires.||Our positions are close: join us as signatories.}}</q></div>
+
+    <div class="sp" id="cr-directives">
+      <h3 class="sub-t">{{Agir par écrit||Acting in writing}}</h3>
+      <p class="sp-intro">{{Une directive est un ordre écrit, envoyé à la cellule de crise. Elle dit qui agit, ce qui est fait, comment et pourquoi.||A directive is a written order sent to the crisis team. It says who acts, what is done, how and why.}}</p>
+      <div class="obj" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div><h4>{{Directive commune||Joint directive}}</h4><p>{{Proposée par plusieurs membres, débattue puis votée. Si elle passe, tout le comité agit.||Proposed by several members, debated then voted. If it passes, the whole committee acts.}}</p></div>
+        <div><h4>{{Directive personnelle||Personal directive}}</h4><p>{{Un membre utilise seul les pouvoirs de son personnage, sans le dire aux autres.||A member uses their character's powers alone, without telling the others.}}</p></div>
+      </div>
+      <div class="doc">
+        <span class="hd">{{Exemple fictif||Fictional example}}</span>
+        <h4>{{Directive personnelle||Personal directive}}</h4>
+        <p><em>{{De :||From:}}</em> {{le ministre de la Défense||the Minister of Defence}}</p>
+        <p><em>{{À :||To:}}</em> {{la cellule de crise||the crisis team}}</p>
+        <p><em>{{Action :||Action:}}</em> {{placer la flotte en alerte au large de la côte.||put the fleet on alert off the coast.}}</p>
+        <p><em>{{Comment :||How:}}</em> {{ordre direct à l'état-major, sans annonce publique.||direct order to the general staff, no public announcement.}}</p>
+        <p><em>{{Pourquoi :||Why:}}</em> {{être prêt si les négociations échouent.||be ready if negotiations fail.}}</p>
+      </div>
+      <h3 class="sub-t">{{Les mises à jour de crise||Crisis updates}}</h3>
+      <p class="sp-intro">{{La cellule de crise annonce au comité ce qui vient de se passer : conséquences des directives, nouvel événement, fuite dans la presse. Le comité doit réagir.||The crisis team tells the committee what has just happened: consequences of directives, a new event, a press leak. The committee must react.}}</p>
     </div>
-    <div class="ex"><span>{{Nos simulations de ce format||Our sessions in this format}}</span><a class="btn ink sm" href="#simulations" data-track="mun-ex-crise">{{Crise de 2008 · G20||2008 crisis · G20}} <span class="ar">→</span></a><a class="btn ink sm" href="#simulations" data-track="mun-ex-cuba">{{Crise de Cuba||Cuban crisis}} <span class="ar">→</span></a><a class="btn ghost sm" href="#guide-g20" data-track="mun-guide-g20">{{Lire le guide G20||Read the G20 guide}}</a></div>
+
+    <div class="sp" id="cr-deroule">
+      <h3 class="sub-t">{{Une boucle qui se répète||A loop that repeats}}</h3>
+      <div class="steps alt" style="--n:4">
+        <div><span class="num">1</span><h4>{{La situation||The situation}}</h4><p>{{La cellule de crise présente le point de départ.||The crisis team presents the starting point.}}</p></div>
+        <div><span class="num">2</span><h4>{{Le débat||The debate}}</h4><p>{{Débat modéré, puis négociations pour rédiger des directives.||Moderated debate, then negotiations to draft directives.}}</p></div>
+        <div><span class="num">3</span><h4>{{Les directives||The directives}}</h4><p>{{Votes des directives communes, envoi des directives personnelles.||Joint directives voted, personal directives sent.}}</p></div>
+        <div><span class="num">4</span><h4>{{La mise à jour||The update}}</h4><p>{{Les conséquences tombent, et tout recommence.||The consequences land, and it starts again.}}</p></div>
+      </div>
+      <p class="note">{{La crise continue jusqu'à la fin de la séance : il n'y a pas forcément de texte final.||The crisis runs until the end of the session: there isn't necessarily a final text.}}</p>
+    </div>
+
+    <div class="sp" id="cr-phrases">
+      <h3 class="sub-t">{{En séance||In session}}</h3>
+      <div class="phr">
+        <div><b>{{Proposer une directive commune||Proposing a joint directive}}</b><q>{{Nous proposons une directive commune pour…||We propose a joint directive to…}}</q></div>
+        <div><b>{{Réagir à une mise à jour||Reacting to an update}}</b><q>{{Après ces nouvelles, le comité doit d'abord…||After this news, the committee must first…}}</q></div>
+        <div><b>{{Demander du temps||Asking for time}}</b><q>{{Je propose un débat modéré de 5 minutes sur cette mise à jour.||I move a 5-minute moderated debate on this update.}}</q></div>
+        <div><b>{{Rallier les autres||Rallying the others}}</b><q>{{Signez avec moi : seuls, nous n'avons pas les moyens d'agir.||Sign with me: alone, we cannot act.}}</q></div>
+      </div>
+    </div>
   </div>
 </div></section>
 </main>
@@ -622,20 +932,10 @@ body.home .foot{display:none}
 <!-- ===================== SIMULATIONS ===================== -->
 <main class="page" id="p-simulations">
 <section class="ph-head"><div class="ghost-word" aria-hidden="true">{{Séances||Sessions}}</div><div class="wrap">
-  <span class="eb rise">MUN'int</span>
-  <h1 class="mix rise d1" style="margin-top:14px"><span class="A">{{Nos||Our}}</span> <span class="S">simulations</span></h1>
+  <h1 class="mix rise d1"><span class="A">{{Nos||Our}}</span> <span class="S">simulations</span></h1>
 </div></section>
 
-<section class="paper band"><div class="wrap"><div class="gal">[[GALLERY]]</div></div></section>
-</main>
-
-<!-- ===================== GUIDES ===================== -->
-<main class="page" id="p-guides">
-<section class="ph-head"><div class="ghost-word" aria-hidden="true">{{Guides||Guides}}</div><div class="wrap">
-  <span class="eb rise">{{À lire avant chaque séance||Read before each session}}</span>
-  <h1 class="mix rise d1" style="margin-top:14px"><span class="S">{{Les guides||Study}}</span> <span class="A">{{d'étude||guides}}</span></h1>
-</div></section>
-<section class="paper band"><div class="wrap"><div class="gcards">[[GUIDE_CARDS]]</div></div></section>
+<section class="paper band"><div class="wrap"><div class="sims">[[GALLERY]]</div></div></section>
 </main>
 
 [[READERS]]
@@ -643,30 +943,65 @@ body.home .foot{display:none}
 <!-- ===================== BUREAU ===================== -->
 <main class="page" id="p-bureau">
 <section class="ph-head"><div class="ghost-word" aria-hidden="true">{{Bureau||Board}}</div><div class="wrap">
-  <span class="eb rise">2026-2027</span>
-  <h1 class="mix rise d1" style="margin-top:14px"><span class="A">{{Le||The}}</span> <span class="S">{{bureau||board}}</span></h1>
+  <h1 class="mix rise d1"><span class="A">{{Le||The}}</span> <span class="S">{{bureau||board}}</span></h1>
 </div></section>
-<section class="paper band"><div class="wrap"><div class="team">[[TEAM]]</div></div></section>
+<section class="paper band"><div class="wrap">[[TEAM]]</div></section>
+</main>
+
+<!-- ===================== MENTIONS LÉGALES ===================== -->
+<main class="page" id="p-mentions-legales">
+<section class="ph-head"><div class="wrap">
+  <h1 class="mix rise d1"><span class="A">{{Mentions légales||Legal notice}}</span></h1>
+</div></section>
+<section class="paper band"><div class="wrap legal">
+  <h2>{{Éditeur du site||Publisher}}</h2>
+  <p>{{MUN'int, club étudiant de Model United Nations de Télécom SudParis et d'IMT Business School, rattaché au Bureau des élèves (BDE).||MUN'int, the Model United Nations student club of Télécom SudParis and IMT Business School, part of the Students' Union (BDE).}}</p>
+  <p>{{Adresse : 9 rue Charles Fourier, 91011 Évry-Courcouronnes, France.||Address: 9 rue Charles Fourier, 91011 Évry-Courcouronnes, France.}}<br>{{E-mail :||E-mail:}} <a href="mailto:[[MAIL]]">[[MAIL]]</a></p>
+  <p>{{Directeur de la publication : Tymor Bougarras, président du club.||Publication director: Tymor Bougarras, club president.}}</p>
+
+  <h2>{{Hébergement||Hosting}}</h2>
+  <p>{{Le site est hébergé par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.||The site is hosted by GitHub Pages: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.}}</p>
+  <p>{{Le nom de domaine munint.fr est enregistré auprès d'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.||The munint.fr domain is registered with OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.}}</p>
+
+  <h2>{{Données personnelles||Personal data}}</h2>
+  <ul>
+    <li>{{Le site n'a ni formulaire, ni compte, ni cookie publicitaire, ni outil de mesure d'audience.||The site has no forms, no accounts, no advertising cookies and no analytics.}}</li>
+    <li>{{Le choix de la langue (français ou anglais) est gardé dans votre navigateur. Il ne nous est pas envoyé.||Your language choice (French or English) is kept in your browser. It is not sent to us.}}</li>
+    <li>{{Les polices sont hébergées sur le site : aucun service tiers n'est appelé pendant la visite.||Fonts are hosted on the site: no third-party service is called during your visit.}}</li>
+    <li>{{Comme tout hébergeur, GitHub peut enregistrer des données techniques (adresse IP, navigateur) pour la sécurité du service, selon sa propre politique de confidentialité.||Like any host, GitHub may log technical data (IP address, browser) for security, under its own privacy policy.}}</li>
+    <li>{{Les e-mails envoyés au club servent uniquement à vous répondre.||E-mails sent to the club are only used to reply to you.}}</li>
+    <li>{{Les boutons WhatsApp et Instagram ouvrent des services de Meta, soumis à leurs propres règles.||The WhatsApp and Instagram buttons open Meta services, subject to their own rules.}}</li>
+  </ul>
+  <p>{{Conformément au RGPD et à la loi Informatique et Libertés, vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant au club. Vous pouvez aussi saisir la CNIL (cnil.fr).||Under the GDPR and French data protection law, you can request access to, correction or deletion of your data by writing to the club. You can also contact the CNIL (cnil.fr).}}</p>
+
+  <h2>{{Droit à l'image||Image rights}}</h2>
+  <p>{{Les photos des membres du bureau sont publiées avec leur accord. Chacun peut demander le retrait de sa photo à tout moment, par e-mail.||Board members' photos are published with their consent. Anyone can ask for their photo to be removed at any time, by e-mail.}}</p>
+
+  <h2>{{Propriété intellectuelle et crédits||Intellectual property and credits}}</h2>
+  <ul>
+    <li>{{Les textes, affiches, study guides et le logo appartiennent à MUN'int. Toute reproduction demande notre accord.||Texts, posters, study guides and the logo belong to MUN'int. Any reproduction requires our consent.}}</li>
+    <li>{{Les logos de Télécom SudParis et d'IMT Business School appartiennent à leurs écoles.||The Télécom SudParis and IMT Business School logos belong to their schools.}}</li>
+    <li>{{Les photographies historiques des study guides restent la propriété de leurs auteurs et sont utilisées dans un but pédagogique. Pour toute demande de retrait, écrivez au club.||Historical photographs in the study guides remain the property of their authors and are used for educational purposes. To request removal, write to the club.}}</li>
+    <li>{{Drapeaux : flag-icons, licence MIT. Polices : Anton, Inter et Playfair Display, licence SIL Open Font License.||Flags: flag-icons, MIT licence. Fonts: Anton, Inter and Playfair Display, SIL Open Font License.}}</li>
+  </ul>
+</div></section>
 </main>
 
 <!-- ===================== CONTACT ===================== -->
 <main class="page" id="p-contact">
 <section class="ph-head"><div class="ghost-word" aria-hidden="true">Contact</div><div class="wrap">
-  <span class="eb rise">MUN'int</span>
-  <h1 class="mix rise d1" style="margin-top:14px"><span class="S">{{Nous||Get in}}</span> <span class="A">{{rejoindre||touch}}</span></h1>
+  <h1 class="mix rise d1"><span class="S">{{Nous||Get in}}</span> <span class="A">{{rejoindre||touch}}</span></h1>
 </div></section>
 <section class="paper band"><div class="wrap">
   <div class="chans">[[CHANS]]</div>
 
-  <span class="eb" style="margin-top:90px">{{Qui peut nous rejoindre ?||Who can join?}}</span>
-  <h2 class="t">{{Conditions||Conditions}}</h2>
-  <div class="bar"></div>
+  <h2 class="t" style="margin-top:90px">{{Conditions||Conditions}}</h2>
   <div class="conds lex">
-    <div><h4>{{Être à TSP ou IMT-BS||Study at TSP or IMT-BS}}</h4><p>{{Le club est réservé aux étudiants des deux écoles. Pour les autres, le CINUP est une bonne porte d'entrée.||The club is for students of both schools. For everyone else, the CINUP is a good way in.}}</p></div>
-    <div><h4>{{Aucune expérience requise||No experience needed}}</h4><p>{{Avant chaque simulation, un guide d'étude explique le contexte et les positions de chaque pays.||Before each simulation, a study guide explains the context and each country's position.}}</p></div>
+    <div><h4>{{Être à TSP ou IMT-BS||Study at TSP or IMT-BS}}</h4><p>{{Le club est réservé aux étudiants des deux écoles.||The club is for students of both schools.}}</p></div>
+    <div><h4>{{Aucune expérience requise||No experience needed}}</h4><p>{{Avant chaque simulation, un study guide explique le contexte et les positions de chaque pays.||Before each simulation, a study guide explains the context and each country's position.}}</p></div>
   </div>
 
-  <span class="eb" style="margin-top:80px">{{Questions fréquentes||FAQ}}</span>
+  <h2 class="t" style="margin-top:80px">{{Questions fréquentes||FAQ}}</h2>
   <div class="faq">
     <details><summary>{{Faut-il parler anglais ?||Do I need to speak English?}}</summary><p>{{Non. On débat en français comme en anglais.||No. We debate in French and in English.}}</p></details>
     <details><summary>{{Où ont lieu les séances ?||Where do sessions take place?}}</summary><p>{{Sur le campus d'Évry. La salle est annoncée sur WhatsApp et Instagram.||On the Évry campus. The room is announced on WhatsApp and Instagram.}}</p></details>
@@ -679,15 +1014,15 @@ body.home .foot{display:none}
   <div class="wrap">
     <div class="top">
       <div><div class="seal" role="img" aria-label="Logo MUN'int"></div><p style="margin-top:18px;color:var(--soft);max-width:40ch">Model United Nations · Télécom SudParis & IMT Business School · Évry</p></div>
-      <nav aria-label="Pied de page"><h5>Menu</h5><a href="#accueil">{{Accueil||Home}}</a><a href="#mun">{{Qu'est-ce qu'un MUN ?||What is a MUN?}}</a><a href="#simulations">Simulations</a><a href="#guides">{{Guides d'étude||Study guides}}</a><a href="#bureau">{{Le bureau||The board}}</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Pied de page"><a href="#accueil">{{Accueil||Home}}</a><a href="#prochaine">{{Prochaine simulation||Next simulation}}</a><a href="#mun">{{Qu'est-ce qu'un MUN ?||What is a MUN?}}</a><a href="#simulations">Simulations</a><a href="#bureau">{{Le bureau||The board}}</a><a href="#contact">Contact</a></nav>
       
     </div>
-    <div class="bottom"><div class="schools"><div class="ch"><img src="img/logo_tsp.png" alt="Télécom SudParis"></div><div class="ch"><img src="img/logo_imtbs.png" alt="IMT Business School"></div></div><small>© 2026 MUN'int</small></div>
+    <div class="bottom"><div class="schools"><div class="ch"><img src="img/ecole-tsp.png" alt="Télécom SudParis" width="90" height="91"></div><div class="ch"><img src="img/ecole-imtbs.png" alt="IMT Business School" width="155" height="79"></div></div><small>© 2026 MUN'int<a class="legal-l" href="#mentions-legales" data-track="pied-mentions">{{Mentions légales||Legal notice}}</a></small></div>
   </div>
   <div class="huge" aria-hidden="true">MUN'INT</div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Guide d'étude">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Study guide">
   <div class="lb-bar"><span class="n" id="lb-n"></span><button id="lb-out" type="button" aria-label="Dézoomer">−</button><button id="lb-in" type="button" aria-label="Zoomer">+</button><button id="lb-x" type="button" aria-label="Fermer">✕</button></div>
   <div class="lb-st" id="lb-st"><img id="lb-img" alt=""><button class="lb-nav p" id="lb-p" type="button" aria-label="Page précédente">‹</button><button class="lb-nav x" id="lb-nx" type="button" aria-label="Page suivante">›</button></div>
   <div class="lb-hint"><span class="fr">Pincez ou double-touchez pour zoomer · glissez pour changer de page</span><span class="en">Pinch or double-tap to zoom · swipe to change page</span></div>
@@ -703,19 +1038,25 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-track]");i
 const pages=$$("main.page").map(m=>m.id.slice(2));
 const alias={"mun-classique":["mun","classique"],"mun-proces":["mun","proces"],"mun-crise":["mun","crise"]};
 let cur="";
-function go(h){
+const calme=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,wipe=$(".wipe");
+let enCours=0;
+function go(h,anim){
+  if(document.getElementById("lb").classList.contains("on"))closeLb();
   let tab=null; if(alias[h]){tab=alias[h][1];h=alias[h][0]}
   if(pages.indexOf(h)<0)h="accueil";
+  if(anim&&cur&&h!==cur&&!calme){
+    clearTimeout(enCours);wipe.classList.remove("run");void wipe.offsetWidth;wipe.classList.add("run");closeMenu();
+    enCours=setTimeout(()=>go(tab?Object.keys(alias).find(k=>alias[k][0]===h&&alias[k][1]===tab):h,false),330);return}
   document.body.classList.toggle("home",h==="accueil");
-  if(h!==cur){$$("main.page").forEach(m=>m.classList.toggle("on",m.id==="p-"+h));window.scrollTo(0,0);cur=h}
-  const nav=h.indexOf("guide-")===0?"guides":h;
+  if(h!==cur){$$("main.page").forEach(m=>m.classList.toggle("on",m.id==="p-"+h));window.scrollTo(0,0);cur=h;reveal($("#p-"+h))}
+  const nav=h.indexOf("guide-")===0?"simulations":h;
   $$("[data-p]").forEach(a=>a.classList.toggle("on",a.dataset.p===nav));
   if(tab)setTab(tab,true);
   closeMenu();
 }
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href").slice(1);if(!h)return;
-  if(pages.indexOf(h)<0&&!alias[h])return;e.preventDefault();go(h);try{history.pushState(null,"","#"+h)}catch(err){}});
-window.addEventListener("popstate",()=>go((location.hash||"#accueil").slice(1)));
+  if(pages.indexOf(h)<0&&!alias[h])return;e.preventDefault();go(h,true);try{history.pushState(null,"","#"+h)}catch(err){}});
+window.addEventListener("popstate",()=>go((location.hash||"#accueil").slice(1),true));
 window.addEventListener("hashchange",()=>go((location.hash||"#accueil").slice(1)));
 
 /* ---- langue ---- */
@@ -735,8 +1076,12 @@ function setTab(t,scroll){$$(".tabs button").forEach(b=>b.setAttribute("aria-sel
   if(scroll){const el=$(".tabs");if(el)setTimeout(()=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-110}),30)}}
 $$(".tabs button").forEach(b=>b.onclick=()=>{setTab(b.dataset.tab,false);const el=$(".tabs");const y=el.getBoundingClientRect().top+scrollY-110;if(scrollY>y)window.scrollTo({top:y})});
 
+/* ---- sous-onglets MUN ---- */
+$$(".subnav").forEach(n=>{const bs=$$("button",n);bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute("aria-selected",x===b));
+  $$(".sp",n.parentNode).forEach(p=>p.classList.toggle("on",p.id===b.dataset.sp));track("mun-"+b.dataset.sp);
+  const y=n.getBoundingClientRect().top+scrollY-170;if(scrollY>y)window.scrollTo({top:y,behavior:"smooth"})})});
 /* ---- lecteur de guides ---- */
-$$(".gi .hang").forEach((h,i,all)=>h.onclick=()=>{srcs=all.map(x=>$("img",x).src);lb.classList.add("on");document.body.style.overflow="hidden";show(i);track("affiche-zoom")});
+$$(".sim-p .hang").forEach((h,i,all)=>h.onclick=()=>{srcs=all.map(x=>$("img",x).src);lb.classList.add("on");document.body.style.overflow="hidden";show(i);track("affiche-zoom")});
 $$(".reader").forEach(r=>{
   const list=$(".rd-list",r),lvls=[.6,.8,1,1.4,1.9,2.5];let zi=2;
   const zb=$$(".rd-z button",r);
@@ -782,6 +1127,16 @@ function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
   if(pts.size===0){start=null;st.classList.remove("drag")}else if(pts.size===1){const [p]=[...pts.values()];start={x:p.x,y:p.y,ox:x,oy:y,t:Date.now()}}}
 st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
 
+/* ---- apparitions au défilement ---- */
+const RV=".sim,.mb,.chan,.faq details,.aw,.band h2,.steps>*,.cards>*,.roles>*,.lex>*,.conds>*,.phr>*,.obj>*,.rules li,.tl>div,.doc,.nx,.legal h2";
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08}):null;
+function reveal(pg){if(!pg||calme||!io)return;
+  $$(RV,pg).forEach(el=>{if(el.closest(".ph-head,.hero"))return;
+    const sib=[...el.parentNode.children].indexOf(el);el.style.setProperty("--d",Math.min(sib,5)*.08+"s");
+    el.classList.remove("in");el.classList.add("rv");io.unobserve(el);io.observe(el)})}
+/* ---- barre de progression ---- */
+let tick=0;window.addEventListener("scroll",()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const m=document.documentElement.scrollHeight-innerHeight;
+  document.body.style.setProperty("--p",m>0?Math.min(1,scrollY/m):0)})},{passive:true});
 go((location.hash||"#accueil").slice(1));
 }
 </script>

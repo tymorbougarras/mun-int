@@ -1,31 +1,38 @@
 # NOTES — site MUN'int
 
 ## Comment ça marche
-- Le modèle de la page est `src/template.html`. Les données (liens, simulations, guides, bureau, photos) sont en haut de `src/build.py`.
+- Le modèle de la page est `src/template.html`. Les données (liens, simulations, prochaine simulation, study guides, bureau, drapeaux) sont en haut de `src/build.py`.
 - Pour fabriquer la page : `python3 src/build.py`, qui écrit `site/index.html`.
 - Publication : un envoi sur `main` publie le dossier `site/` sur GitHub Pages (`.github/workflows/pages.yml`), sur https://munint.fr
+  - Si la publication échoue avec « Deployment failed, try again later », c'est GitHub : relancer le workflow à la main (workflow_dispatch), pas « re-run » (il bute sur un artefact en double).
 - Les sauvegardes sont dans `sauvegardes/AAAA-MM-JJ/`, une avant chaque grosse modif.
-- Les aperçus Playwright (pc et téléphone) sont dans `apercus/`.
-- Règle : branche, pull request et fusion dans main. Depuis le 06/12, on met en ligne directement à la fin, sans redemander, après avoir tout revérifié.
+- Les aperçus Playwright (pc, tablette, téléphone, petit téléphone) sont dans `apercus/`.
+- Règle : branche, pull request et fusion dans main. On met en ligne directement à la fin, sans redemander, après avoir tout revérifié (téléphone compris).
+
+## Pour annoncer une simulation
+- Dans `src/build.py`, remplir `PROCHAINE` (format, titre, date, heure, salle, affiche, study guide, description). L'onglet « Prochaine simulation » n'est plus grisé et affiche la fiche.
+- Après la séance : la passer dans `SIMULATIONS` et remettre `PROCHAINE = None`.
+- Palmarès (Best Delegate + 2 mentions honorables) : 10e champ de chaque simulation dans `SIMULATIONS`. Vide = « — ».
 
 ## Décisions
-- 05/12/2026 : on retire du site public ce qui était vide (palmarès Cuba, anciens bureaux, étiquettes « à fournir »). Ces blocs sont dans `sauvegardes/2026-12-05/template.html`.
-- 06/12/2026 : refonte sur la DA des guides d'étude (papier crème, bordeaux, violet, titres droits, polices mélangées dans une phrase, éléments qui débordent). Plus d'italique Playfair.
-- 06/12/2026 : l'accueil tient en un seul écran. Pas de bloc « prochain MUN » : une notification sera ajoutée quand il y aura un événement.
-- 06/12/2026 : contacts, dans cet ordre : WhatsApp, Instagram, e-mail (un bouton chacun).
-- 06/12/2026 : logo couleur sur fond blanc partout, onglet du navigateur compris (`img/favicon.png`).
-- 06/12/2026 : aucune phrase de remplissage et aucune statistique sur le club. On en ajoute seulement si on le demande.
-- 06/12/2026 : la page « Le club » devient « Qu'est-ce qu'un MUN ? » (le concept, pas le club), avec 3 onglets : classique, procès, crise.
-- 06/12/2026 : la page Activités est supprimée.
-- 06/12/2026 : Simulations = galerie d'affiches uniforme (clic = affiche en grand).
-- 06/12/2026 : espace de lecture des guides (G20, Truman) avec zoom, plein écran et PDF. Les pages sont en WebP dans `site/guides/`.
+- Style : DA des study guides (papier crème, bordeaux, violet). Plus de mauve clair : la couleur d'accent est champagne (`--lil: #e8d6ae`).
+- Une seule police par phrase. Pas de petits textes au-dessus des titres, pas de petites capitales espacées, pas de phrases de remplissage, pas de statistiques.
+- On écrit « study guide », même en français.
+- Accueil en un seul écran, logo « autocollant » des study guides en grand, bandeau de drapeaux encadrés.
+- Logo : version autocollant des study guides (`img/logo-club.webp`), aussi pour l'onglet du navigateur.
+- Contacts, dans cet ordre : WhatsApp (aussi en haut de chaque page), Instagram, e-mail.
+- « Qu'est-ce qu'un MUN ? » : le concept, pas le club. 3 onglets (classique, procès, crise), chacun avec des sous-onglets (déroulé, motions, phrases, objections, directives…), tirés des study guides.
+- Le club n'a encore fait aucun vrai MUN de crise : G20 et Cuba sont des MUN classiques sur un sujet de crise. Ne pas dire que les directives passent par Discord.
+- Pas de page Activités, pas de page Study guides (on y accède par Simulations et par la page MUN).
+- Aucun lien avec le CINUP.
+- Bureau : photos du trombinoscope, accord des 7 membres pour leur photo.
+- Mentions légales : club du BDE, adresse de l'école, directeur de la publication Tymor Bougarras.
 
 ## Ce qui est en ligne
-- https://munint.fr (HTTPS activé), version refaite du 06/12.
+- https://munint.fr (HTTPS activé).
 - Nom de domaine munint.fr acheté chez OVH le 06/12 (commande #265890727, renouvellement en déc. 2027 à 7,79 € HT). Fichier site/CNAME = munint.fr.
 
 ## Reste à faire
-- Notification du prochain événement quand il y en aura un.
-- Photos du bureau : Tymor, Emrick.
-- GoatCounter (il faut créer le compte). Les boutons ont déjà leur `data-track`.
+- Noms des Best Delegate et mentions honorables de chaque simulation (Tymor les donnera).
+- GoatCounter (il faut créer le compte). Les boutons ont déjà leur `data-track`. Quand il sera installé, mettre à jour les mentions légales (elles disent aujourd'hui « aucun outil de mesure d'audience »).
 - Référencement : sitemap, robots, image de partage 1200x630, schema.org, Search Console.
