@@ -14,11 +14,12 @@
 - Les boutons Instagram, WhatsApp et BDE restent masqués tant que leur lien est vide dans `build.py` (LIENS).
 
 ## Ce qui est en ligne
-- Encore la version du 13/11 (avec Truman « à venir »). La version du 05/12 attend le « ok ».
+- Depuis le 06/12 : la version « sans événement à venir » (PR n° 1), sur https://tymorbougarras.github.io/mun-int/
+- Nom de domaine munint.fr acheté chez OVH le 06/12 (commande #265890727, renouvellement en déc. 2027 à 7,79 € HT). Fichier site/CNAME = munint.fr.
 
 ## Reste à faire
 - L'événement organisé après Truman (nom, date, chiffres) est à ajouter.
 - Liens : Instagram, WhatsApp, page BDE.
 - Palmarès Cuba, affiche Truman, photos (Tymor, Emrick), citations du bureau.
-- Nom de domaine OVH, puis DNS, fichier CNAME et HTTPS.
+- 06/12 : DNS OVH faits (4 A GitHub sur @ et CNAME www vers tymorbougarras.github.io, anciens A 213.186.33.5 et TXT « 3|welcome » supprimés). Custom domain munint.fr enregistré dans GitHub. Il reste à attendre « DNS check successful », puis cocher « Enforce HTTPS ».
 - Référencement (sitemap, robots, balises de partage, schema.org, Search Console) et GoatCounter.
