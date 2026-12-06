@@ -52,12 +52,12 @@ GUIDES = [
      "titre": "Le procès de Harry Truman||The trial of Harry Truman"},
 ]
 
-# Tous les membres sont présentés à égalité, sans hiérarchie : une seule grille, dans cet ordre.
 BUREAU = [  # (rôle FR, rôle EN, prénom, nom, photo, mention) — d'après le trombinoscope
-    ("Vice-présidente", "Vice-President", "Lou", "Dixneuf", "lou", "Co-fondatrice||Co-founder"),
-    ("Trésorière", "Treasurer", "Violette", "Milian", "violette", ""),
+    # Ordinateur : Lou, Tymor (au milieu), Mathieu en haut, puis les autres. Téléphone : Tymor, Mathieu, puis Lou, Violette...
     ("Président", "President", "Tymor", "Bougarras", "tymor", "Co-fondateur||Co-founder"),
     ("Vice-président", "Vice-President", "Mathieu", "Viala", "mathieu", ""),
+    ("Vice-présidente", "Vice-President", "Lou", "Dixneuf", "lou", "Co-fondatrice||Co-founder"),
+    ("Trésorière", "Treasurer", "Violette", "Milian", "violette", ""),
     ("Secrétaire générale", "Secretary General", "Timothée", "Truong", "timothee", ""),
     ("Responsable communication", "Head of Communications", "Emrick", "Rakotomahefason", "emrick", ""),
     ("Responsable événementiel", "Head of Events", "Marwa", "Ouaboun", "marwa", ""),
@@ -172,7 +172,7 @@ def team():
         c = f'<p class="co">{{{{{co}}}}}</p>' if co else ""
         return (f'<article class="mb"><div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"></div>'
                 f'<div class="mb-t"><h4 class="role">{{{{{fr}||{en}}}}}</h4><p class="nm">{pre} {nom}</p>{c}</div></article>\n')
-    return '<div class="team">' + "".join(carte(m) for m in BUREAU) + '</div>'
+    return '<div class="team">' + "".join(carte(m) for m in BUREAU) + '<i class="brk"></i></div>'
 
 
 t = open(os.path.join(ICI, "template.html")).read()

@@ -25,11 +25,11 @@
 - Le club n'a encore fait aucun vrai MUN de crise : G20 et Cuba sont des MUN classiques sur un sujet de crise. Ne pas dire que les directives passent par Discord.
 - Pas de page Activités, pas de page Study guides (on y accède par Simulations et par la page MUN).
 - Aucun lien avec le CINUP.
-- Bureau : photos du trombinoscope, accord des 7 membres pour leur photo. Tous à égalité dans une seule grille (pas de président au-dessus) : Lou, Violette, Tymor, Mathieu, Timothée, Emrick, Marwa. Le rôle est mis en avant, pas de nom d'école.
+- Bureau : photos du trombinoscope, accord des 7 membres pour leur photo. Premier rang : Lou, Tymor (au milieu), Mathieu ; sur téléphone : Tymor et Mathieu, puis Lou et Violette ; les autres en dessous. Le rôle est mis en avant, pas de nom d'école.
 - Pas de planning minuté ni de durée de séance, jamais de nombre de personnes par rôle.
 - Menu : « Prochaine simulation » en dernier, séparé par un trait (ordinateur, téléphone, pied de page).
 - Boutons WhatsApp / Instagram doux : fond léger et cadre coloré, pas d'aplat vif. Logos de contact sans cercle.
-- Animations lentes ; transition de page : bordeaux depuis la gauche, violet depuis la droite, trait néon blanc et logo (1,9 s).
+- Animations lentes ; transition de page : bordeaux depuis la gauche, violet depuis la droite, trait néon blanc et logo (1,1 s).
 - Coins arrondis partout.
 - Mentions légales : club du BDE, adresse de l'école, directeur de la publication Tymor Bougarras.
 
