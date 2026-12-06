@@ -12,7 +12,7 @@
 ## Pour annoncer une simulation
 - Dans `src/build.py`, remplir `PROCHAINE` (format, titre, date, heure, salle, affiche, study guide, description). L'onglet « Prochaine simulation » n'est plus grisé et affiche la fiche.
 - Après la séance : la passer dans `SIMULATIONS` et remettre `PROCHAINE = None`.
-- Palmarès (Best Delegate + 2 mentions honorables) : 10e champ de chaque simulation dans `SIMULATIONS`. Vide = « — ».
+- Palmarès : 10e champ de chaque simulation dans `SIMULATIONS`, une liste de (type « b » Best Delegate ★ ou « m » mention ✦, prénom, nom, délégation ou rôle, drapeau). Seules les lignes présentes s'affichent.
 
 ## Décisions
 - Style : DA des study guides (papier crème, bordeaux, violet). Plus de mauve clair : la couleur d'accent est champagne (`--lil: #e8d6ae`).
@@ -25,7 +25,12 @@
 - Le club n'a encore fait aucun vrai MUN de crise : G20 et Cuba sont des MUN classiques sur un sujet de crise. Ne pas dire que les directives passent par Discord.
 - Pas de page Activités, pas de page Study guides (on y accède par Simulations et par la page MUN).
 - Aucun lien avec le CINUP.
-- Bureau : photos du trombinoscope, accord des 7 membres pour leur photo.
+- Bureau : photos du trombinoscope, accord des 7 membres pour leur photo. Tous à égalité dans une seule grille (pas de président au-dessus) : Lou, Violette, Tymor, Mathieu, Timothée, Emrick, Marwa. Le rôle est mis en avant, pas de nom d'école.
+- Pas de planning minuté ni de durée de séance, jamais de nombre de personnes par rôle.
+- Menu : « Prochaine simulation » en dernier, séparé par un trait (ordinateur, téléphone, pied de page).
+- Boutons WhatsApp / Instagram doux : fond léger et cadre coloré, pas d'aplat vif. Logos de contact sans cercle.
+- Animations lentes ; transition de page : bordeaux depuis la gauche, violet depuis la droite, trait néon blanc et logo (1,9 s).
+- Coins arrondis partout.
 - Mentions légales : club du BDE, adresse de l'école, directeur de la publication Tymor Bougarras.
 
 ## Ce qui est en ligne
@@ -33,6 +38,6 @@
 - Nom de domaine munint.fr acheté chez OVH le 06/12 (commande #265890727, renouvellement en déc. 2027 à 7,79 € HT). Fichier site/CNAME = munint.fr.
 
 ## Reste à faire
-- Noms des Best Delegate et mentions honorables de chaque simulation (Tymor les donnera).
+- Noms de famille des Best Delegate et mentions honorables (champ nom vide dans `SIMULATIONS`, Tymor les donnera).
 - GoatCounter (il faut créer le compte). Les boutons ont déjà leur `data-track`. Quand il sera installé, mettre à jour les mentions légales (elles disent aujourd'hui « aucun outil de mesure d'audience »).
 - Référencement : sitemap, robots, image de partage 1200x630, schema.org, Search Console.

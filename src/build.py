@@ -15,23 +15,27 @@ MAIL = "modelunitednationsint@gmail.com"
 # Simulations, de la plus récente à la plus ancienne.
 SIMULATIONS = [
     # (n°, format, titre, date, horaire, lieu, affiche, guide, description,
-    #  (Best Delegate, mention honorable 1, mention honorable 2) : nom, ou "" tant qu'il n'est pas connu)
+    #  palmarès : liste de (type, prénom, nom, délégation ou rôle FR||EN, drapeau)
+    #   type "b" = Best Delegate, "m" = mention honorable ; nom "" tant qu'il n'est pas connu ;
+    #   drapeau = code d'un fichier de site/img/drapeaux/, ou None (procès))
     ("04", "Classique · G20||Classic · G20", "La crise financière de 2008||The 2008 financial crisis",
      "Jeu. 3 déc. 2026||Thu. 3 Dec 2026", "18h – 20h", "Amphi 10", "affiche_g20.jpg", "g20",
      "Washington, 14 novembre 2008. Les vingt délégations du G20 doivent s'accorder sur une déclaration commune pour sauver l'économie mondiale et éviter une nouvelle crise.||Washington, 14 November 2008. The twenty G20 delegations must agree on a joint declaration to rescue the world economy and prevent another crisis.",
-     ("", "", "")),
+     [("b", "Zeinab", "", "Japon||Japan", "jp"), ("m", "Timothé", "", "États-Unis||United States", "us")]),
     ("03", "Procès historique||Historical trial", "Le procès de Harry Truman||The trial of Harry Truman",
      "Jeu. 19 nov. 2026||Thu. 19 Nov 2026", "17h30 – 19h", "Amphi 10", "affiche_truman.jpg", "truman",
      "Hiroshima et Nagasaki, 1945. Un procès fictif rejuge la décision de Harry Truman de larguer deux bombes atomiques sur le Japon : accusation, défense, témoins et verdict.||Hiroshima and Nagasaki, 1945. A mock trial re-examines Harry Truman's decision to drop two atomic bombs on Japan: prosecution, defence, witnesses and verdict.",
-     ("", "", "")),
+     [("b", "Ruben", "", "Accusé||Defendant", None), ("m", "Emrick", "", "Procureur||Prosecutor", None),
+      ("m", "Guillermo", "", "Procureur||Prosecutor", None)]),
     ("02", "Classique · ONU||Classic · UN", "La crise des missiles de Cuba||The Cuban Missile Crisis",
      "Mer. 14 oct. 2026||Wed. 14 Oct 2026", "17h – 19h", "Amphi 11", "affiche_cuba.png", "",
      "Octobre 1962. Des missiles soviétiques sont découverts à Cuba et le monde frôle la guerre nucléaire. Les délégations doivent trouver une issue avant l'escalade.||October 1962. Soviet missiles are found in Cuba and the world edges towards nuclear war. Delegations must find a way out before it escalates.",
-     ("", "", "")),
+     [("b", "Ruben", "", "États-Unis||United States", "us"), ("m", "Alexandre", "", "Corée du Nord||North Korea", "kp"),
+      ("m", "Inio", "", "Yougoslavie||Yugoslavia", "yu")]),
     ("01", "Débat||Debate", "Le trafic d'armes illégales||Illegal arms trafficking",
      "Mer. 25 mars 2026||Wed. 25 March 2026", "19h30 – 22h", "J006", "affiche_armes.png", "",
      "La séance découverte du club : un premier débat sur le trafic d'armes illégales pour apprendre les règles d'un MUN.||The club's introductory session: a first debate on illegal arms trafficking to learn the rules of a MUN.",
-     ("", "", "")),
+     [("b", "Alexandre", "", "Corée du Nord||North Korea", "kp"), ("m", "Vincent", "", "France||France", "fr")]),
 ]
 
 # Prochaine simulation : None tant qu'aucune n'est programmée. Sinon, par exemple :
@@ -48,21 +52,23 @@ GUIDES = [
      "titre": "Le procès de Harry Truman||The trial of Harry Truman"},
 ]
 
-BUREAU = [  # (rôle FR, rôle EN, prénom, nom, photo, école, mention) — d'après le trombinoscope
-    ("Président", "President", "Tymor", "Bougarras", "tymor", "IMT-BS", "Co-fondateur||Co-founder"),
-    ("Vice-présidente", "Vice-President", "Lou", "Dixneuf", "lou", "IMT-BS", "Co-fondatrice||Co-founder"),
-    ("Vice-président", "Vice-President", "Mathieu", "Viala", "mathieu", "Télécom SudParis", ""),
-    ("Secrétaire générale", "Secretary General", "Timothée", "Truong", "timothee", "IMT-BS", ""),
-    ("Trésorière", "Treasurer", "Violette", "Milian", "violette", "IMT-BS", ""),
-    ("Responsable communication", "Head of Communications", "Emrick", "Rakotomahefason", "emrick", "IMT-BS", ""),
-    ("Responsable événementiel", "Head of Events", "Marwa", "Ouaboun", "marwa", "IMT-BS", ""),
+# Tous les membres sont présentés à égalité, sans hiérarchie : une seule grille, dans cet ordre.
+BUREAU = [  # (rôle FR, rôle EN, prénom, nom, photo, mention) — d'après le trombinoscope
+    ("Vice-présidente", "Vice-President", "Lou", "Dixneuf", "lou", "Co-fondatrice||Co-founder"),
+    ("Trésorière", "Treasurer", "Violette", "Milian", "violette", ""),
+    ("Président", "President", "Tymor", "Bougarras", "tymor", "Co-fondateur||Co-founder"),
+    ("Vice-président", "Vice-President", "Mathieu", "Viala", "mathieu", ""),
+    ("Secrétaire générale", "Secretary General", "Timothée", "Truong", "timothee", ""),
+    ("Responsable communication", "Head of Communications", "Emrick", "Rakotomahefason", "emrick", ""),
+    ("Responsable événementiel", "Head of Events", "Marwa", "Ouaboun", "marwa", ""),
 ]
 
-# Bandeau défilant de l'accueil (délégations de nos simulations)
+# Bandeau défilant de l'accueil (délégations de nos simulations et pays historiques)
 DELEGATIONS = [("États-Unis", "us"), ("URSS", "su"), ("Cuba", "cu"), ("Royaume-Uni", "gb"), ("France", "fr"),
                ("Chine", "cn"), ("Japon", "jp"), ("Allemagne", "de"), ("Brésil", "br"), ("Inde", "in"),
                ("Union européenne", "eu"), ("Ghana", "gh"), ("Égypte", "eg"), ("Irlande", "ie"), ("Russie", "ru"),
-               ("Arabie saoudite", "sa")]
+               ("Arabie saoudite", "sa"), ("Yougoslavie", "yu"), ("Corée du Nord", "kp"), ("RDA", "ddr"),
+               ("Tchécoslovaquie", "cz"), ("Empire ottoman", "tr"), ("Viêt Nam du Sud", "vns"), ("RFA", "de")]
 
 # =================================================================================
 
@@ -115,15 +121,23 @@ def prochaine():
 def gallery():
     out = ""
     for n, fmt, titre, date, heure, lieu, img, guide, desc, prix in SIMULATIONS:
-        w = " · ".join(x for x in (f"{{{{{date}}}}}", heure, lieu) if x)
-        g = (f'<a class="lk" href="#guide-{guide}" data-track="galerie-guide-{guide}">{{{{Lire le study guide||Read the study guide}}}} →</a>' if guide else "")
+        infos = "".join(f'<span>{x}</span>' for x in (f"{{{{{date}}}}}", heure, lieu) if x)
+        g = (f'<a class="btn ink sm" href="#guide-{guide}" data-track="galerie-guide-{guide}">{{{{Lire le study guide||Read the study guide}}}} →</a>' if guide else "")
         alt = titre.split("||")[0]
-        labels = ["Best Delegate", "{{Mention honorable||Honourable mention}}", "{{Mention honorable||Honourable mention}}"]
-        aw = "".join(f'<div class="aw{" b" if k == 0 else ""}"><span>{labels[k]}</span><b>{p or "—"}</b></div>' for k, p in enumerate(prix))
+        rows = ""
+        for typ, pre, nom, deleg, dr in prix:
+            lab = "Best Delegate" if typ == "b" else "{{Mention honorable||Honourable mention}}"
+            sym = "★" if typ == "b" else "✦"
+            fl = (f'<span class="fl"><img src="img/drapeaux/{dr}.svg" alt="" width="30" height="22" loading="lazy"></span>' if dr else "")
+            rows += (f'<li class="aw {typ}"><span class="sy" aria-hidden="true">{sym}</span>'
+                     f'<span class="who"><b>{pre}{(" " + nom) if nom else ""}</b><em>{lab}</em></span>'
+                     f'<span class="dl">{fl}<span>{{{{{deleg}}}}}</span></span></li>')
+        aw = f'<ul class="awards">{rows}</ul>' if rows else ""
+        gd = f'<div class="sim-go">{g}</div>' if g else ""
         out += (f'<article class="sim"><div class="sim-p">{frame(img, "Affiche : " + alt)}</div>'
-                f'<div class="sim-h"><div class="meta"><span class="no">N° {n}</span><span class="fmt">{{{{{fmt}}}}}</span></div>'
-                f'<h3>{{{{{titre}}}}}</h3><p class="w">{w}</p></div>'
-                f'<div class="sim-b"><p class="d">{{{{{desc}}}}}</p><div class="awards">{aw}</div>{g}</div></article>\n')
+                f'<div class="sim-card"><div class="meta"><span class="no">N° {n}</span><span class="fmt">{{{{{fmt}}}}}</span></div>'
+                f'<h3>{{{{{titre}}}}}</h3><p class="w">{infos}</p>'
+                f'<p class="d">{{{{{desc}}}}}</p>{aw}{gd}</div></article>\n')
     return out
 
 
@@ -154,12 +168,11 @@ def readers():
 
 def team():
     def carte(m):
-        fr, en, pre, nom, ph, ecole, co = m
+        fr, en, pre, nom, ph, co = m
         c = f'<p class="co">{{{{{co}}}}}</p>' if co else ""
-        return (f'<article class="mb"><div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"><span class="bar"></span></div>'
-                f'<div class="mb-t"><span class="role">{{{{{fr}||{en}}}}}</span><h4><span class="S">{pre}</span><span class="A">{nom}</span></h4>{c}<span class="sch">{ecole}</span></div></article>\n')
-    return ('<div class="team top">' + "".join(carte(m) for m in BUREAU[:3]) + '</div>'
-            '<div class="team">' + "".join(carte(m) for m in BUREAU[3:]) + '</div>')
+        return (f'<article class="mb"><div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"></div>'
+                f'<div class="mb-t"><h4 class="role">{{{{{fr}||{en}}}}}</h4><p class="nm">{pre} {nom}</p>{c}</div></article>\n')
+    return '<div class="team">' + "".join(carte(m) for m in BUREAU) + '</div>'
 
 
 t = open(os.path.join(ICI, "template.html")).read()
