@@ -86,7 +86,7 @@ h1,h2,h3{text-wrap:balance}
 /* ---------- nav ---------- */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1240px,100% - 24px);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 10px;border-radius:999px;background:rgba(28,13,36,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;flex:none}
-.brand img{width:44px;height:44px;border-radius:50%;background:#fff;padding:3px;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.brand img{width:48px;height:auto;aspect-ratio:1072/992;border-radius:6px;background:#fff;display:block}
 .brand span{font:400 23px/1 var(--A);letter-spacing:.03em}
 .links{display:flex;gap:2px;margin:0 auto}
 .links a{padding:10px 14px;border-radius:999px;font-size:15px;font-weight:600;color:var(--soft);transition:background .2s,color .2s;white-space:nowrap}
@@ -125,7 +125,7 @@ body.home .foot{display:none}
 .hero:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.6;pointer-events:none}
 .ghost-word{position:absolute;left:-1.5vw;bottom:42px;font:400 27vw/.8 var(--A);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none}
 .hero-in{flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding-top:calc(var(--navh) + 20px);position:relative;z-index:2}
-.seal{width:clamp(78px,8vw,112px);aspect-ratio:1;border-radius:50%;background:#fff url(img/logo_munint_hd.webp) center 52%/80% auto no-repeat;box-shadow:0 0 0 4px rgba(255,255,255,.14),0 16px 34px -10px rgba(0,0,0,.6)}
+.seal{width:clamp(78px,8vw,112px);aspect-ratio:1072/992;border-radius:8px;background:#fff url(img/logo_munint_hd.webp) center/100% 100% no-repeat;box-shadow:0 16px 34px -10px rgba(0,0,0,.6)}
 .hero h1{margin-top:18px}
 .hero h1 .big{display:block;font:400 clamp(86px,12.4vw,200px)/.84 var(--A);text-transform:uppercase;letter-spacing:.005em;margin-left:-.04em}
 .hero .tag{display:block;margin-top:18px;font-size:clamp(24px,2.7vw,40px);font-weight:400}
@@ -417,7 +417,7 @@ body.home .foot{display:none}
   body{font-size:16px}
   .wrap{width:calc(100% - 36px)}
   .nav{top:10px;width:calc(100% - 16px);padding:6px 6px 6px 8px;gap:8px}
-  .brand img{width:40px;height:40px}
+  .brand img{width:44px}
   .brand span{font-size:21px}
   .lang button{min-width:38px;min-height:36px}
   .hero{min-height:560px}
@@ -465,7 +465,7 @@ body.home .foot{display:none}
 <div class="topline" aria-hidden="true"></div>
 
 <header class="nav" id="top">
-  <a class="brand" href="#accueil" aria-label="MUN'int, accueil"><img src="img/sceau.webp" alt=""><span>MUN’INT</span></a>
+  <a class="brand" href="#accueil" aria-label="MUN'int, accueil"><img src="img/logo_munint_hd.webp" alt=""><span>MUN’INT</span></a>
   <nav class="links" aria-label="Menu">
     <a href="#accueil" data-p="accueil"><span class="fr">Accueil</span><span class="en">Home</span></a>
     <a href="#mun" data-p="mun"><span class="fr">Qu’est-ce qu’un MUN ?</span><span class="en">What is a MUN?</span></a>

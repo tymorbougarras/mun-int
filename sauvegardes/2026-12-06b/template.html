@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUN'int – Model United Nations · Télécom SudParis & IMT-BS</title>
+<meta name="description" content="MUN'int, le club de Model United Nations de Télécom SudParis et IMT Business School, à Évry : simulations de l'ONU, procès historiques, crises et guides d'étude.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+/* Direction artistique : celle des guides d'étude MUN'int.
+   Papier crème, titres Playfair Display gras droits (jamais d'italique), Inter pour le texte, Anton pour les cris.
+   Bordeaux + violet, filet bicolore en haut, cadres d'affiches suspendus, polaroïds, cercles numérotés.
+   La nuit (prune) pour l'ouverture et le pied de page. Des mots géants qui débordent du cadre. */
+@font-face{font-family:"Anton";src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{
+  --night:#150a1c;--plum:#22102b;--plum2:#2d1638;
+  --bx:#7a0a0a;--bx2:#a01818;--vi:#55187a;--vi2:#7a35a6;--lil:#d2c2f0;
+  --paper:#efe2c7;--card:#f8f1e2;--ink:#24130f;--muted:#5e4b41;--pline:rgba(70,40,25,.2);
+  --text:#f8f1f7;--soft:#d0c2da;--line:rgba(248,241,247,.15);
+  --A:"Anton",Impact,"Arial Narrow",sans-serif;--S:"Playfair Display",Georgia,serif;--I:"Inter",system-ui,-apple-system,sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --navh:76px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--night);scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--text);font:400 17px/1.6 var(--I);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lil);outline-offset:3px;border-radius:6px}
+body.lang-fr .en,body.lang-en .fr{display:none!important}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+section{position:relative}
+h1,h2,h3{text-wrap:balance}
+
+/* ---------- typo ---------- */
+.A{font-family:var(--A);font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+.S{font-family:var(--S);font-weight:800;letter-spacing:-.01em}
+.I{font-family:var(--I);font-weight:800;letter-spacing:-.02em}
+.O{font-family:var(--A);font-weight:400;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px currentColor}
+.eb{display:block;font:700 13px/1.2 var(--I);letter-spacing:.22em;text-transform:uppercase;color:var(--vi)}
+.night .eb,.dark .eb{color:var(--lil)}
+.t{font:800 clamp(38px,5vw,72px)/1.04 var(--S);color:var(--bx);letter-spacing:-.015em;margin-top:12px}
+.night .t,.dark .t{color:var(--text)}
+.bar{width:124px;height:5px;margin-top:20px;background:linear-gradient(90deg,var(--bx) 50%,var(--vi) 50%)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:62ch;margin-top:22px;color:var(--muted)}
+.night .lead,.dark .lead{color:var(--soft)}
+.mix{line-height:1.02}
+.mix .A{font-size:1.06em}
+.mix .S{color:var(--bx)}
+.night .mix .S,.dark .mix .S{color:var(--lil)}
+
+/* ---------- grounds ---------- */
+.paper{background:var(--paper) var(--grain);color:var(--ink)}
+.night{background:var(--night);color:var(--text)}
+.stripes{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 44px),linear-gradient(100deg,var(--bx) 0%,#5b0f3c 50%,var(--vi) 100%);color:#fff}
+.band{padding:clamp(70px,9vw,130px) 0}
+.topline{position:fixed;inset:0 0 auto;height:5px;z-index:70;background:linear-gradient(90deg,var(--bx) 50%,var(--vi) 50%)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 24px;border-radius:999px;font:700 15.5px/1.1 var(--I);background:var(--text);color:var(--night);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;white-space:nowrap;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(0,0,0,.55)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.wa{background:#1fa855;color:#fff}
+.btn.ig{background:linear-gradient(90deg,#c13584,#e1306c 50%,#f77737);color:#fff}
+.btn.ml{background:var(--bx);color:#fff}
+.btn.vi{background:var(--vi);color:#fff}
+.btn.ink{background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.lg{min-height:58px;padding:17px 30px;font-size:17px}
+.btn.sm{min-height:40px;padding:9px 16px;font-size:14px}
+.ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1240px,100% - 24px);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 10px;border-radius:999px;background:rgba(28,13,36,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand img{width:44px;height:44px;border-radius:50%;background:#fff;padding:3px;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.brand span{font:400 23px/1 var(--A);letter-spacing:.03em}
+.links{display:flex;gap:2px;margin:0 auto}
+.links a{padding:10px 14px;border-radius:999px;font-size:15px;font-weight:600;color:var(--soft);transition:background .2s,color .2s;white-space:nowrap}
+.links a:hover{color:var(--text);background:rgba(255,255,255,.07)}
+.links a.on{background:var(--lil);color:var(--night)}
+.lang{display:flex;padding:4px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid var(--line);flex:none}
+.lang button{min-width:40px;min-height:36px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--soft)}
+.lang button.on{background:var(--text);color:var(--night)}
+.nav .btn{flex:none}
+.burger{display:none;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08);flex:none;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.burger i{display:block;width:20px;height:2px;border-radius:2px;background:var(--text);transition:transform .3s,opacity .3s}
+body.menu-on .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+body.menu-on .burger i:nth-child(2){opacity:0}
+body.menu-on .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:55;background:var(--night) var(--grain);padding:100px 24px 30px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;overflow-y:auto}
+body.menu-on .menu{opacity:1;visibility:visible}
+body.menu-on{overflow:hidden}
+.menu a.m{font:400 clamp(40px,11vw,64px)/1.08 var(--A);text-transform:uppercase;color:var(--soft);padding:4px 0}
+.menu a.m.on{color:var(--text)}
+.menu a.m.on:before{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--bx2);margin-right:.25em;vertical-align:.18em}
+.menu .contact3{margin-top:auto;padding-top:30px}
+.menu .contact3 .btn{font-size:15px;padding-left:14px;padding-right:14px;white-space:normal;text-align:center}
+
+/* ---------- pages ---------- */
+.page{display:none}
+body.home .foot{display:none}
+.page.on{display:block;animation:pin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pin{from{opacity:.3}to{opacity:1}}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+@keyframes rise{from{opacity:.001;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ---------- hero (accueil) : exactement un écran ---------- */
+.hero{height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column;overflow:hidden;position:relative;
+  background:radial-gradient(70% 70% at 0% 100%,rgba(122,10,10,.55),transparent 70%),radial-gradient(60% 70% at 100% 0%,rgba(85,24,122,.65),transparent 70%),var(--night)}
+.hero:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.6;pointer-events:none}
+.ghost-word{position:absolute;left:-1.5vw;bottom:42px;font:400 27vw/.8 var(--A);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none}
+.hero-in{flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding-top:calc(var(--navh) + 20px);position:relative;z-index:2}
+.seal{width:clamp(78px,8vw,112px);aspect-ratio:1;border-radius:50%;background:#fff url(img/logo_munint_hd.webp) center 52%/80% auto no-repeat;box-shadow:0 0 0 4px rgba(255,255,255,.14),0 16px 34px -10px rgba(0,0,0,.6)}
+.hero h1{margin-top:18px}
+.hero h1 .big{display:block;font:400 clamp(86px,12.4vw,200px)/.84 var(--A);text-transform:uppercase;letter-spacing:.005em;margin-left:-.04em}
+.hero .tag{display:block;margin-top:18px;font-size:clamp(24px,2.7vw,40px);font-weight:400}
+.hero .tag .I{font-weight:500;color:var(--soft)}
+.hero .tag .A{color:var(--lil)}
+.hero .tag .S{color:#fff}
+.hero .where{margin-top:16px;font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.fan{position:relative;height:min(62vh,560px);align-self:center}
+.fan a{position:absolute;width:min(44%,250px);transition:transform .5s cubic-bezier(.2,.8,.2,1),z-index 0s}
+.fan a:hover{transform:rotate(0) translateY(-10px) scale(1.03)!important;z-index:5}
+.fan a:nth-child(1){left:2%;top:12%;transform:rotate(-9deg)}
+.fan a:nth-child(2){left:30%;top:2%;transform:rotate(3deg);z-index:2}
+.fan a:nth-child(3){right:0;top:16%;transform:rotate(10deg);z-index:1}
+.fan .hang{position:relative;margin-top:34px}
+.marq{position:relative;z-index:3;overflow:hidden;border-top:1px solid var(--line);background:rgba(10,4,14,.55);padding:14px 0;flex:none}
+.marq .tr{display:flex;width:max-content;animation:mq 60s linear infinite}
+.marq span{display:inline-flex;align-items:center;font-size:24px;line-height:1;padding:0 18px;white-space:nowrap;color:var(--soft)}
+.marq span:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--bx2);margin-left:36px}
+.marq span:nth-child(odd){font-family:var(--A);text-transform:uppercase}
+.marq span:nth-child(even){font-family:var(--S);font-weight:800;color:var(--lil)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- cadre d'affiche suspendu (comme dans les guides) ---------- */
+.hang{position:relative;display:block}
+.hang .str{position:absolute;left:12%;right:12%;top:-34px;height:36px;width:76%;overflow:visible}
+.hang .str path{fill:none;stroke:#3a2a22;stroke-width:1.6}
+.night .hang .str path,.dark .hang .str path,.hero .hang .str path{stroke:rgba(255,255,255,.5)}
+.hang .str circle{fill:#5a4a40}
+.night .hang .str circle,.hero .hang .str circle{fill:#bbb}
+.fr-frame{background:#1b1210;padding:9px;box-shadow:0 34px 50px -22px rgba(0,0,0,.7),0 2px 0 rgba(255,255,255,.06) inset}
+.fr-frame>div{background:#faf5ea;padding:7%}
+.fr-frame img{width:100%;aspect-ratio:707/1000;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.cap{font:italic 500 13.5px/1.4 var(--I);color:var(--muted);margin-top:12px}
+.night .cap,.dark .cap{color:var(--soft)}
+
+/* ---------- polaroïd ---------- */
+.pola{background:#fcf8ef;padding:10px 10px 0;box-shadow:0 22px 34px -18px rgba(0,0,0,.6);transform:rotate(var(--r,-2deg));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pola:hover{transform:rotate(0) scale(1.02)}
+.pola .ph{aspect-ratio:4/5;background:#e9dcc3;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pola .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
+.pola .ph.logo img{width:64%;height:auto;object-fit:contain}
+.pola .pc{padding:12px 4px 16px;color:var(--ink)}
+
+/* ---------- cercles numérotés (guides) ---------- */
+.num{flex:none;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 26px/1 var(--S);color:#fff;background:var(--bx);box-shadow:0 10px 18px -10px rgba(0,0,0,.6)}
+.alt>*:nth-child(even) .num{background:var(--vi)}
+.steps{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:22px;margin-top:44px;counter-reset:s}
+.steps>div{position:relative}
+.steps>div:not(:last-child):after{content:"→";position:absolute;top:14px;right:-18px;font:700 22px/1 var(--I);color:#b49a7f}
+.night .steps>div:not(:last-child):after,.dark .steps>div:not(:last-child):after{color:rgba(255,255,255,.35)}
+.steps h4{font:800 20px/1.2 var(--I);margin-top:18px}
+.steps p{font-size:15.5px;color:var(--muted);margin-top:6px}
+.night .steps p,.dark .steps p{color:var(--soft)}
+.steps small{display:block;font:700 12px/1 var(--I);letter-spacing:.14em;text-transform:uppercase;color:var(--bx);margin-top:14px}
+.night .steps small,.dark .steps small{color:var(--lil)}
+
+/* ---------- lexique / cartes ---------- */
+.lex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:36px}
+.lex>div{border-top:2px solid var(--pline);padding:20px 0 24px}
+.lex h4{font:800 22px/1.2 var(--I);color:var(--bx)}
+.lex p{margin-top:6px;color:var(--ink)}
+.night .lex>div,.dark .lex>div{border-color:var(--line)}
+.night .lex h4,.dark .lex h4{color:var(--lil)}
+.night .lex p,.dark .lex p{color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:18px;margin-top:40px}
+.card{background:var(--card);border:1px solid rgba(60,30,20,.12);padding:28px 24px 26px;position:relative;box-shadow:0 14px 24px -20px rgba(0,0,0,.5)}
+.card .num{position:absolute;top:-22px;left:20px;width:44px;height:44px;font-size:20px}
+.card h4{font:800 21px/1.2 var(--S);color:var(--bx);margin-top:10px}
+.card p{margin-top:8px;font-size:15.5px;color:var(--ink)}
+.quote{border-left:5px solid var(--bx);padding:4px 0 4px 26px;margin-top:34px;font:700 clamp(20px,2vw,26px)/1.35 var(--S);color:var(--bx);max-width:40ch}
+.night .quote,.dark .quote{color:var(--text);border-color:var(--bx2)}
+
+/* ---------- page heads ---------- */
+.ph-head{position:relative;overflow:hidden;padding:calc(var(--navh) + 70px) 0 70px;background:radial-gradient(60% 90% at 100% 0%,rgba(85,24,122,.6),transparent 70%),radial-gradient(50% 80% at 0% 100%,rgba(122,10,10,.45),transparent 70%),var(--night)}
+.ph-head:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.6;pointer-events:none}
+.ph-head .ghost-word{bottom:-3vw;font-size:19vw;left:auto;right:-2vw}
+.ph-head h1{position:relative;z-index:2;font-size:clamp(46px,7.4vw,112px);line-height:.98}
+.ph-head h1 .A{display:inline}
+.ph-head .eb{position:relative;z-index:2;color:var(--lil)}
+.ph-head .mix .S{color:var(--lil)}
+.ph-head .mix .A{color:#fff}
+
+/* ---------- accueil : sections ---------- */
+.home-mun{display:grid;grid-template-columns:1.05fr .95fr;min-height:560px}
+.home-mun .l{padding:clamp(60px,8vw,110px) clamp(24px,5vw,80px) clamp(60px,8vw,110px) max(24px,calc((100vw - 1200px)/2))}
+.home-mun .r{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:50px 30px}
+.home-mun .r .O{position:absolute;font-size:clamp(120px,17vw,260px);line-height:.8;color:rgba(255,255,255,.16);left:-8%;bottom:-4%;white-space:nowrap}
+.formats{position:relative;z-index:2;display:grid;gap:14px;width:min(420px,100%)}
+.formats a{display:flex;align-items:center;gap:18px;padding:18px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);transition:background .2s,transform .25s}
+.formats a:hover{background:rgba(255,255,255,.16);transform:translateX(6px)}
+.formats b{font:800 22px/1.1 var(--S)}
+.formats small{display:block;font-size:14px;color:#f1dde8;margin-top:3px}
+.formats .num{background:#fff;color:var(--bx);width:50px;height:50px;font-size:22px}
+.formats a:nth-child(2) .num{color:var(--vi)}
+.rail{display:flex;gap:clamp(22px,3vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;padding:60px max(24px,calc((100vw - 1200px)/2)) 30px;margin-top:10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.rail>a{flex:0 0 clamp(200px,22vw,270px);scroll-snap-align:start}
+.rail>a:nth-child(odd) .fr-frame{transform:rotate(-1.5deg)}
+.rail>a:nth-child(even) .fr-frame{transform:rotate(1.5deg)}
+.rail .fr-frame{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.rail>a:hover .fr-frame{transform:rotate(0) translateY(-6px)}
+.rail h3{font:800 20px/1.2 var(--S);margin-top:16px}
+.rail .k{font:700 12px/1 var(--I);letter-spacing:.16em;text-transform:uppercase;color:var(--lil);margin-top:18px;display:block}
+.home-guides{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.covers{position:relative;height:clamp(300px,34vw,440px);margin-top:-130px}
+.covers a{position:absolute;width:72%;display:block}
+.covers a:nth-child(1){left:0;top:10%;--r:-5deg;z-index:1}
+.covers a:nth-child(2){right:0;top:34%;--r:4deg;z-index:2}
+.covers .pola .ph{aspect-ratio:16/9}
+.covers .pola .pc{font:italic 500 13.5px/1.3 var(--I);color:var(--muted)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.trio .btn{width:100%;min-height:64px;font-size:17px}
+.trio-cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px;font-size:13.5px;text-align:center;opacity:.8}
+.cta{overflow:hidden}
+.cta .O{position:absolute;right:-3vw;bottom:-5vw;font-size:22vw;line-height:.8;color:rgba(255,255,255,.12);white-space:nowrap;pointer-events:none}
+.cta h2{font-size:clamp(46px,7vw,104px);line-height:.98;position:relative}
+.cta h2 .S{color:#fff}
+.cta h2 .A{color:#fff}
+
+/* ---------- MUN : onglets ---------- */
+.tabs{display:flex;gap:8px;margin-top:38px;flex-wrap:wrap;position:sticky;top:calc(var(--navh) + 18px);z-index:20;padding:8px;background:rgba(239,226,199,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--pline);border-radius:999px;width:max-content;max-width:100%}
+.tabs button{min-height:46px;padding:10px 22px;border-radius:999px;font:700 15.5px/1 var(--I);color:var(--ink);white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--bx);color:#fff}
+.tabs button:nth-child(2)[aria-selected=true]{background:var(--vi)}
+.tabs button:nth-child(3)[aria-selected=true]{background:var(--ink)}
+.tp{display:none;padding-top:40px}
+.tp.on{display:block;animation:pin .45s ease}
+.tp-head{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:end}
+.tp-head .A{font-size:clamp(70px,10vw,150px);line-height:.8;color:var(--bx)}
+.tp:nth-of-type(2) .tp-head .A{color:var(--vi)}
+.tp:nth-of-type(3) .tp-head .A{color:var(--ink)}
+.tp-head p{font:700 clamp(19px,1.8vw,24px)/1.35 var(--S);color:var(--ink);max-width:36ch;padding-bottom:8px}
+.sub-t{font:800 clamp(26px,2.6vw,36px)/1.1 var(--S);color:var(--bx);margin-top:64px}
+.roles{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px;margin-top:26px}
+.roles>div{background:var(--card);border-top:5px solid var(--bx);padding:22px 22px 24px;box-shadow:0 14px 24px -20px rgba(0,0,0,.5)}
+.roles>div:nth-child(even){border-color:var(--vi)}
+.roles h5{font:800 20px/1.2 var(--I)}
+.roles small{display:block;font:700 12px/1 var(--I);letter-spacing:.14em;text-transform:uppercase;color:var(--vi);margin-top:6px}
+.roles p{margin-top:8px;font-size:15.5px;color:var(--muted)}
+.say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.say>div{background:var(--ink);color:var(--paper);padding:22px 24px}
+.say b{display:block;font:700 12px/1 var(--I);letter-spacing:.16em;text-transform:uppercase;color:#e7b9b9}
+.say q{display:block;font:700 19px/1.4 var(--S);margin-top:10px;quotes:"« " " »"}
+.ex{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ex>span{font:700 12px/1 var(--I);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- simulations ---------- */
+.sim{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,90px);align-items:center}
+.sim.rev{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.sim.rev .po{order:2}
+.sim .po{max-width:380px;justify-self:center;width:100%;padding-top:34px}
+.sim .po .fr-frame{transform:rotate(-2deg)}
+.sim.rev .po .fr-frame{transform:rotate(2deg)}
+.sim .no{font:400 clamp(90px,11vw,170px)/.8 var(--A);color:transparent;-webkit-text-stroke:1.5px rgba(122,10,10,.35);position:absolute;right:max(24px,calc((100vw - 1200px)/2));top:40px;pointer-events:none}
+.night .sim .no{-webkit-text-stroke-color:rgba(255,255,255,.14)}
+.when{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin-top:26px;font:800 clamp(15px,1.4vw,18px)/1.2 var(--I);letter-spacing:.02em;text-transform:uppercase}
+.when span{display:inline-flex;align-items:center}
+.when span+span:before{content:"";width:3px;height:22px;background:var(--bx);margin:0 16px}
+.when span:nth-child(3):before{background:var(--vi)}
+.night .when span+span:before{background:var(--bx2)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts span{padding:8px 14px;border:1px solid var(--pline);font-size:14.5px;font-weight:600}
+.night .facts span{border-color:var(--line)}
+.camps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.camps>div{padding:16px;border-top:4px solid #3b62c8;background:rgba(255,255,255,.05)}
+.camps>div:nth-child(2){border-color:var(--bx2)}
+.camps>div:nth-child(3){border-color:#c9a24a}
+.camps h5{font:800 15px/1.2 var(--I)}
+.camps p{font-size:14px;color:var(--soft);margin-top:6px}
+
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 28px;padding-top:30px}
+.gi{display:flex;flex-direction:column}
+.gi .hang{cursor:zoom-in}
+.gi .fr-frame{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.gi:hover .fr-frame{transform:translateY(-6px)}
+.gi .eb{margin-top:22px;font-size:11.5px;letter-spacing:.18em}
+.gi h3{font:800 21px/1.18 var(--S);color:var(--bx);margin-top:8px}
+.gi .w{font:700 13px/1.5 var(--I);letter-spacing:.04em;text-transform:uppercase;margin-top:10px;color:var(--ink)}
+.gi .w i{font-style:normal;color:var(--bx);padding:0 6px}
+.gi .btn{margin-top:14px;align-self:flex-start}
+/* ---------- guides ---------- */
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,60px);margin-top:50px}
+.gcard .pola{--r:-1.5deg}
+.gcard:nth-child(2) .pola{--r:1.5deg}
+.gcard .pola .ph{aspect-ratio:16/9}
+.gcard h3{font:800 clamp(26px,2.6vw,36px)/1.1 var(--S);color:var(--bx);margin-top:30px}
+.gcard .sub{font-size:16.5px;color:var(--muted);margin-top:8px}
+.gcard .when{font-size:14px;margin-top:16px}
+.gcard .ctas{margin-top:20px}
+.reader{background:var(--paper) var(--grain);color:var(--ink);min-height:100vh}
+.rd-bar{position:sticky;top:0;z-index:40;padding:calc(var(--navh) + 22px) 0 12px;background:linear-gradient(var(--paper) 82%,rgba(239,226,199,0))}
+.rd-bar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rd-t{flex:1;min-width:180px}
+.rd-t b{display:block;font:800 clamp(18px,2vw,24px)/1.15 var(--S);color:var(--bx)}
+.rd-t span{font-size:13.5px;font-weight:600;color:var(--muted)}
+.rd-z{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.rd-z button{width:46px;height:42px;font:700 20px/1 var(--I);color:var(--ink)}
+.rd-z button+button{border-left:1.5px solid var(--ink)}
+.rd-z button:disabled{opacity:.3}
+.rd-tip{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.rd-scroll{overflow-x:auto;padding:10px 0 80px}
+.rd-list{width:calc(var(--z,1) * min(1100px,100vw - 48px));margin:0 auto;display:grid;gap:22px;transition:width .3s}
+.rd-p{position:relative;background:#fff;box-shadow:0 16px 30px -18px rgba(0,0,0,.55);cursor:zoom-in}
+.rd-p img{width:100%;height:auto;aspect-ratio:16/9;background:#e8dcc3}
+.rd-p figcaption{position:absolute;right:10px;bottom:10px;font:700 12px/1 var(--I);background:rgba(36,19,15,.75);color:#fff;padding:6px 9px;border-radius:999px}
+
+/* ---------- visionneuse plein écran ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:#0c060f;display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb-bar{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;color:#fff}
+.lb-bar .n{flex:1;font-weight:700;font-size:15px}
+.lb-bar button,.lb-bar a{min-width:46px;height:46px;border-radius:999px;background:rgba(255,255,255,.1);display:inline-flex;align-items:center;justify-content:center;font:700 18px/1 var(--I);padding:0 14px}
+.lb-st{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+.lb-st.drag{cursor:grabbing}
+.lb-st img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none;will-change:transform}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:700 26px/1 var(--I);z-index:2}
+.lb-nav.p{left:12px}.lb-nav.x{right:12px}
+.lb-hint{text-align:center;color:rgba(255,255,255,.6);font-size:13px;padding:8px 14px max(12px,env(safe-area-inset-bottom))}
+
+/* ---------- bureau ---------- */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 30px;margin-top:56px}
+.team .pola:nth-child(3n+1){--r:-2.5deg}.team .pola:nth-child(3n+2){--r:1.8deg}.team .pola:nth-child(3n){--r:-1deg}
+.team .role{display:inline-block;padding:5px 10px;font:700 11px/1.2 var(--I);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--bx)}
+.team .pola:nth-child(even) .role{background:var(--vi)}
+.team h4{font:800 22px/1.15 var(--S);margin-top:10px}
+.team .co{font:italic 500 14px/1.3 var(--I);color:var(--muted);margin-top:4px}
+
+/* ---------- rejoindre / contact ---------- */
+.conds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:30px}
+.big-wa{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.big-wa h2{font-size:clamp(42px,5.6vw,84px);line-height:1}
+.faq{margin-top:30px;border-top:2px solid var(--pline)}
+.faq details{border-bottom:2px solid var(--pline)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 50px 22px 0;font:800 clamp(18px,1.7vw,22px)/1.3 var(--S);color:var(--bx);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font:400 30px/1 var(--I);color:var(--ink)}
+.faq details[open] summary:after{content:"−"}
+.faq p{padding:0 0 24px;max-width:70ch}
+.chans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.chan{display:flex;flex-direction:column;padding:30px 26px;min-height:250px;position:relative;overflow:hidden}
+.chan.c1{background:#1fa855;color:#fff}
+.chan.c2{background:linear-gradient(135deg,#8a2387,#e1306c 60%,#f77737);color:#fff}
+.chan.c3{background:var(--bx);color:#fff}
+.chan .o{font:700 12px/1 var(--I);letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.chan h3{font:400 clamp(40px,4vw,58px)/.95 var(--A);text-transform:uppercase;margin-top:14px}
+.chan p{font-weight:600;margin-top:10px;word-break:break-word}
+.chan .btn{margin-top:auto;align-self:flex-start;background:#fff;color:var(--ink)}
+.chan .bigi{position:absolute;right:-24px;bottom:-30px;width:170px;height:170px;opacity:.14}
+
+/* ---------- pied de page ---------- */
+.foot{position:relative;overflow:hidden;padding:90px 0 30px;background:var(--night)}
+.foot .huge{font:400 clamp(90px,21vw,330px)/.8 var(--A);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.14);white-space:nowrap;margin:0 0 -.12em -.04em;pointer-events:none}
+.foot .top{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;position:relative}
+.foot .seal{width:84px}
+.foot h5{font:700 12px/1 var(--I);letter-spacing:.18em;text-transform:uppercase;color:var(--lil);margin-bottom:16px}
+.foot nav a{display:block;padding:5px 0;color:var(--soft);font-weight:500}
+.foot nav a:hover{color:var(--text)}
+.foot .contact3{display:grid;gap:10px}
+.foot .contact3 .btn{justify-content:flex-start}
+.foot .bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:50px;padding-top:24px}
+.schools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.schools .ch{background:#fff;border-radius:10px;padding:8px 12px;display:flex;align-items:center;height:58px}
+.schools .ch img{height:40px;width:auto}
+.foot small{color:var(--soft);font-size:13.5px}
+.contact3{display:grid;gap:10px}
+.contact3 .btn{width:100%}
+
+/* ---------- responsive ---------- */
+@media (max-width:1120px){
+  .links,.nav>.btn{display:none}
+  .burger{display:flex}
+  .nav .lang{margin-left:auto}
+}
+@media (max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:0;align-content:center}
+  .fan{display:none}
+  .home-mun,.home-guides,.sim,.sim.rev,.big-wa,.foot .top{grid-template-columns:1fr}
+  .home-mun .l{padding:70px 24px 60px}
+  .home-mun .r{padding:60px 24px 70px}
+  .covers{margin-top:0;height:min(80vw,440px)}
+  .sim.rev .po{order:0}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps>div:after{display:none}
+  .lex,.cards,.roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team,.gal{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .chans{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  :root{--navh:66px}
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .nav{top:10px;width:calc(100% - 16px);padding:6px 6px 6px 8px;gap:8px}
+  .brand img{width:40px;height:40px}
+  .brand span{font-size:21px}
+  .lang button{min-width:38px;min-height:36px}
+  .hero{min-height:560px}
+  .hero-in{padding-top:calc(var(--navh) + 14px)}
+  .hero h1 .big{font-size:clamp(76px,25vw,120px)}
+  .hero .tag{font-size:clamp(22px,6.6vw,30px)}
+  .hero .ctas{flex-direction:column;align-items:stretch;margin-top:24px}
+  .hero .ctas .btn{width:100%}
+  .ghost-word{font-size:44vw;bottom:56px}
+  .marq span{font-size:19px}
+  .band{padding:64px 0}
+  .ph-head{padding:calc(var(--navh) + 46px) 0 46px}
+  .steps,.lex,.cards,.roles,.say,.conds,.camps,.gcards{grid-template-columns:1fr}
+  .cards{gap:34px}
+  .steps>div{display:grid;grid-template-columns:58px 1fr;column-gap:16px}
+  .steps>div .num{grid-row:span 3}
+  .steps h4{margin-top:4px}
+  .team,.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
+  .gal{gap:44px 16px}
+  .gi h3{font-size:17px}
+  .gi .w{font-size:11.5px}
+  .team h4{font-size:18px}
+  .trio,.trio-cap{grid-template-columns:1fr}
+  .trio-cap{display:none}
+  .tabs{width:100%;border-radius:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px}
+  .tabs button{padding:10px 6px;font-size:14px;border-radius:14px}
+  .tp-head{grid-template-columns:1fr;gap:10px}
+  .rd-list{width:calc(var(--z,1) * (100vw - 24px))}
+  .rd-bar .lbl{display:none}
+  .rd-t b{display:none}
+  .rd-t{min-width:0;flex:0 0 auto}
+  .rd-t span{white-space:nowrap}
+  .rd-bar .wrap{flex-wrap:nowrap}
+  .rd-bar .btn{padding-left:12px;padding-right:12px}
+  .rd-bar{padding-top:calc(var(--navh) + 12px)}
+  .rd-bar .wrap{gap:8px}
+  .rd-full{padding:9px 12px}
+  .sim .no{top:24px;font-size:84px}
+  .foot{padding-top:60px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="lang-fr">
+<div class="topline" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <a class="brand" href="#accueil" aria-label="MUN'int, accueil"><img src="img/sceau.webp" alt=""><span>MUN'INT</span></a>
+  <nav class="links" aria-label="Menu">
+    <a href="#accueil" data-p="accueil">{{Accueil||Home}}</a>
+    <a href="#mun" data-p="mun">{{Qu'est-ce qu'un MUN ?||What is a MUN?}}</a>
+    <a href="#simulations" data-p="simulations">Simulations</a>
+    <a href="#guides" data-p="guides">{{Guides d'étude||Study guides}}</a>
+    <a href="#bureau" data-p="bureau">{{Le bureau||The board}}</a>
+    <a href="#contact" data-p="contact">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Langue"><button id="b-fr" class="on" type="button">FR</button><button id="b-en" type="button">EN</button></div>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <a class="m" href="#accueil" data-p="accueil">{{Accueil||Home}}</a>
+  <a class="m" href="#mun" data-p="mun">{{Le MUN||MUN}}</a>
+  <a class="m" href="#simulations" data-p="simulations">Simulations</a>
+  <a class="m" href="#guides" data-p="guides">{{Guides||Guides}}</a>
+  <a class="m" href="#bureau" data-p="bureau">{{Le bureau||The board}}</a>
+  <a class="m" href="#contact" data-p="contact">Contact</a>
+  <div class="contact3">[[CONTACT3]]</div>
+</div>
+
+<!-- ===================== ACCUEIL ===================== -->
+<main class="page" id="p-accueil">
+<section class="hero">
+  <div class="ghost-word" aria-hidden="true">{{Débattre||Debate}}</div>
+  <div class="wrap hero-in">
+    <div>
+      <div class="seal rise" role="img" aria-label="Logo MUN'int"></div>
+      <h1 class="rise d1"><span class="big">MUN'INT</span>
+        <span class="tag mix"><span class="I">{{Le club de||The}}</span> <span class="A">{{débat onusien||UN-style debate}}</span> <span class="S">{{de l'INT.||club of INT.}}</span></span></h1>
+      <p class="where rise d2">Télécom SudParis · IMT Business School · Évry</p>
+      <div class="ctas rise d3">
+        <a class="btn wa lg" data-lien="whatsapp" data-track="hero-whatsapp">[[ICON_WA]]{{Rejoindre la communauté||Join the community}}</a>
+        <a class="btn ghost lg" href="#simulations" data-track="hero-simulations">{{Nos simulations||Our simulations}} <span class="ar">→</span></a>
+      </div>
+    </div>
+    <div class="fan rise d2" aria-label="Affiches">[[FAN]]</div>
+  </div>
+  <div class="marq" aria-hidden="true"><div class="tr">[[MARQ]][[MARQ]]</div></div>
+</section>
+
+</main>
+
+<!-- ===================== QU'EST-CE QU'UN MUN ===================== -->
+<main class="page" id="p-mun">
+<section class="ph-head"><div class="ghost-word" aria-hidden="true">MUN</div><div class="wrap">
+  <span class="eb rise">Model United Nations</span>
+  <h1 class="mix rise d1" style="margin-top:14px"><span class="S">{{Qu'est-ce qu'un||What is a}}</span> <span class="A">MUN ?</span></h1>
+</div></section>
+
+<section class="paper band" style="padding-top:70px"><div class="wrap">
+  <span class="eb">{{Le principe||The idea}}</span>
+  <h2 class="t">{{Une simulation de l'ONU||A UN simulation}}</h2>
+  <div class="bar"></div>
+  <p class="lead" style="color:var(--ink)">{{Chaque participant représente un pays et défend sa position, pas son avis personnel. On parle à la troisième personne (« La France estime que… »), on lève sa pancarte pour demander la parole, et c'est la présidence qui la donne.||Each participant represents a country and defends its position, not their personal opinion. You speak in the third person ("France believes that…"), raise your placard to ask for the floor, and the chair gives it.}}</p>
+
+  <div class="tabs" role="tablist" aria-label="Formats">
+    <button role="tab" id="t-classique" aria-controls="mun-classique" aria-selected="true" data-tab="classique" data-track="tab-classique">{{Classique||Classic}}</button>
+    <button role="tab" id="t-proces" aria-controls="mun-proces" aria-selected="false" data-tab="proces" data-track="tab-proces">{{Procès||Trial}}</button>
+    <button role="tab" id="t-crise" aria-controls="mun-crise" aria-selected="false" data-tab="crise" data-track="tab-crise">{{Crise||Crisis}}</button>
+  </div>
+
+  <!-- MUN classique -->
+  <div class="tp on" id="mun-classique" role="tabpanel" aria-labelledby="t-classique">
+    <div class="tp-head"><span class="A">{{Classique||Classic}}</span><p>{{Un comité de l'ONU, des pays, et un texte à faire voter : la résolution.||A UN committee, countries, and a text to vote on: the resolution.}}</p></div>
+    <h3 class="sub-t">{{Qui fait quoi||Who does what}}</h3>
+    <div class="roles" style="--n:3">
+      <div><h5>{{La présidence||The chair}}</h5><p>{{Ouvre la séance, donne la parole, tient le temps, accepte ou refuse les motions et organise le vote.||Opens the session, gives the floor, keeps time, accepts or rejects motions and runs the vote.}}</p></div>
+      <div><h5>{{Les délégations||The delegations}}</h5><p>{{Chacun représente un pays. On défend la position de son pays et on cherche des alliés.||Each represents a country, defends its position and looks for allies.}}</p></div>
+      <div><h5>{{Les rédacteurs||The drafters}}</h5><p>{{Plusieurs délégations signent ensemble un projet de résolution. Les autres peuvent l'amender.||Several delegations sign a draft resolution together. The others can amend it.}}</p></div>
+    </div>
+    <h3 class="sub-t">{{Le déroulé||How it goes}}</h3>
+    <div class="steps alt" style="--n:5">
+      <div><span class="num">1</span><h4>{{L'appel||Roll call}}</h4><p>{{Chaque délégation répond « présente ».||Each delegation answers "present".}}</p></div>
+      <div><span class="num">2</span><h4>{{Les discours||Speeches}}</h4><p>{{Une minute par délégation pour poser sa position.||One minute per delegation to set out its position.}}</p></div>
+      <div><span class="num">3</span><h4>{{Les débats||Debates}}</h4><p>{{Débat modéré, puis débat libre pour négocier et rédiger.||Moderated debate, then free debate to negotiate and draft.}}</p></div>
+      <div><span class="num">4</span><h4>{{Les amendements||Amendments}}</h4><p>{{On modifie les projets de résolution.||Draft resolutions are modified.}}</p></div>
+      <div><span class="num">5</span><h4>{{Le vote||The vote}}</h4><p>{{Une délégation, une voix.||One delegation, one vote.}}</p></div>
+    </div>
+    <h3 class="sub-t">{{Motions et points||Motions and points}}</h3>
+    <div class="lex">
+      <div><h4>{{Débat modéré||Moderated debate}}</h4><p>{{Un sujet précis, des orateurs tour à tour, un temps fixé.||A precise topic, speakers in turn, a set time.}}</p></div>
+      <div><h4>{{Débat libre||Free debate}}</h4><p>{{On se lève, on circule, on négocie et on rédige.||You get up, move around, negotiate and draft.}}</p></div>
+      <div><h4>{{Clôture du débat||Closure of debate}}</h4><p>{{On passe au vote.||Move to the vote.}}</p></div>
+      <div><h4>{{Point d'ordre||Point of order}}</h4><p>{{La procédure n'est pas respectée.||The procedure is not being followed.}}</p></div>
+      <div><h4>{{Point d'information||Point of information}}</h4><p>{{Une question à l'orateur, après son discours.||A question to the speaker, after their speech.}}</p></div>
+      <div><h4>{{Point de privilège||Point of privilege}}</h4><p>{{Un problème pratique : on n'entend pas, il fait froid…||A practical problem: you can't hear, it's cold…}}</p></div>
+    </div>
+    <div class="say">
+      <div><b>{{Pour demander la parole||To take the floor}}</b><q>{{La délégation de la France propose un débat libre de 15 minutes.||The delegation of France moves for a 15-minute free debate.}}</q></div>
+      <div><b>{{Pour négocier||To negotiate}}</b><q>{{Nous pourrions soutenir votre texte si vous ajoutez un paragraphe sur…||We could support your text if you add a paragraph on…}}</q></div>
+    </div>
+    <div class="ex"><span>{{Nos simulations de ce format||Our sessions in this format}}</span><a class="btn ink sm" href="#simulations" data-track="mun-ex-classique">{{Le trafic d'armes illégales||Illegal arms trafficking}} <span class="ar">→</span></a></div>
+  </div>
+
+  <!-- MUN procès -->
+  <div class="tp" id="mun-proces" role="tabpanel" aria-labelledby="t-proces">
+    <div class="tp-head"><span class="A">{{Procès||Trial}}</span><p>{{On rejuge une décision historique. Un accusé, deux camps, des juges, un verdict.||A historical decision is put on trial. One defendant, two sides, judges, a verdict.}}</p></div>
+    <h3 class="sub-t">{{Comment ça marche||How it works}}</h3>
+    <div class="steps alt" style="--n:4">
+      <div><span class="num">1</span><h4>{{L'accusation||The prosecution}}</h4><p>{{Attaque l'accusé.||Attacks the defendant.}}</p></div>
+      <div><span class="num">2</span><h4>{{La défense||The defence}}</h4><p>{{Le défend.||Defends him.}}</p></div>
+      <div><span class="num">3</span><h4>{{Les questions||Questions}}</h4><p>{{On interroge l'accusé et les témoins.||The defendant and witnesses are questioned.}}</p></div>
+      <div><span class="num">4</span><h4>{{Le verdict||The verdict}}</h4><p>{{Les juges tranchent.||The judges decide.}}</p></div>
+    </div>
+    <h3 class="sub-t">{{Les rôles||The roles}}</h3>
+    <div class="roles" style="--n:3">
+      <div><h5>{{Les juges||The judges}}</h5><p>{{Dirigent l'audience, délibèrent et rendent le verdict.||Run the hearing, deliberate and deliver the verdict.}}</p></div>
+      <div><h5>{{Les procureurs||The prosecutors}}</h5><p>{{L'accusation : ils veulent la condamnation.||The prosecution: they want a conviction.}}</p></div>
+      <div><h5>{{Les avocats||The lawyers}}</h5><p>{{La défense : ils défendent l'accusé.||The defence: they defend the accused.}}</p></div>
+      <div><h5>{{L'accusé||The accused}}</h5><p>{{Le personnage historique jugé.||The historical figure on trial.}}</p></div>
+      <div><h5>{{Les victimes||The victims}}</h5><p>{{Témoignent des conséquences de la décision.||Testify to the consequences of the decision.}}</p></div>
+      <div><h5>{{Le témoin||The witness}}</h5><p>{{Appelé à la barre pour éclairer les faits.||Called to the stand to shed light on the facts.}}</p></div>
+    </div>
+    <h3 class="sub-t">{{Le petit lexique||A short glossary}}</h3>
+    <div class="lex">
+      <div><h4>{{Chef d'accusation||Count}}</h4><p>{{Un crime reproché à l'accusé.||A crime the accused is charged with.}}</p></div>
+      <div><h4>{{Acte d'accusation||Indictment}}</h4><p>{{Le texte lu au début du procès.||The text read at the start of the trial.}}</p></div>
+      <div><h4>{{Objection||Objection}}</h4><p>{{Contester une question de l'autre camp.||Challenging a question from the other side.}}</p></div>
+      <div><h4>{{Réquisitoire||Closing for the prosecution}}</h4><p>{{Le discours final de l'accusation.||The prosecution's final speech.}}</p></div>
+      <div><h4>{{Plaidoirie||Closing for the defence}}</h4><p>{{Le discours final de la défense.||The defence's final speech.}}</p></div>
+      <div><h4>{{Délibération||Deliberation}}</h4><p>{{Les juges se retirent pour décider : coupable ou non coupable.||The judges withdraw to decide: guilty or not guilty.}}</p></div>
+    </div>
+    <p class="quote">{{On dit « Votre Honneur » aux juges, « Maître » aux avocats.||You say "Your Honour" to the judges and "Counsel" to the lawyers.}}</p>
+    <div class="ex"><span>{{Nos simulations de ce format||Our sessions in this format}}</span><a class="btn vi sm" href="#simulations" data-track="mun-ex-proces">{{Le procès de Harry Truman||The trial of Harry Truman}} <span class="ar">→</span></a><a class="btn ghost sm" href="#guide-truman" data-track="mun-guide-truman">{{Lire le guide||Read the guide}}</a></div>
+  </div>
+
+  <!-- MUN de crise -->
+  <div class="tp" id="mun-crise" role="tabpanel" aria-labelledby="t-crise">
+    <div class="tp-head"><span class="A">{{Crise||Crisis}}</span><p>{{Une vraie crise, à une date précise. Les délégations doivent réagir vite et s'accorder sur un texte commun.||A real crisis, on a precise date. Delegations must react fast and agree on a common text.}}</p></div>
+    <h3 class="sub-t">{{Les règles du jeu||The rules}}</h3>
+    <div class="cards" style="--n:3">
+      <div class="card"><span class="num">1</span><h4>{{On est à une date précise||A precise date}}</h4><p>{{Aucun argument ne peut s'appuyer sur ce qui s'est passé après.||No argument may rely on what happened afterwards.}}</p></div>
+      <div class="card"><span class="num">2</span><h4>{{Des pays tirés au sort||Countries drawn by lot}}</h4><p>{{Chacun reçoit sa délégation et sa fiche au début de la séance.||Everyone gets their delegation and brief at the start.}}</p></div>
+      <div class="card"><span class="num">3</span><h4>{{Des blocs, pas des équipes||Blocs, not teams}}</h4><p>{{Un bon délégué sait passer d'un bloc à l'autre. Un petit pays peut tout faire basculer.||A good delegate can move between blocs. A small country can tip the balance.}}</p></div>
+    </div>
+    <h3 class="sub-t">{{Du projet au vote||From draft to vote}}</h3>
+    <div class="steps alt" style="--n:4">
+      <div><span class="num">1</span><h4>{{Rédiger||Draft}}</h4><p>{{Au moins 3 délégations signent un projet de déclaration.||At least 3 delegations sign a draft declaration.}}</p></div>
+      <div><span class="num">2</span><h4>{{Présenter||Present}}</h4><p>{{Les signataires le présentent ensemble.||The signatories present it together.}}</p></div>
+      <div><span class="num">3</span><h4>{{Amender||Amend}}</h4><p>{{Les autres proposent des modifications.||The others propose changes.}}</p></div>
+      <div><span class="num">4</span><h4>{{Voter||Vote}}</h4><p>{{Chaque délégation votante a une voix.||Each voting delegation has one vote.}}</p></div>
+    </div>
+    <div class="say">
+      <div><b>{{Bloqué ?||Stuck?}}</b><q>{{Allez voir un pays de votre bloc, ou proposez un amendement d'une phrase.||Go and see a country in your bloc, or propose a one-sentence amendment.}}</q></div>
+      <div><b>{{Pour négocier||To negotiate}}</b><q>{{Nos positions sont proches : rejoignez-nous comme signataires.||Our positions are close: join us as signatories.}}</q></div>
+    </div>
+    <div class="ex"><span>{{Nos simulations de ce format||Our sessions in this format}}</span><a class="btn ink sm" href="#simulations" data-track="mun-ex-crise">{{Crise de 2008 · G20||2008 crisis · G20}} <span class="ar">→</span></a><a class="btn ink sm" href="#simulations" data-track="mun-ex-cuba">{{Crise de Cuba||Cuban crisis}} <span class="ar">→</span></a><a class="btn ghost sm" href="#guide-g20" data-track="mun-guide-g20">{{Lire le guide G20||Read the G20 guide}}</a></div>
+  </div>
+</div></section>
+</main>
+
+<!-- ===================== SIMULATIONS ===================== -->
+<main class="page" id="p-simulations">
+<section class="ph-head"><div class="ghost-word" aria-hidden="true">{{Séances||Sessions}}</div><div class="wrap">
+  <span class="eb rise">MUN'int</span>
+  <h1 class="mix rise d1" style="margin-top:14px"><span class="A">{{Nos||Our}}</span> <span class="S">simulations</span></h1>
+</div></section>
+
+<section class="paper band"><div class="wrap"><div class="gal">[[GALLERY]]</div></div></section>
+</main>
+
+<!-- ===================== GUIDES ===================== -->
+<main class="page" id="p-guides">
+<section class="ph-head"><div class="ghost-word" aria-hidden="true">{{Guides||Guides}}</div><div class="wrap">
+  <span class="eb rise">{{À lire avant chaque séance||Read before each session}}</span>
+  <h1 class="mix rise d1" style="margin-top:14px"><span class="S">{{Les guides||Study}}</span> <span class="A">{{d'étude||guides}}</span></h1>
+</div></section>
+<section class="paper band"><div class="wrap"><div class="gcards">[[GUIDE_CARDS]]</div></div></section>
+</main>
+
+[[READERS]]
+
+<!-- ===================== BUREAU ===================== -->
+<main class="page" id="p-bureau">
+<section class="ph-head"><div class="ghost-word" aria-hidden="true">{{Bureau||Board}}</div><div class="wrap">
+  <span class="eb rise">2026-2027</span>
+  <h1 class="mix rise d1" style="margin-top:14px"><span class="A">{{Le||The}}</span> <span class="S">{{bureau||board}}</span></h1>
+</div></section>
+<section class="paper band"><div class="wrap"><div class="team">[[TEAM]]</div></div></section>
+</main>
+
+<!-- ===================== CONTACT ===================== -->
+<main class="page" id="p-contact">
+<section class="ph-head"><div class="ghost-word" aria-hidden="true">Contact</div><div class="wrap">
+  <span class="eb rise">MUN'int</span>
+  <h1 class="mix rise d1" style="margin-top:14px"><span class="S">{{Nous||Get in}}</span> <span class="A">{{rejoindre||touch}}</span></h1>
+</div></section>
+<section class="paper band"><div class="wrap">
+  <div class="chans">[[CHANS]]</div>
+
+  <span class="eb" style="margin-top:90px">{{Qui peut nous rejoindre ?||Who can join?}}</span>
+  <h2 class="t">{{Conditions||Conditions}}</h2>
+  <div class="bar"></div>
+  <div class="conds lex">
+    <div><h4>{{Être à TSP ou IMT-BS||Study at TSP or IMT-BS}}</h4><p>{{Le club est réservé aux étudiants des deux écoles. Pour les autres, le CINUP est une bonne porte d'entrée.||The club is for students of both schools. For everyone else, the CINUP is a good way in.}}</p></div>
+    <div><h4>{{Aucune expérience requise||No experience needed}}</h4><p>{{Avant chaque simulation, un guide d'étude explique le contexte et les positions de chaque pays.||Before each simulation, a study guide explains the context and each country's position.}}</p></div>
+  </div>
+
+  <span class="eb" style="margin-top:80px">{{Questions fréquentes||FAQ}}</span>
+  <div class="faq">
+    <details><summary>{{Faut-il parler anglais ?||Do I need to speak English?}}</summary><p>{{Non. On débat en français comme en anglais.||No. We debate in French and in English.}}</p></details>
+    <details><summary>{{Où ont lieu les séances ?||Where do sessions take place?}}</summary><p>{{Sur le campus d'Évry. La salle est annoncée sur WhatsApp et Instagram.||On the Évry campus. The room is announced on WhatsApp and Instagram.}}</p></details>
+    <details><summary>{{Comment recevoir mon pays ?||How do I get my country?}}</summary><p>{{Les délégations sont attribuées au début de chaque séance, avec une fiche.||Delegations are assigned at the start of each session, with a brief.}}</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
+      <div><div class="seal" role="img" aria-label="Logo MUN'int"></div><p style="margin-top:18px;color:var(--soft);max-width:40ch">Model United Nations · Télécom SudParis & IMT Business School · Évry</p></div>
+      <nav aria-label="Pied de page"><h5>Menu</h5><a href="#accueil">{{Accueil||Home}}</a><a href="#mun">{{Qu'est-ce qu'un MUN ?||What is a MUN?}}</a><a href="#simulations">Simulations</a><a href="#guides">{{Guides d'étude||Study guides}}</a><a href="#bureau">{{Le bureau||The board}}</a><a href="#contact">Contact</a></nav>
+      
+    </div>
+    <div class="bottom"><div class="schools"><div class="ch"><img src="img/logo_tsp.png" alt="Télécom SudParis"></div><div class="ch"><img src="img/logo_imtbs.png" alt="IMT Business School"></div></div><small>© 2026 MUN'int</small></div>
+  </div>
+  <div class="huge" aria-hidden="true">MUN'INT</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Guide d'étude">
+  <div class="lb-bar"><span class="n" id="lb-n"></span><button id="lb-out" type="button" aria-label="Dézoomer">−</button><button id="lb-in" type="button" aria-label="Zoomer">+</button><button id="lb-x" type="button" aria-label="Fermer">✕</button></div>
+  <div class="lb-st" id="lb-st"><img id="lb-img" alt=""><button class="lb-nav p" id="lb-p" type="button" aria-label="Page précédente">‹</button><button class="lb-nav x" id="lb-nx" type="button" aria-label="Page suivante">›</button></div>
+  <div class="lb-hint"><span class="fr">Pincez ou double-touchez pour zoomer · glissez pour changer de page</span><span class="en">Pinch or double-tap to zoom · swipe to change page</span></div>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const track=(n)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"clic-"+n,title:n,event:true})}catch(e){}};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-track]");if(t)track(t.dataset.track)});
+
+/* ---- pages ---- */
+const pages=$$("main.page").map(m=>m.id.slice(2));
+const alias={"mun-classique":["mun","classique"],"mun-proces":["mun","proces"],"mun-crise":["mun","crise"]};
+let cur="";
+function go(h){
+  let tab=null; if(alias[h]){tab=alias[h][1];h=alias[h][0]}
+  if(pages.indexOf(h)<0)h="accueil";
+  document.body.classList.toggle("home",h==="accueil");
+  if(h!==cur){$$("main.page").forEach(m=>m.classList.toggle("on",m.id==="p-"+h));window.scrollTo(0,0);cur=h}
+  const nav=h.indexOf("guide-")===0?"guides":h;
+  $$("[data-p]").forEach(a=>a.classList.toggle("on",a.dataset.p===nav));
+  if(tab)setTab(tab,true);
+  closeMenu();
+}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href").slice(1);if(!h)return;
+  if(pages.indexOf(h)<0&&!alias[h])return;e.preventDefault();go(h);try{history.pushState(null,"","#"+h)}catch(err){}});
+window.addEventListener("popstate",()=>go((location.hash||"#accueil").slice(1)));
+window.addEventListener("hashchange",()=>go((location.hash||"#accueil").slice(1)));
+
+/* ---- langue ---- */
+function setLang(l){document.body.classList.remove("lang-fr","lang-en");document.body.classList.add("lang-"+l);document.documentElement.lang=l;
+  $("#b-fr").classList.toggle("on",l==="fr");$("#b-en").classList.toggle("on",l==="en");try{localStorage.setItem("munint-lang",l)}catch(e){}}
+$("#b-fr").onclick=()=>{setLang("fr");track("langue-fr")};$("#b-en").onclick=()=>{setLang("en");track("langue-en")};
+try{const s=localStorage.getItem("munint-lang");if(s)setLang(s)}catch(e){}
+
+/* ---- menu téléphone ---- */
+const burger=$("#burger"),menu=$("#menu");
+function closeMenu(){document.body.classList.remove("menu-on");burger.setAttribute("aria-expanded","false");menu.setAttribute("aria-hidden","true")}
+burger.onclick=()=>{const on=!document.body.classList.contains("menu-on");document.body.classList.toggle("menu-on",on);burger.setAttribute("aria-expanded",on);menu.setAttribute("aria-hidden",!on)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+
+/* ---- onglets MUN ---- */
+function setTab(t,scroll){$$(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));$$(".tp").forEach(p=>p.classList.toggle("on",p.id==="mun-"+t));
+  if(scroll){const el=$(".tabs");if(el)setTimeout(()=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-110}),30)}}
+$$(".tabs button").forEach(b=>b.onclick=()=>{setTab(b.dataset.tab,false);const el=$(".tabs");const y=el.getBoundingClientRect().top+scrollY-110;if(scrollY>y)window.scrollTo({top:y})});
+
+/* ---- lecteur de guides ---- */
+$$(".gi .hang").forEach((h,i,all)=>h.onclick=()=>{srcs=all.map(x=>$("img",x).src);lb.classList.add("on");document.body.style.overflow="hidden";show(i);track("affiche-zoom")});
+$$(".reader").forEach(r=>{
+  const list=$(".rd-list",r),lvls=[.6,.8,1,1.4,1.9,2.5];let zi=2;
+  const zb=$$(".rd-z button",r);
+  function z(d){zi=Math.max(0,Math.min(lvls.length-1,zi+d));list.style.setProperty("--z",lvls[zi]);zb[0].disabled=zi===0;zb[1].disabled=zi===lvls.length-1}
+  zb[0].onclick=()=>z(-1);zb[1].onclick=()=>z(1);
+  const curEl=$(".cur",r),figs=$$(".rd-p",r);
+  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)curEl.textContent=en.target.dataset.i})},{rootMargin:"-45% 0px -45% 0px"});figs.forEach(f=>io.observe(f))}
+  figs.forEach(f=>f.onclick=()=>openLb(r,+f.dataset.i));
+  $(".rd-full",r).onclick=()=>openLb(r,+curEl.textContent||1);
+});
+
+/* ---- visionneuse : zoom, pincement, glisser ---- */
+const lb=$("#lb"),st=$("#lb-st"),im=$("#lb-img"),nEl=$("#lb-n");
+let srcs=[],idx=0,s=1,x=0,y=0,bw=0,bh=0,W=0,H=0;
+function fit(){W=st.clientWidth;H=st.clientHeight;const r=(im.naturalWidth||16)/(im.naturalHeight||9);bw=W;bh=W/r;if(bh>H){bh=H;bw=H*r}
+  im.style.width=bw+"px";im.style.height=bh+"px";s=1;x=(W-bw)/2;y=(H-bh)/2;apply()}
+function clamp(){const w=bw*s,h=bh*s;x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,x));y=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,y))}
+function apply(){clamp();im.style.transform="translate("+x+"px,"+y+"px) scale("+s+")"}
+function zoomAt(ns,px,py){ns=Math.max(1,Math.min(6,ns));x=px-(px-x)*ns/s;y=py-(py-y)*ns/s;s=ns;apply()}
+function show(i){idx=Math.max(0,Math.min(srcs.length-1,i));im.onload=fit;im.src=srcs[idx];nEl.textContent="Page "+(idx+1)+" / "+srcs.length;
+  $("#lb-p").style.visibility=idx?"visible":"hidden";$("#lb-nx").style.visibility=idx<srcs.length-1?"visible":"hidden"}
+function openLb(r,i){srcs=$$(".rd-p img",r).map(m=>m.dataset.hd);lb.classList.add("on");document.body.style.overflow="hidden";show(i-1);track("guide-zoom")}
+function closeLb(){lb.classList.remove("on");document.body.style.overflow=""}
+$("#lb-x").onclick=closeLb;$("#lb-p").onclick=()=>show(idx-1);$("#lb-nx").onclick=()=>show(idx+1);
+$("#lb-in").onclick=()=>zoomAt(s*1.5,W/2,H/2);$("#lb-out").onclick=()=>zoomAt(s/1.5,W/2,H/2);
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")show(idx+1);if(e.key==="ArrowLeft")show(idx-1);if(e.key==="+"||e.key==="=")zoomAt(s*1.5,W/2,H/2);if(e.key==="-")zoomAt(s/1.5,W/2,H/2)});
+window.addEventListener("resize",()=>{if(lb.classList.contains("on"))fit()});
+st.addEventListener("wheel",e=>{e.preventDefault();const b=st.getBoundingClientRect();zoomAt(s*(e.deltaY<0?1.15:1/1.15),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+const pts=new Map();let start=null,lastTap=0;
+st.addEventListener("pointerdown",e=>{if(e.target.closest(".lb-nav"))return;st.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});st.classList.add("drag");
+  const b=st.getBoundingClientRect();
+  if(pts.size===1){start={x:e.clientX,y:e.clientY,ox:x,oy:y,t:Date.now(),moved:false};
+    const now=Date.now();if(now-lastTap<300){zoomAt(s>1.05?1:2.5,e.clientX-b.left,e.clientY-b.top);lastTap=0}else lastTap=now}
+  if(pts.size===2){const [a,c]=[...pts.values()];start={pinch:true,d:Math.hypot(a.x-c.x,a.y-c.y),s0:s,mx:(a.x+c.x)/2-b.left,my:(a.y+c.y)/2-b.top,ox:x,oy:y}}});
+st.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(start.pinch&&pts.size===2){const b=st.getBoundingClientRect();const [a,c]=[...pts.values()];const d=Math.hypot(a.x-c.x,a.y-c.y);
+    const ns=Math.max(1,Math.min(6,start.s0*d/start.d));const mx=(a.x+c.x)/2-b.left,my=(a.y+c.y)/2-b.top;
+    x=mx-(start.mx-start.ox)*ns/start.s0;y=my-(start.my-start.oy)*ns/start.s0;s=ns;apply();return}
+  const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)start.moved=true;
+  if(s>1.01){x=start.ox+dx;y=start.oy+dy;apply()}});
+function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+  if(start&&!start.pinch&&s<=1.01&&pts.size===0){const dx=e.clientX-start.x;if(Math.abs(dx)>60&&Date.now()-start.t<700){show(idx+(dx<0?1:-1))}}
+  if(pts.size===0){start=null;st.classList.remove("drag")}else if(pts.size===1){const [p]=[...pts.values()];start={x:p.x,y:p.y,ox:x,oy:y,t:Date.now()}}}
+st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+
+go((location.hash||"#accueil").slice(1));
+}
+</script>
+</body>
+</html>
