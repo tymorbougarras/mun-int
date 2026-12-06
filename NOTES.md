@@ -21,5 +21,5 @@
 - L'événement organisé après Truman (nom, date, chiffres) est à ajouter.
 - Liens : Instagram, WhatsApp, page BDE.
 - Palmarès Cuba, affiche Truman, photos (Tymor, Emrick), citations du bureau.
-- DNS OVH (4 A + CNAME www), domaine personnalisé dans GitHub Settings > Pages, puis « Enforce HTTPS ».
+- 06/12 : DNS OVH faits (4 A GitHub sur @ et CNAME www vers tymorbougarras.github.io, anciens A 213.186.33.5 et TXT « 3|welcome » supprimés). Custom domain munint.fr enregistré dans GitHub. Il reste à attendre « DNS check successful », puis cocher « Enforce HTTPS ».
 - Référencement (sitemap, robots, balises de partage, schema.org, Search Console) et GoatCounter.
