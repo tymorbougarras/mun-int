@@ -1,4 +1,5 @@
-import os, re
+import os, re, json
+from pays import PAYS
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ICI, "..", "site")
@@ -71,12 +72,7 @@ BUREAUX = [
      "membres": BUREAU},
 ]
 
-# Bandeau défilant de l'accueil (délégations de nos simulations et pays historiques)
-DELEGATIONS = [("États-Unis", "us"), ("URSS", "su"), ("Cuba", "cu"), ("Royaume-Uni", "gb"), ("France", "fr"),
-               ("Chine", "cn"), ("Japon", "jp"), ("Allemagne", "de"), ("Brésil", "br"), ("Inde", "in"),
-               ("Union européenne", "eu"), ("Ghana", "gh"), ("Égypte", "eg"), ("Irlande", "ie"), ("Russie", "ru"),
-               ("Arabie saoudite", "sa"), ("Yougoslavie", "yu"), ("Corée du Nord", "kp"), ("RDA", "ddr"),
-               ("Tchécoslovaquie", "cz"), ("Empire ottoman", "tr"), ("Viêt Nam du Sud", "vns"), ("RFA", "de")]
+# Bandeau défilant de l'accueil et fun facts de l'easter egg : voir src/pays.py (puis python3 src/sprite.py)
 
 # =================================================================================
 
@@ -187,6 +183,31 @@ def readers():
     return out
 
 
+SPRITE_COLS = 16  # doit correspondre à src/sprite.py
+
+
+def _sprite_codes():
+    return list(dict.fromkeys(c for c, *_ in PAYS))
+
+
+def marq():
+    codes = _sprite_codes()
+    out = ""
+    for i, (c, nom, *_r) in enumerate(PAYS):
+        k = codes.index(c)
+        out += (f'<span class="pz" data-i="{i}"><i class="fl" style="--x:{k % SPRITE_COLS};--y:{k // SPRITE_COLS}"></i>'
+                f'{{{{{nom}}}}}</span>')
+    return out
+
+
+def pays_json():
+    def deux(s):
+        fr, _, en = s.partition("||")
+        return [fr, en or fr]
+    data = [{"c": c, "n": deux(n), "d": deux(d), "t": deux(t), "x": deux(x)} for c, n, d, t, x in PAYS]
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
 def team():
     def carte(m):
         fr, en, pre, nom, ph, co = m
@@ -208,7 +229,8 @@ def team():
 
 t = open(os.path.join(ICI, "template.html")).read()
 t = (t.replace("[[ICON_WA]]", ICON["wa"])
-      .replace("[[MARQ]]", "".join(f'<span><img src="img/drapeaux/{c}.svg" alt="" width="36" height="27">{d}</span>' for d, c in DELEGATIONS))
+      .replace("[[MARQ]]", marq())
+      .replace("[[PAYS_JSON]]", pays_json())
       .replace("[[FAN]]", fan())
       .replace("[[GALLERY]]", gallery())
       .replace("[[READERS]]", readers())
