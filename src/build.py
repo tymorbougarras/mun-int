@@ -139,7 +139,7 @@ def gallery():
             fl = (f'<span class="fl"><img src="img/drapeaux/{dr}.svg" alt="" width="30" height="22" loading="lazy"></span>' if dr else "")
             rows += (f'<li class="aw {typ}"><span class="sy" aria-hidden="true">{sym}</span>'
                      f'<span class="who"><b>{pre}{(" " + nom) if nom else ""}</b><em>{lab}</em></span>'
-                     f'<span class="dl">{fl}<span>{{{{{deleg}}}}}</span></span></li>')
+                     f'<span class="dl"><span>{{{{{deleg}}}}}</span>{fl}</span></li>')
         aw = f'<ul class="awards">{rows}</ul>' if rows else ""
         gd = f'<div class="sim-go">{g}</div>' if g else ""
         out += (f'<article class="sim"><div class="sim-p">{frame(img, "Affiche : " + alt)}</div>'
