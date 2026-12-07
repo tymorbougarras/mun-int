@@ -159,12 +159,10 @@ body.home .foot{display:none}
 .marq.drag{cursor:grabbing}
 .marq .tr{display:flex;width:max-content;will-change:transform}
 .marq .pz{position:relative;display:inline-flex;align-items:center;gap:14px;font:400 24px/1 var(--A);text-transform:uppercase;letter-spacing:.02em;padding:0 30px;white-space:nowrap;color:var(--soft);transition:color .5s}
-.marq .fl,.fl-fx{position:relative;flex:none;width:44px;height:36px;padding:3px;border-radius:7px;background:#f3e6cb;border:3px solid #24130f;outline:1px solid rgba(232,214,174,.55);outline-offset:2px;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 calc(var(--k,0)*5px) calc(var(--k,0)*1px) rgba(232,214,174,calc(var(--k,0)*.09));transition:box-shadow .5s}
-.marq .fl:after,.fl-fx:after{content:"";position:absolute;inset:3px;border-radius:2px;background:url(img/drapeaux-sprite.webp) calc(var(--x)*-32px) calc(var(--y)*-24px)/512px auto no-repeat}
+.marq .fl{position:relative;flex:none;width:44px;height:36px;padding:3px;border-radius:7px;background:#f3e6cb;border:3px solid #24130f;outline:1px solid rgba(232,214,174,.55);outline-offset:2px;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 calc(var(--k,0)*5px) calc(var(--k,0)*1px) rgba(232,214,174,calc(var(--k,0)*.09));transition:box-shadow .5s}
+.marq .fl:after{content:"";position:absolute;inset:3px;border-radius:2px;background:url(img/drapeaux-sprite.webp) calc(var(--x)*-32px) calc(var(--y)*-24px)/512px auto no-repeat}
 .marq .pz.chaud{color:color-mix(in srgb,var(--soft),var(--lil) calc(var(--k,0)*16%))}
-.fl-fx{position:fixed;z-index:86;margin:0;pointer-events:none;transform-origin:50% 50%;will-change:transform}
 .pop-fl img{transition:opacity .25s}
-.pop.vol .pop-fl img{opacity:0}
 .etin{position:fixed;z-index:80;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;background:var(--c,#e8d6ae);animation:etin var(--t,.7s) cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes etin{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 /* fun fact */
@@ -1367,11 +1365,11 @@ if(!calme&&matchMedia("(pointer:fine)").matches){const hero=$(".hero"),tl=$(".me
 
 /* ---- bandeau des pays : platine de DJ + easter egg des fun facts ---- */
 (function(){const mq=$(".hero .marq"),tr=mq&&$(".tr",mq),pop=$("#pop");if(!tr||!pop)return;
-  let fx=null,x=0,v=0,last=0,half=1,drag=null,raf=0,vis=true,ouvert=null,scratch=false,donnees=null;
+  let tapT=0,x=0,v=0,last=0,half=1,drag=null,raf=0,vis=true,ouvert=null,scratch=false,donnees=null;
   const BASE=calme?0:-46,SEUIL=7;
   const mesure=()=>{half=tr.scrollWidth/2||0};mesure();if("ResizeObserver" in window)new ResizeObserver(mesure).observe(tr);else addEventListener("resize",mesure);
   const boucle=t=>{raf=0;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
-    if(!drag){const stop=ouvert||fx;const cible=stop?0:BASE;v+=(cible-v)*(1-Math.exp(-dt*(stop?6:1.4)));x+=v*dt}
+    if(!drag){const stop=ouvert||performance.now()-tapT<900;const cible=stop?0:BASE;v+=(cible-v)*(1-Math.exp(-dt*(stop?6:1.4)));x+=v*dt}
     if(half<2){mesure();if(half<2){raf=vis?requestAnimationFrame(boucle):0;return}}
     x=((x%half)-half)%half;
     const sk=Math.max(-9,Math.min(9,(v-BASE)/-260));
@@ -1398,34 +1396,13 @@ if(!calme&&matchMedia("(pointer:fine)").matches){const hero=$(".hero"),tl=$(".me
     s.className="etin";s.style.cssText=`left:${cx}px;top:${cy}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;--c:${coul[i%coul.length]};--t:${(f?.9:.55)+Math.random()*.4}s`;
     if(f&&i%3===0){s.style.width=s.style.height="9px";s.style.borderRadius="2px"}
     document.body.appendChild(s);setTimeout(()=>s.remove(),1500)}}
-  /* le drapeau qu'on tapote est remplacé par une copie posée au-dessus de la page : elle peut grandir sans être coupée par la bande */
-  function fantome(pz){const fl=$(".fl",pz);
-    if(fx&&fx.pz!==pz)finFx();
-    if(!fx){const el=document.createElement("i");el.className="fl-fx";el.setAttribute("aria-hidden","true");
-      el.style.setProperty("--x",fl.style.getPropertyValue("--x"));el.style.setProperty("--y",fl.style.getPropertyValue("--y"));
-      document.body.appendChild(el);fx={pz,fl,el};fl.style.visibility="hidden"}
-    const r=fl.getBoundingClientRect();Object.assign(fx.el.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
-    return r}
-  function finFx(){if(!fx)return;clearTimeout(fx.tm);if(fx.anim)fx.anim.cancel();fx.fl.style.visibility="";fx.el.remove();fx=null}
-  function tape(pz){const r=fantome(pz),el=fx.el;
+  function tape(pz){const r=$(".fl",pz).getBoundingClientRect();tapT=performance.now();
     const k=pz._k=(pz._t&&performance.now()-pz._t<1700?pz._k||0:0)+1;pz._t=performance.now();
-    const kk=Math.min(k,SEUIL),sg=k%2?1:-1;
-    pz.style.setProperty("--k",kk);el.style.setProperty("--k",kk);pz.classList.add("chaud");
+    pz.style.setProperty("--k",Math.min(k,SEUIL));pz.classList.add("chaud");
     etincelles(r.left+r.width/2,r.top,2+k,false);
     clearTimeout(pz._r);pz._r=setTimeout(()=>{pz._k=0;pz.style.setProperty("--k",0);pz.classList.remove("chaud")},1800);
-    clearTimeout(fx.tm);let dep="none";if(fx.anim){dep=getComputedStyle(el).transform;fx.anim.cancel()}if(!dep||dep==="none")dep="translate(0)";el.style.transformOrigin="";
-    if(k<SEUIL){
-      fx.anim=el.animate([{transform:dep},{transform:`translateY(${-10-kk*6}px) scale(${1.08+kk*.12}) rotate(${sg*(6+kk*3)}deg)`,offset:.28,easing:"cubic-bezier(.2,.9,.3,1)"},
-        {transform:`translateY(${-2-kk*1.5}px) scale(${1+kk*.04}) rotate(${-sg*3}deg)`,offset:.68,easing:"ease-in-out"},{transform:"none"}],{duration:480,easing:"ease-out"});
-      fx.tm=setTimeout(finFx,900);return}
-    pz._k=0;etincelles(r.left+r.width/2,r.top+r.height/2,26,true);
-    const cible=ouvre(pz,r);if(!cible){finFx();return}
-    /* le drapeau s'envole et se pose à sa place dans la fiche */
-    const dx=cible.x+cible.w/2-(r.left+r.width/2),dy=cible.y+cible.h/2-(r.top+r.height/2),sx=cible.w/r.width,sy=cible.h/r.height;
-    fx.anim=el.animate([{transform:dep},
-      {transform:`translate(${dx*.25}px,${Math.min(dy*.5,-90)}px) scale(${sx*1.25},${sy*1.25}) rotate(${sg*14}deg)`,offset:.42},
-      {transform:`translate(${dx}px,${dy}px) scale(${sx},${sy}) rotate(-4deg)`}],{duration:calme?1:860,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"});
-    const f=fx;f.anim.onfinish=()=>{pop.classList.remove("vol");setTimeout(()=>{if(fx===f)finFx()},60)}}
+    if(k<SEUIL)return;
+    pz._k=0;etincelles(r.left+r.width/2,r.top+r.height/2,26,true);ouvre(pz,r)}
 
   function vus(){try{const v=JSON.parse(localStorage.getItem("munint-faits2")||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
   function ouvre(pz,r){if(!donnees){try{donnees=JSON.parse($("#pays-data").textContent)}catch(e){return null}}
@@ -1441,12 +1418,11 @@ if(!calme&&matchMedia("(pointer:fine)").matches){const hero=$(".hero"),tl=$(".me
     pop.classList.remove("on");pop.style.visibility="hidden";pop.style.display="block";
     const w=pop.offsetWidth,h=pop.offsetHeight,cx=r.left+r.width/2,left=Math.max(12,Math.min(innerWidth-w-12,cx-w/2)),top=Math.max(12,r.top-h-22);
     pop.style.left=left+"px";pop.style.top=top+"px";pop.style.bottom="auto";pop.style.setProperty("--ox",Math.max(24,Math.min(w-24,cx-left))+"px");
-    const pf=$(".pop-fl",pop),cible={x:left+pf.offsetLeft,y:top+pf.offsetTop,w:pf.offsetWidth,h:pf.offsetHeight};
-    pop.classList.add("vol");pop.style.visibility="";void pop.offsetWidth;ouvert=pz;
-    setTimeout(()=>{if(ouvert===pz){pop.classList.add("on");pop.setAttribute("aria-hidden","false")}},calme?0:260);
+    pop.style.visibility="";void pop.offsetWidth;ouvert=pz;
+    setTimeout(()=>{if(ouvert===pz){pop.classList.add("on");pop.setAttribute("aria-hidden","false")}},calme?0:30);
     requestAnimationFrame(()=>$(".pop-f .bar i",pop).style.setProperty("--pc",(l.length/donnees.length*100).toFixed(1)+"%"));
-    track("easter-"+p.c);return cible}
-  function fermer(){if(!ouvert)return;ouvert=null;finFx();pop.classList.remove("on","vol");pop.setAttribute("aria-hidden","true")}
+    track("easter-"+p.c);return true}
+  function fermer(){if(!ouvert)return;ouvert=null;pop.classList.remove("on");pop.setAttribute("aria-hidden","true")}
   $(".pop-c",pop).addEventListener("click",fermer);
   document.addEventListener("keydown",e=>{if(e.key==="Escape")fermer()});
   document.addEventListener("pointerdown",e=>{if(ouvert&&!pop.contains(e.target)&&!e.target.closest(".marq"))fermer()});
