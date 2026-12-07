@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<base href="./">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MUN'int – Model United Nations · Télécom SudParis & IMT-BS</title>
@@ -131,11 +132,12 @@ body.home .foot{display:none}
   background:radial-gradient(80% 80% at 0% 100%,rgba(122,10,10,.85),transparent 70%),radial-gradient(70% 80% at 100% 0%,rgba(85,24,122,.95),transparent 72%),radial-gradient(40% 50% at 8% 92%,rgba(122,10,10,.35),transparent 70%),var(--night)}
 .hero:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.6;pointer-events:none}
 .ghost-word{position:absolute;left:-1.5vw;bottom:42px;font:400 27vw/.8 var(--A);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none}
-.hero-in{flex:1;display:grid;grid-template-columns:1.22fr .78fr;align-items:center;gap:16px;padding-top:calc(var(--navh) + 20px);position:relative;z-index:2}
+.hero{--T:clamp(60px,min(7.4vw,14vh),120px);--K:3.25}
+.hero-in{flex:1;display:grid;grid-template-columns:1.32fr .68fr;align-items:center;gap:16px;padding-top:calc(var(--navh) + 20px);position:relative;z-index:2}
 .seal{width:clamp(84px,8.5vw,120px);aspect-ratio:469/401;background:url(img/logo-club.webp) center/contain no-repeat;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
 .hero h1{margin-top:6px}
 .hero .wrap.hero-in{width:min(1220px,100% - 64px)}
-.hero h1 .big{display:block;font:400 clamp(64px,7.8vw,126px)/.84 var(--A);text-transform:uppercase;letter-spacing:.005em;margin-left:-.04em}
+.hero h1 .big{display:block;font:400 var(--T)/.84 var(--A);text-transform:uppercase;letter-spacing:.005em;margin-left:-.04em}
 .hero .tag{display:block;margin-top:clamp(18px,2.2vh,28px);font-size:clamp(20px,2.1vw,32px);line-height:1.2;font-weight:400}
 .hero .tag .I{color:#fff}
 .hero .ctas{margin-top:clamp(34px,5.5vh,58px)}
@@ -160,10 +162,9 @@ body.home .foot{display:none}
 .marq .pz{position:relative;display:inline-flex;align-items:center;gap:14px;font:400 24px/1 var(--A);text-transform:uppercase;letter-spacing:.02em;padding:0 30px;white-space:nowrap;color:var(--soft);transition:color .5s}
 .marq .fl,.fl-fx{position:relative;flex:none;width:44px;height:36px;padding:3px;border-radius:7px;background:#f3e6cb;border:3px solid #24130f;outline:1px solid rgba(232,214,174,.55);outline-offset:2px;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 calc(var(--k,0)*5px) calc(var(--k,0)*1px) rgba(232,214,174,calc(var(--k,0)*.09));transition:box-shadow .5s}
 .marq .fl:after,.fl-fx:after{content:"";position:absolute;inset:3px;border-radius:2px;background:url(img/drapeaux-sprite.webp) calc(var(--x)*-32px) calc(var(--y)*-24px)/512px auto no-repeat}
-.marq .pz.chaud{color:color-mix(in srgb,var(--soft),var(--lil) calc(var(--k,0)*16%))}
 .fl-fx{position:fixed;z-index:86;margin:0;pointer-events:none;transform-origin:50% 50%;will-change:transform}
+.marq .pz.chaud{color:color-mix(in srgb,var(--soft),var(--lil) calc(var(--k,0)*16%))}
 .pop-fl img{transition:opacity .25s}
-.pop.vol .pop-fl img{opacity:0}
 .etin{position:fixed;z-index:80;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;background:var(--c,#e8d6ae);animation:etin var(--t,.7s) cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes etin{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 /* fun fact */
@@ -179,6 +180,7 @@ body.home .foot{display:none}
 .pop-n{font:400 26px/1 var(--A);text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
 .pop-d{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:5px 11px;border-radius:999px;background:var(--bx);color:var(--lil);font:700 13.5px/1 var(--I)}
 .pop-d svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pop-s[hidden]{display:none!important}
 .pop-s{display:flex;align-items:center;gap:11px;margin-top:16px;padding:9px 13px;border-radius:11px;border:1px solid rgba(63,143,90,.35);background:rgba(63,143,90,.08)}
 .pop-s>i{flex:none;width:10px;height:10px;border-radius:50%;background:#3f8f5a;box-shadow:0 0 0 4px rgba(63,143,90,.18)}
 .pop-s b{display:block;font:700 14.5px/1.3 var(--I);color:var(--ink)}
@@ -429,8 +431,7 @@ body.home .foot{display:none}
   .hero-in{grid-template-columns:1fr;gap:0;align-content:center}
   .fan{display:none}
   .hero .wrap.hero-in{width:min(1200px,100% - 48px)}
-  .hero .medal{--w:clamp(150px,26vw,300px)}
-  .hero h1 .big{font-size:clamp(70px,13vw,150px)}
+  .hero{--T:clamp(64px,min(11vw,15vh),120px)}
   .hero .tag{font-size:clamp(22px,3.6vw,34px)}
   .foot .top{grid-template-columns:1fr}
 
@@ -454,8 +455,8 @@ body.home .foot{display:none}
   .hero-in{padding-top:calc(var(--navh) + 14px)}
   .lockup{grid-template-columns:auto minmax(0,1fr);column-gap:12px}
   .lockup h1{display:contents}
-  .hero .medal{--w:clamp(100px,32vw,170px);margin-left:-4px}
-  .hero h1 .big{font-size:clamp(48px,17vw,90px)}
+  .hero{--T:clamp(44px,14.2vw,80px);--K:2.5}
+  .hero .medal{margin-left:-4px}
   .hero .tag{grid-column:1/-1;margin-top:22px;font-size:clamp(22px,6.6vw,30px)}
   .hero .ctas{flex-direction:column;align-items:stretch;margin-top:24px}
   .hero .ctas .btn{width:100%}
@@ -567,6 +568,11 @@ body.home .foot{display:none}
 .wipe .wr{right:0;background:linear-gradient(270deg,#3d1058,var(--vi));transform:translateX(101%);box-shadow:-3px 0 16px rgba(255,255,255,.55)}
 .wipe b{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px #fff,0 0 18px #fff,0 0 42px rgba(255,255,255,.85),0 0 90px rgba(255,255,255,.55);opacity:0;transform:scaleY(0)}
 .wipe:after{content:"";position:absolute;inset:0;background:url(img/logo-club.webp) center/min(28vw,200px) auto no-repeat;opacity:0;filter:drop-shadow(0 0 24px rgba(255,255,255,.45))}
+.wipe.lg-fr:after,.wipe.lg-en:after{visibility:hidden}
+.wipe.lg-fr .wl{background:linear-gradient(rgba(12,6,24,.16),rgba(12,6,24,.16)),url(img/transition-fr.svg) left center/200% 100% no-repeat}
+.wipe.lg-fr .wr{background:linear-gradient(rgba(12,6,24,.16),rgba(12,6,24,.16)),url(img/transition-fr.svg) right center/200% 100% no-repeat}
+.wipe.lg-en .wl{background:linear-gradient(rgba(12,6,24,.16),rgba(12,6,24,.16)),url(img/transition-gb.svg) left center/200% 100% no-repeat}
+.wipe.lg-en .wr{background:linear-gradient(rgba(12,6,24,.16),rgba(12,6,24,.16)),url(img/transition-gb.svg) right center/200% 100% no-repeat}
 .wipe.run .wl{animation:wl 1.1s cubic-bezier(.77,0,.18,1) both}
 .wipe.run .wr{animation:wr 1.1s cubic-bezier(.77,0,.18,1) both}
 .wipe.run b{animation:neon 1.1s ease both}
@@ -575,13 +581,6 @@ body.home .foot{display:none}
 @keyframes wr{0%{transform:translateX(101%)}44%,60%{transform:none}100%{transform:translateX(101%)}}
 @keyframes neon{0%,36%{opacity:0;transform:scaleY(0)}46%{opacity:1;transform:scaleY(1)}58%{opacity:1;transform:scaleY(1)}68%,100%{opacity:0;transform:scaleY(1)}}
 @keyframes wlogo{0%,40%{opacity:0;transform:scale(.9)}50%,56%{opacity:1;transform:none}66%,100%{opacity:0}}
-.lgw{position:fixed;inset:0;z-index:91;pointer-events:none;visibility:hidden;overflow:hidden}
-.lgw.run{visibility:visible}
-.lgw i{position:absolute;top:-10%;bottom:-10%;left:-25%;width:150%;transform:translateX(-140%) skewX(-14deg);will-change:transform}
-.lgw i:after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:#fff;box-shadow:0 0 8px #fff,0 0 22px var(--c),0 0 60px var(--c)}
-.lgw-c{position:absolute;z-index:5;left:50%;top:50%;display:grid;justify-items:center;gap:18px;transform:translate(-50%,-50%);opacity:0}
-.lgw-c img{width:clamp(120px,16vw,190px);aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 0 0 2px #fff,0 0 14px #fff,0 0 40px var(--n),0 0 110px var(--n)}
-.lgw-c b{font:400 clamp(34px,5vw,62px)/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#fff;text-transform:uppercase;text-shadow:0 0 6px #fff,0 0 20px var(--n),0 0 48px var(--n),0 0 90px var(--n)}
 .prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:71;pointer-events:none;background:rgba(255,255,255,.75);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 @keyframes pgin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .page.on .ph-head .ghost-word{animation:drift 2.4s cubic-bezier(.2,.8,.2,1) both}
@@ -605,7 +604,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 /* logo de l'accueil : grand, en relief, reflet qui passe, inclinaison au survol */
 .lockup{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:clamp(18px,2.2vw,36px)}
 .lockup h1{margin:0}
-.medal{--w:clamp(180px,min(21vw,38vh),330px);position:relative;width:var(--w);aspect-ratio:469/401;margin-left:-4px;perspective:900px;animation:float 15s ease-in-out infinite alternate}
+.medal{--w:calc(var(--T)*var(--K));position:relative;width:var(--w);aspect-ratio:469/401;margin-left:-4px;perspective:900px;animation:float 15s ease-in-out infinite alternate}
 .medal .glow{position:absolute;inset:-38% -55%;z-index:-1;pointer-events:none;will-change:transform;background:radial-gradient(36% 44% at 38% 58%,rgba(160,20,20,.95),rgba(160,20,20,.45) 40%,rgba(160,20,20,.12) 70%,transparent),radial-gradient(38% 46% at 63% 42%,rgba(110,34,160,.95),rgba(110,34,160,.45) 40%,rgba(110,34,160,.12) 70%,transparent),radial-gradient(24% 30% at 50% 50%,rgba(232,214,174,.6),rgba(232,214,174,.2) 50%,transparent);opacity:.7;animation:breathe 18s ease-in-out infinite alternate}
 .medal .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
 .medal .seal{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(255,255,255,.35)) drop-shadow(0 18px 18px rgba(0,0,0,.45)) drop-shadow(0 40px 50px rgba(20,4,12,.6))}
@@ -769,23 +768,23 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
   .mb .role{font-size:12.5px}
   .mb .co{font-size:11px;padding:6px 10px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.wipe,.lgw,.prog{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.wipe,.prog{display:none}}
 </style>
 </head>
 <body class="lang-fr">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-placard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="9" rx="1.5"/><path d="M12 12v9M8 21h8"/></symbol><symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol><symbol id="i-path" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h7"/></symbol><symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 10V3.5a1.5 1.5 0 0 1 3 0V10M14 10V5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.6L8 13"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4M9 11h7M9 15h7M9 19h4"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol><symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/></symbol><symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></symbol><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol><symbol id="i-loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 2v5h-5M6 22v-5h5"/></symbol></defs></svg>
-<div class="topline" aria-hidden="true"></div><div class="prog" aria-hidden="true"></div><div class="wipe" aria-hidden="true"><i class="wl"></i><i class="wr"></i><b></b></div><div class="lgw" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="lgw-c"><img src="img/drapeaux/fr.svg" alt=""><b></b></span></div>
+<div class="topline" aria-hidden="true"></div><div class="prog" aria-hidden="true"></div><div class="wipe" aria-hidden="true"><i class="wl"></i><i class="wr"></i><b></b></div>
 
 <header class="nav" id="top">
-  <a class="brand" href="#accueil" aria-label="MUN'int, accueil"><img src="img/logo-club.webp" alt="" width="469" height="401"><span>MUN’INT</span></a>
+  <a class="brand" href="./" aria-label="MUN'int, accueil"><img src="img/logo-club.webp" alt="" width="469" height="401"><span>MUN’INT</span></a>
   <nav class="links" aria-label="Menu">
-    <a href="#accueil" data-p="accueil"><span class="fr">Accueil</span><span class="en">Home</span></a>
-    <a href="#mun" data-p="mun"><span class="fr">Qu’est-ce qu’un MUN ?</span><span class="en">What is a MUN?</span></a>
-    <a href="#simulations" data-p="simulations">Simulations</a>
-    <a href="#bureau" data-p="bureau"><span class="fr">Le bureau</span><span class="en">The board</span></a>
-    <a href="#contact" data-p="contact">Contact</a>
+    <a href="./" data-p="accueil"><span class="fr">Accueil</span><span class="en">Home</span></a>
+    <a href="mun/" data-p="mun"><span class="fr">Qu’est-ce qu’un MUN ?</span><span class="en">What is a MUN?</span></a>
+    <a href="simulations/" data-p="simulations">Simulations</a>
+    <a href="bureau/" data-p="bureau"><span class="fr">Le bureau</span><span class="en">The board</span></a>
+    <a href="contact/" data-p="contact">Contact</a>
     <span class="sep" aria-hidden="true"></span>
-    <a class="vide" href="#prochaine" data-p="prochaine" data-track="nav-prochaine"><span class="fr">Prochaine simulation</span><span class="en">Next simulation</span></a>
+    <a class="vide" href="prochaine/" data-p="prochaine" data-track="nav-prochaine"><span class="fr">Prochaine simulation</span><span class="en">Next simulation</span></a>
   </nav>
   <a class="btn wa sm nav-wa" href="https://chat.whatsapp.com/INtJv0gZZjO2z2oIX1DgmT" target="_blank" rel="noopener" data-track="nav-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.5.6-.5.9-.5h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.6 1 1.6 2 2.7 2.6.3.2.4.1.6 0l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .5-.2 1.3-.9 1.7-.6.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.3-3.8-.6-1.1-.8-2.3-.4-3.2z" fill="currentColor"/></svg><span class="lg-l"><span class="fr">Rejoindre le WhatsApp</span><span class="en">Join the WhatsApp</span></span><span class="sm-l">WhatsApp</span></a>
   <div class="lang" role="group" aria-label="Langue"><button id="b-fr" class="on" type="button">FR</button><button id="b-en" type="button">EN</button></div>
@@ -793,13 +792,13 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
-  <a class="m" href="#accueil" data-p="accueil"><span class="fr">Accueil</span><span class="en">Home</span></a>
-  <a class="m" href="#mun" data-p="mun"><span class="fr">Le MUN</span><span class="en">MUN</span></a>
-  <a class="m" href="#simulations" data-p="simulations">Simulations</a>
-  <a class="m" href="#bureau" data-p="bureau"><span class="fr">Le bureau</span><span class="en">The board</span></a>
-  <a class="m" href="#contact" data-p="contact">Contact</a>
+  <a class="m" href="./" data-p="accueil"><span class="fr">Accueil</span><span class="en">Home</span></a>
+  <a class="m" href="mun/" data-p="mun"><span class="fr">Le MUN</span><span class="en">MUN</span></a>
+  <a class="m" href="simulations/" data-p="simulations">Simulations</a>
+  <a class="m" href="bureau/" data-p="bureau"><span class="fr">Le bureau</span><span class="en">The board</span></a>
+  <a class="m" href="contact/" data-p="contact">Contact</a>
   <span class="msep" aria-hidden="true"></span>
-  <a class="m vide" href="#prochaine" data-p="prochaine" data-track="menu-prochaine"><span class="fr">Prochaine simulation</span><span class="en">Next simulation</span></a>
+  <a class="m vide" href="prochaine/" data-p="prochaine" data-track="menu-prochaine"><span class="fr">Prochaine simulation</span><span class="en">Next simulation</span></a>
   <div class="contact3"><a class="btn wa lg" href="https://chat.whatsapp.com/INtJv0gZZjO2z2oIX1DgmT" target="_blank" rel="noopener" data-track="menu-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.5.6-.5.9-.5h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.6 1 1.6 2 2.7 2.6.3.2.4.1.6 0l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .5-.2 1.3-.9 1.7-.6.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.3-3.8-.6-1.1-.8-2.3-.4-3.2z" fill="currentColor"/></svg><span class="fr">Rejoindre la communauté WhatsApp</span><span class="en">Join the WhatsApp community</span></a><a class="btn ig lg" href="https://www.instagram.com/modelun_int/" target="_blank" rel="noopener" data-track="menu-instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span class="fr">Suivre sur Instagram</span><span class="en">Follow on Instagram</span></a><a class="btn ml lg" href="mailto:modelunitednationsint@gmail.com" data-track="menu-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="fr">Écrire un e-mail</span><span class="en">Send an e-mail</span></a></div>
 </div>
 
@@ -816,10 +815,10 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
       </div>
       <div class="ctas rise d3">
         <a class="btn wa lg" href="https://chat.whatsapp.com/INtJv0gZZjO2z2oIX1DgmT" target="_blank" rel="noopener" data-track="hero-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.5.6-.5.9-.5h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.6 1 1.6 2 2.7 2.6.3.2.4.1.6 0l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .5-.2 1.3-.9 1.7-.6.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.3-3.8-.6-1.1-.8-2.3-.4-3.2z" fill="currentColor"/></svg><span class="fr">Rejoindre la communauté</span><span class="en">Join the community</span></a>
-        <a class="btn ghost lg" href="#simulations" data-track="hero-simulations"><span class="fr">Nos simulations</span><span class="en">Our simulations</span> <span class="ar">→</span></a>
+        <a class="btn ghost lg" href="simulations/" data-track="hero-simulations"><span class="fr">Nos simulations</span><span class="en">Our simulations</span> <span class="ar">→</span></a>
       </div>
     </div>
-    <div class="fan rise d2" aria-label="Affiches"><a href="#simulations" data-sim="sim-04" data-pos="0" data-track="accueil-affiche-04"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_g20.jpg" alt="Affiche : La crise financière de 2008"></div></div></div></a><a href="#simulations" data-sim="sim-03" data-pos="1" data-track="accueil-affiche-03"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_truman.jpg" alt="Affiche : Le procès de Harry Truman"></div></div></div></a><a href="#simulations" data-sim="sim-02" data-pos="2" data-track="accueil-affiche-02"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_cuba.png" alt="Affiche : La crise des missiles de Cuba"></div></div></div></a><a href="#simulations" data-sim="sim-01" data-pos="3" data-track="accueil-affiche-01"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_armes.png" alt="Affiche : Le trafic d'armes illégales" loading="lazy"></div></div></div></a>
+    <div class="fan rise d2" aria-label="Affiches"><a href="simulations/" data-sim="sim-04" data-pos="0" data-track="accueil-affiche-04"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_g20.jpg" alt="Affiche : La crise financière de 2008"></div></div></div></a><a href="simulations/" data-sim="sim-03" data-pos="1" data-track="accueil-affiche-03"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_truman.jpg" alt="Affiche : Le procès de Harry Truman"></div></div></div></a><a href="simulations/" data-sim="sim-02" data-pos="2" data-track="accueil-affiche-02"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_cuba.png" alt="Affiche : La crise des missiles de Cuba"></div></div></div></a><a href="simulations/" data-sim="sim-01" data-pos="3" data-track="accueil-affiche-01"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_armes.png" alt="Affiche : Le trafic d'armes illégales" loading="lazy"></div></div></div></a>
       <div class="fan-nav"><button type="button" class="fan-b" data-dir="-1" aria-label="Affiche précédente" data-track="accueil-affiche-prec"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="fan-b" data-dir="1" aria-label="Affiche suivante" data-track="accueil-affiche-suiv"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
     </div>
   </div>
@@ -982,7 +981,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
         <p><em>3.</em> <span class="fr">Le Brésil propose de réformer le FMI pour donner plus de voix aux émergents, et de ne dresser aucune nouvelle barrière commerciale. Nous sommes prêts à travailler avec tous ceux qui partagent cet objectif. Merci.</span><span class="en">Brazil proposes reforming the IMF to give emerging countries more say, and raising no new trade barriers. We are ready to work with all who share this goal. Thank you.</span></p>
       </div>
     </div>
-    <div class="ex"><a class="btn ink sm" href="#simulations" data-track="mun-ex-classique"><span class="fr">Nos simulations</span><span class="en">Our simulations</span> <span class="ar">→</span></a><a class="btn ghost sm" href="#guide-g20" data-track="mun-guide-g20"><span class="fr">Lire le study guide G20</span><span class="en">Read the G20 study guide</span></a></div>
+    <div class="ex"><a class="btn ink sm" href="simulations/" data-track="mun-ex-classique"><span class="fr">Nos simulations</span><span class="en">Our simulations</span> <span class="ar">→</span></a><a class="btn ghost sm" href="guide-g20/" data-track="mun-guide-g20"><span class="fr">Lire le study guide G20</span><span class="en">Read the G20 study guide</span></a></div>
   </div>
 
   <!-- MUN procès -->
@@ -1093,7 +1092,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
         <div><h4><span class="fr">Verdict</span><span class="en">Verdict</span></h4><p><span class="fr">Coupable ou non coupable.</span><span class="en">Guilty or not guilty.</span></p></div>
       </div>
     </div>
-    <div class="ex"><a class="btn ink sm" href="#simulations" data-track="mun-ex-proces"><span class="fr">Nos simulations</span><span class="en">Our simulations</span> <span class="ar">→</span></a><a class="btn ghost sm" href="#guide-truman" data-track="mun-guide-truman"><span class="fr">Lire le study guide Truman</span><span class="en">Read the Truman study guide</span></a></div>
+    <div class="ex"><a class="btn ink sm" href="simulations/" data-track="mun-ex-proces"><span class="fr">Nos simulations</span><span class="en">Our simulations</span> <span class="ar">→</span></a><a class="btn ghost sm" href="guide-truman/" data-track="mun-guide-truman"><span class="fr">Lire le study guide Truman</span><span class="en">Read the Truman study guide</span></a></div>
   </div>
 
   <!-- MUN de crise -->
@@ -1171,8 +1170,8 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
   <h1 class="mix rise d1"><span class="A"><span class="fr">Nos</span><span class="en">Our</span></span> <span class="S">simulations</span></h1>
 </div></section>
 
-<section class="paper band"><div class="wrap"><div class="sims"><article class="sim" id="sim-04"><div class="sim-p"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_g20.jpg" alt="Affiche : La crise financière de 2008" loading="lazy"></div></div></div></div><div class="sim-card"><div class="meta"><span class="no">N° 04</span><span class="fmt"><span class="fr">Classique · G20</span><span class="en">Classic · G20</span></span></div><h3><span class="fr">La crise financière de 2008</span><span class="en">The 2008 financial crisis</span></h3><p class="w"><span><span class="fr">Jeu. 3 déc. 2026</span><span class="en">Thu. 3 Dec 2026</span></span><span>18h – 20h</span><span>Amphi 10</span></p><p class="d"><span class="fr">Washington, 14 novembre 2008. Les vingt délégations du G20 doivent s’accorder sur une déclaration commune pour sauver l’économie mondiale et éviter une nouvelle crise.</span><span class="en">Washington, 14 November 2008. The twenty G20 delegations must agree on a joint declaration to rescue the world economy and prevent another crisis.</span></p><ul class="awards"><li class="aw b"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#7a0a0a"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c"/><circle cx="12" cy="15" r="7.2" fill="#d9b46a" stroke="#a37a34" stroke-width="1.2"/><circle cx="12" cy="15" r="5.2" fill="none" stroke="#fff3d6" stroke-width=".8" opacity=".7"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#fff8e6"/></svg></span><span class="who"><b>Zeinab</b><em>Best Delegate</em></span><span class="dl"><span><span class="fr">Japon</span><span class="en">Japan</span></span><span class="fl"><img src="img/drapeaux/jp.svg" alt="" width="30" height="22" loading="lazy"></span></span></li><li class="aw m"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/><circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg></span><span class="who"><b>Timothé</b><em><span class="fr">Mention honorable</span><span class="en">Honourable mention</span></em></span><span class="dl"><span><span class="fr">États-Unis</span><span class="en">United States</span></span><span class="fl"><img src="img/drapeaux/us.svg" alt="" width="30" height="22" loading="lazy"></span></span></li></ul><div class="sim-go"><a class="btn ink sm" href="#guide-g20" data-track="galerie-guide-g20"><span class="fr">Lire le study guide</span><span class="en">Read the study guide</span> →</a></div></div></article>
-<article class="sim" id="sim-03"><div class="sim-p"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_truman.jpg" alt="Affiche : Le procès de Harry Truman" loading="lazy"></div></div></div></div><div class="sim-card"><div class="meta"><span class="no">N° 03</span><span class="fmt"><span class="fr">Procès historique</span><span class="en">Historical trial</span></span></div><h3><span class="fr">Le procès de Harry Truman</span><span class="en">The trial of Harry Truman</span></h3><p class="w"><span><span class="fr">Jeu. 19 nov. 2026</span><span class="en">Thu. 19 Nov 2026</span></span><span>17h30 – 19h</span><span>Amphi 10</span></p><p class="d"><span class="fr">Hiroshima et Nagasaki, 1945. Un procès fictif rejuge la décision de Harry Truman de larguer deux bombes atomiques sur le Japon : accusation, défense, témoins et verdict.</span><span class="en">Hiroshima and Nagasaki, 1945. A mock trial re-examines Harry Truman’s decision to drop two atomic bombs on Japan: prosecution, defence, witnesses and verdict.</span></p><ul class="awards"><li class="aw b"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#7a0a0a"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c"/><circle cx="12" cy="15" r="7.2" fill="#d9b46a" stroke="#a37a34" stroke-width="1.2"/><circle cx="12" cy="15" r="5.2" fill="none" stroke="#fff3d6" stroke-width=".8" opacity=".7"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#fff8e6"/></svg></span><span class="who"><b>Ruben</b><em>Best Delegate</em></span><span class="dl"><span><span class="fr">Accusé</span><span class="en">Defendant</span></span></span></li><li class="aw m"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/><circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg></span><span class="who"><b>Emrick</b><em><span class="fr">Mention honorable</span><span class="en">Honourable mention</span></em></span><span class="dl"><span><span class="fr">Procureur</span><span class="en">Prosecutor</span></span></span></li><li class="aw m"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/><circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg></span><span class="who"><b>Guillermo</b><em><span class="fr">Mention honorable</span><span class="en">Honourable mention</span></em></span><span class="dl"><span><span class="fr">Procureur</span><span class="en">Prosecutor</span></span></span></li></ul><div class="sim-go"><a class="btn ink sm" href="#guide-truman" data-track="galerie-guide-truman"><span class="fr">Lire le study guide</span><span class="en">Read the study guide</span> →</a></div></div></article>
+<section class="paper band"><div class="wrap"><div class="sims"><article class="sim" id="sim-04"><div class="sim-p"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_g20.jpg" alt="Affiche : La crise financière de 2008" loading="lazy"></div></div></div></div><div class="sim-card"><div class="meta"><span class="no">N° 04</span><span class="fmt"><span class="fr">Classique · G20</span><span class="en">Classic · G20</span></span></div><h3><span class="fr">La crise financière de 2008</span><span class="en">The 2008 financial crisis</span></h3><p class="w"><span><span class="fr">Jeu. 3 déc. 2026</span><span class="en">Thu. 3 Dec 2026</span></span><span>18h – 20h</span><span>Amphi 10</span></p><p class="d"><span class="fr">Washington, 14 novembre 2008. Les vingt délégations du G20 doivent s’accorder sur une déclaration commune pour sauver l’économie mondiale et éviter une nouvelle crise.</span><span class="en">Washington, 14 November 2008. The twenty G20 delegations must agree on a joint declaration to rescue the world economy and prevent another crisis.</span></p><ul class="awards"><li class="aw b"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#7a0a0a"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c"/><circle cx="12" cy="15" r="7.2" fill="#d9b46a" stroke="#a37a34" stroke-width="1.2"/><circle cx="12" cy="15" r="5.2" fill="none" stroke="#fff3d6" stroke-width=".8" opacity=".7"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#fff8e6"/></svg></span><span class="who"><b>Zeinab</b><em>Best Delegate</em></span><span class="dl"><span><span class="fr">Japon</span><span class="en">Japan</span></span><span class="fl"><img src="img/drapeaux/jp.svg" alt="" width="30" height="22" loading="lazy"></span></span></li><li class="aw m"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/><circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg></span><span class="who"><b>Timothé</b><em><span class="fr">Mention honorable</span><span class="en">Honourable mention</span></em></span><span class="dl"><span><span class="fr">États-Unis</span><span class="en">United States</span></span><span class="fl"><img src="img/drapeaux/us.svg" alt="" width="30" height="22" loading="lazy"></span></span></li></ul><div class="sim-go"><a class="btn ink sm" href="guide-g20/" data-track="galerie-guide-g20"><span class="fr">Lire le study guide</span><span class="en">Read the study guide</span> →</a></div></div></article>
+<article class="sim" id="sim-03"><div class="sim-p"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_truman.jpg" alt="Affiche : Le procès de Harry Truman" loading="lazy"></div></div></div></div><div class="sim-card"><div class="meta"><span class="no">N° 03</span><span class="fmt"><span class="fr">Procès historique</span><span class="en">Historical trial</span></span></div><h3><span class="fr">Le procès de Harry Truman</span><span class="en">The trial of Harry Truman</span></h3><p class="w"><span><span class="fr">Jeu. 19 nov. 2026</span><span class="en">Thu. 19 Nov 2026</span></span><span>17h30 – 19h</span><span>Amphi 10</span></p><p class="d"><span class="fr">Hiroshima et Nagasaki, 1945. Un procès fictif rejuge la décision de Harry Truman de larguer deux bombes atomiques sur le Japon : accusation, défense, témoins et verdict.</span><span class="en">Hiroshima and Nagasaki, 1945. A mock trial re-examines Harry Truman’s decision to drop two atomic bombs on Japan: prosecution, defence, witnesses and verdict.</span></p><ul class="awards"><li class="aw b"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#7a0a0a"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c"/><circle cx="12" cy="15" r="7.2" fill="#d9b46a" stroke="#a37a34" stroke-width="1.2"/><circle cx="12" cy="15" r="5.2" fill="none" stroke="#fff3d6" stroke-width=".8" opacity=".7"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#fff8e6"/></svg></span><span class="who"><b>Ruben</b><em>Best Delegate</em></span><span class="dl"><span><span class="fr">Accusé</span><span class="en">Defendant</span></span></span></li><li class="aw m"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/><circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg></span><span class="who"><b>Emrick</b><em><span class="fr">Mention honorable</span><span class="en">Honourable mention</span></em></span><span class="dl"><span><span class="fr">Procureur</span><span class="en">Prosecutor</span></span></span></li><li class="aw m"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/><circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg></span><span class="who"><b>Guillermo</b><em><span class="fr">Mention honorable</span><span class="en">Honourable mention</span></em></span><span class="dl"><span><span class="fr">Procureur</span><span class="en">Prosecutor</span></span></span></li></ul><div class="sim-go"><a class="btn ink sm" href="guide-truman/" data-track="galerie-guide-truman"><span class="fr">Lire le study guide</span><span class="en">Read the study guide</span> →</a></div></div></article>
 <article class="sim" id="sim-02"><div class="sim-p"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_cuba.png" alt="Affiche : La crise des missiles de Cuba" loading="lazy"></div></div></div></div><div class="sim-card"><div class="meta"><span class="no">N° 02</span><span class="fmt"><span class="fr">Classique · ONU</span><span class="en">Classic · UN</span></span></div><h3><span class="fr">La crise des missiles de Cuba</span><span class="en">The Cuban Missile Crisis</span></h3><p class="w"><span><span class="fr">Mer. 14 oct. 2026</span><span class="en">Wed. 14 Oct 2026</span></span><span>17h – 19h</span><span>Amphi 11</span></p><p class="d"><span class="fr">Octobre 1962. Des missiles soviétiques sont découverts à Cuba et le monde frôle la guerre nucléaire. Les délégations doivent trouver une issue avant l’escalade.</span><span class="en">October 1962. Soviet missiles are found in Cuba and the world edges towards nuclear war. Delegations must find a way out before it escalates.</span></p><ul class="awards"><li class="aw b"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#7a0a0a"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c"/><circle cx="12" cy="15" r="7.2" fill="#d9b46a" stroke="#a37a34" stroke-width="1.2"/><circle cx="12" cy="15" r="5.2" fill="none" stroke="#fff3d6" stroke-width=".8" opacity=".7"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#fff8e6"/></svg></span><span class="who"><b>Ruben</b><em>Best Delegate</em></span><span class="dl"><span><span class="fr">États-Unis</span><span class="en">United States</span></span><span class="fl"><img src="img/drapeaux/us.svg" alt="" width="30" height="22" loading="lazy"></span></span></li><li class="aw m"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/><circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg></span><span class="who"><b>Alexandre</b><em><span class="fr">Mention honorable</span><span class="en">Honourable mention</span></em></span><span class="dl"><span><span class="fr">Corée du Nord</span><span class="en">North Korea</span></span><span class="fl"><img src="img/drapeaux/kp.svg" alt="" width="30" height="22" loading="lazy"></span></span></li><li class="aw m"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/><circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg></span><span class="who"><b>Inio</b><em><span class="fr">Mention honorable</span><span class="en">Honourable mention</span></em></span><span class="dl"><span><span class="fr">Yougoslavie</span><span class="en">Yugoslavia</span></span><span class="fl"><img src="img/drapeaux/yu.svg" alt="" width="30" height="22" loading="lazy"></span></span></li></ul></div></article>
 <article class="sim" id="sim-01"><div class="sim-p"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_armes.png" alt="Affiche : Le trafic d'armes illégales" loading="lazy"></div></div></div></div><div class="sim-card"><div class="meta"><span class="no">N° 01</span><span class="fmt"><span class="fr">Débat</span><span class="en">Debate</span></span></div><h3><span class="fr">Le trafic d’armes illégales</span><span class="en">Illegal arms trafficking</span></h3><p class="w"><span><span class="fr">Mer. 25 mars 2026</span><span class="en">Wed. 25 March 2026</span></span><span>19h30 – 22h</span><span>J006</span></p><p class="d"><span class="fr">La séance découverte du club : un premier débat sur le trafic d’armes illégales pour apprendre les règles d’un MUN.</span><span class="en">The club’s introductory session: a first debate on illegal arms trafficking to learn the rules of a MUN.</span></p><ul class="awards"><li class="aw b"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#7a0a0a"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c"/><circle cx="12" cy="15" r="7.2" fill="#d9b46a" stroke="#a37a34" stroke-width="1.2"/><circle cx="12" cy="15" r="5.2" fill="none" stroke="#fff3d6" stroke-width=".8" opacity=".7"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#fff8e6"/></svg></span><span class="who"><b>Alexandre</b><em>Best Delegate</em></span><span class="dl"><span><span class="fr">Corée du Nord</span><span class="en">North Korea</span></span><span class="fl"><img src="img/drapeaux/kp.svg" alt="" width="30" height="22" loading="lazy"></span></span></li><li class="aw m"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/><circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg></span><span class="who"><b>Vincent</b><em><span class="fr">Mention honorable</span><span class="en">Honourable mention</span></em></span><span class="dl"><span><span class="fr">France</span><span class="en">France</span></span><span class="fl"><img src="img/drapeaux/fr.svg" alt="" width="30" height="22" loading="lazy"></span></span></li></ul></div></article>
 </div></div></section>
@@ -1180,7 +1179,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 
 <main class="page reader" id="p-guide-g20">
 <div class="rd-bar"><div class="wrap">
-  <a class="btn ghost sm" href="#simulations" data-track="lecteur-retour">←<span class="lbl"> Simulations</span></a>
+  <a class="btn ghost sm" href="simulations/" data-track="lecteur-retour">←<span class="lbl"> Simulations</span></a>
   <div class="rd-t"><b><span class="fr">La crise financière de 2008</span><span class="en">The 2008 financial crisis</span></b><span><span class="lbl">Page </span><span class="cur">1</span> / 31</span></div>
   <div class="rd-z" role="group" aria-label="Zoom"><button type="button" aria-label="Plus petit">−</button><button type="button" aria-label="Plus grand">+</button></div>
   <button class="btn ink sm rd-full" type="button" data-track="lecteur-plein-ecran-g20"><span class="fr">Plein écran</span><span class="en">Full screen</span></button>
@@ -1190,7 +1189,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 </main>
 <main class="page reader" id="p-guide-truman">
 <div class="rd-bar"><div class="wrap">
-  <a class="btn ghost sm" href="#simulations" data-track="lecteur-retour">←<span class="lbl"> Simulations</span></a>
+  <a class="btn ghost sm" href="simulations/" data-track="lecteur-retour">←<span class="lbl"> Simulations</span></a>
   <div class="rd-t"><b><span class="fr">Le procès de Harry Truman</span><span class="en">The trial of Harry Truman</span></b><span><span class="lbl">Page </span><span class="cur">1</span> / 47</span></div>
   <div class="rd-z" role="group" aria-label="Zoom"><button type="button" aria-label="Plus petit">−</button><button type="button" aria-label="Plus grand">+</button></div>
   <button class="btn ink sm rd-full" type="button" data-track="lecteur-plein-ecran-truman"><span class="fr">Plein écran</span><span class="en">Full screen</span></button>
@@ -1268,7 +1267,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
       <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg></i><div><b><span class="fr">Viens à une simulation</span><span class="en">Come to a simulation</span></b><span><span class="fr">Pas besoin d’expérience : les règles sont rappelées au début de chaque séance.</span><span class="en">No experience needed: the rules are explained at the start of each session.</span></span></div></li>
       <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg></i><div><b><span class="fr">Reçois ta délégation</span><span class="en">Get your delegation</span></b><span><span class="fr">Chacun reçoit un pays et sa fiche, et le study guide présente le sujet.</span><span class="en">Everyone gets a country and its brief, and the study guide sets out the topic.</span></span></div></li>
     </ol>
-    <a class="btn ghost sm" href="#mun" data-track="contact-comprendre"><span class="fr">Comprendre un MUN</span><span class="en">What is a MUN</span> <span class="ar">→</span></a>
+    <a class="btn ghost sm" href="mun/" data-track="contact-comprendre"><span class="fr">Comprendre un MUN</span><span class="en">What is a MUN</span> <span class="ar">→</span></a>
   </aside>
 </div></section>
 </main>
@@ -1277,10 +1276,10 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
   <div class="wrap">
     <div class="top">
       <div><div class="seal" role="img" aria-label="Logo MUN'int"></div><p style="margin-top:18px;color:var(--soft);max-width:40ch">Model United Nations · Télécom SudParis & IMT Business School · Évry</p></div>
-      <nav aria-label="Pied de page"><a href="#accueil"><span class="fr">Accueil</span><span class="en">Home</span></a><a href="#mun"><span class="fr">Qu’est-ce qu’un MUN ?</span><span class="en">What is a MUN?</span></a><a href="#simulations">Simulations</a><a href="#bureau"><span class="fr">Le bureau</span><span class="en">The board</span></a><a href="#contact">Contact</a><a href="#prochaine"><span class="fr">Prochaine simulation</span><span class="en">Next simulation</span></a></nav>
+      <nav aria-label="Pied de page"><a href="./"><span class="fr">Accueil</span><span class="en">Home</span></a><a href="mun/"><span class="fr">Qu’est-ce qu’un MUN ?</span><span class="en">What is a MUN?</span></a><a href="simulations/">Simulations</a><a href="bureau/"><span class="fr">Le bureau</span><span class="en">The board</span></a><a href="contact/">Contact</a><a href="prochaine/"><span class="fr">Prochaine simulation</span><span class="en">Next simulation</span></a></nav>
       
     </div>
-    <div class="bottom"><div class="schools"><div class="ch"><img src="img/ecole-tsp.png" alt="Télécom SudParis" width="90" height="91"></div><div class="ch"><img src="img/ecole-imtbs.png" alt="IMT Business School" width="155" height="79"></div></div><small>© 2026 MUN’int<a class="legal-l" href="#mentions-legales" data-track="pied-mentions"><span class="fr">Mentions légales</span><span class="en">Legal notice</span></a></small></div>
+    <div class="bottom"><div class="schools"><div class="ch"><img src="img/ecole-tsp.png" alt="Télécom SudParis" width="90" height="91"></div><div class="ch"><img src="img/ecole-imtbs.png" alt="IMT Business School" width="155" height="79"></div></div><small>© 2026 MUN’int<a class="legal-l" href="mentions-legales/" data-track="pied-mentions"><span class="fr">Mentions légales</span><span class="en">Legal notice</span></a></small></div>
   </div>
   <div class="huge" aria-hidden="true">MUN’INT</div>
 </footer>
@@ -1310,7 +1309,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-track]");i
 const pages=$$("main.page").map(m=>m.id.slice(2));
 const alias={"mun-classique":["mun","classique"],"mun-proces":["mun","proces"],"mun-crise":["mun","crise"]};
 let cur="";
-const calme=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,wipe=$(".wipe");
+const calme=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,wipe=$(".wipe");let lgT=0;
 let enCours=0,simVisee="";
 /* ---- pancartes de l'accueil : rotation et lien vers la simulation ---- */
 (function(){const fan=$(".fan");if(!fan)return;const cartes=[...fan.querySelectorAll("a[data-pos]")];
@@ -1326,7 +1325,7 @@ function go(h,anim){
   let tab=null; if(alias[h]){tab=alias[h][1];h=alias[h][0]}
   if(pages.indexOf(h)<0)h="accueil";
   if(anim&&cur&&h!==cur&&!calme){
-    clearTimeout(enCours);wipe.classList.remove("run");void wipe.offsetWidth;wipe.classList.add("run");closeMenu();
+    clearTimeout(enCours);wipe.classList.remove("run","lg-fr","lg-en");void wipe.offsetWidth;wipe.classList.add("run");closeMenu();
     enCours=setTimeout(()=>go(tab?Object.keys(alias).find(k=>alias[k][0]===h&&alias[k][1]===tab):h,false),500);return}
   document.body.classList.toggle("home",h==="accueil");
   if(h!==cur){$$("main.page").forEach(m=>m.classList.toggle("on",m.id==="p-"+h));window.scrollTo(0,0);cur=h;reveal($("#p-"+h))}
@@ -1337,28 +1336,29 @@ function go(h,anim){
   if(tab)setTab(tab,true);
   closeMenu();
 }
-document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href").slice(1);if(!h)return;
-  if(pages.indexOf(h)<0&&!alias[h])return;e.preventDefault();go(h,true);try{history.pushState(null,"","#"+h)}catch(err){}});
-window.addEventListener("popstate",()=>go((location.hash||"#accueil").slice(1),true));
-window.addEventListener("hashchange",()=>go((location.hash||"#accueil").slice(1)));
+/* adresses propres : munint.fr/bureau/ (les anciens liens munint.fr/#bureau marchent toujours) */
+const racine=new URL("./",document.baseURI).pathname;
+const urlDe=h=>h==="accueil"?"./":h+"/";
+function pageDeLUrl(){const hs=location.hash.slice(1);
+  if(hs&&(pages.indexOf(hs)>=0||alias[hs])){try{history.replaceState(null,"",urlDe(hs))}catch(e){}return hs}
+  let p=location.pathname;p=p.indexOf(racine)===0?p.slice(racine.length):"";p=p.replace(/index\.html$/,"").replace(/\/+$/,"");
+  if(p&&pages.indexOf(p)<0&&!alias[p]){try{history.replaceState(null,"","./")}catch(e){}return "accueil"}
+  return p||"accueil"}
+document.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const a=e.target.closest("a[href]");if(!a||a.target)return;
+  const v=a.getAttribute("href");const h=v==="./"?"accueil":(v.match(/^([a-z0-9-]+)\/$/)||[])[1];if(!h||(pages.indexOf(h)<0&&!alias[h]))return;
+  e.preventDefault();go(h,true);try{history.pushState(null,"",urlDe(h))}catch(err){}});
+window.addEventListener("popstate",()=>go(pageDeLUrl(),true));
+window.addEventListener("hashchange",()=>go(pageDeLUrl()));
 
 /* ---- langue ---- */
 function setLang(l){document.body.classList.remove("lang-fr","lang-en");document.body.classList.add("lang-"+l);document.documentElement.lang=l;
   $("#b-fr").classList.toggle("on",l==="fr");$("#b-en").classList.toggle("on",l==="en");try{localStorage.setItem("munint-lang",l)}catch(e){}}
-const lgw=$(".lgw"),lgC={fr:["#002395","#fff","#ed2939","Français","#3d6bff"],en:["#012169","#fff","#c8102e","English","#ff3b55"]},neant="radial-gradient(60% 50% at 30% 50%,rgba(var(--g1),.32),transparent 70%),radial-gradient(60% 50% at 72% 50%,rgba(var(--g2),.3),transparent 70%),#07040a";let lgT=0;
 function changeLang(l){
   if(document.body.classList.contains("lang-"+l))return;
-  if(calme||!lgw.animate){setLang(l);return}
-  const c=lgC[l],sl=[...lgw.querySelectorAll("i")],k=lgw.querySelector(".lgw-c"),T=1350,e="cubic-bezier(.77,0,.18,1)";
-  lgw.getAnimations({subtree:true}).forEach(a=>a.cancel());clearTimeout(lgT);
-  lgw.querySelector("img").src="img/drapeaux/"+(l==="fr"?"fr":"gb")+".svg";lgw.querySelector("b").textContent=c[3];lgw.style.setProperty("--n",c[4]);
-  lgw.classList.add("run");closeMenu();
-  lgw.style.setProperty("--g1",l==="fr"?"0,35,149":"1,33,105");lgw.style.setProperty("--g2",l==="fr"?"237,41,57":"200,16,46");
-  sl.forEach((s,i)=>{s.style.background=i<3?c[i]:neant;s.style.setProperty("--c",i===1||i===3?c[4]:c[i]);s.style.zIndex=i;
-    const a=80*i,b=a+380,o=700+70*(3-i),f=o+360,K=x=>"translateX("+x+") skewX(-14deg)";
-    s.animate([{transform:K("-140%"),offset:0},{transform:K("-140%"),offset:a/T},{transform:K("0"),offset:b/T,easing:e},{transform:K("0"),offset:o/T},{transform:K("140%"),offset:f/T,easing:e},{transform:K("140%"),offset:1}].map((f2,j,arr)=>(j<arr.length-1&&!f2.easing&&(f2.easing=e),f2)),{duration:T,fill:"both"})});
-  k.animate([{opacity:0,transform:"translate(-50%,-50%) scale(.86)"},{opacity:0,offset:.4},{opacity:1,transform:"translate(-50%,-50%) scale(1)",offset:.5},{opacity:1,transform:"translate(-50%,-50%) scale(1.03)",offset:.6},{opacity:0,transform:"translate(-50%,-50%) scale(1.1)",offset:.68},{opacity:0,transform:"translate(-50%,-50%) scale(1.1)"}].map(f=>(f.easing="ease",f)),{duration:T,fill:"both"});
-  lgT=setTimeout(()=>setLang(l),640);setTimeout(()=>{if(!lgw.getAnimations({subtree:true}).some(a=>a.playState==="running"))lgw.classList.remove("run")},T+40)}
+  if(calme){setLang(l);return}
+  clearTimeout(enCours);clearTimeout(lgT);closeMenu();
+  wipe.classList.remove("run","lg-fr","lg-en");void wipe.offsetWidth;wipe.classList.add("run","lg-"+l);
+  lgT=setTimeout(()=>setLang(l),480)}
 $("#b-fr").onclick=()=>{changeLang("fr");track("langue-fr")};$("#b-en").onclick=()=>{changeLang("en");track("langue-en")};
 try{const s=localStorage.getItem("munint-lang");if(s)setLang(s)}catch(e){}
 
@@ -1370,11 +1370,11 @@ if(!calme&&matchMedia("(pointer:fine)").matches){const hero=$(".hero"),tl=$(".me
 
 /* ---- bandeau des pays : platine de DJ + easter egg des fun facts ---- */
 (function(){const mq=$(".hero .marq"),tr=mq&&$(".tr",mq),pop=$("#pop");if(!tr||!pop)return;
-  let fx=null,x=0,v=0,last=0,half=1,drag=null,raf=0,vis=true,ouvert=null,scratch=false,donnees=null;
+  let fx=null,tapT=0,x=0,v=0,last=0,half=1,drag=null,raf=0,vis=true,ouvert=null,scratch=false,donnees=null;
   const BASE=calme?0:-46,SEUIL=7;
   const mesure=()=>{half=tr.scrollWidth/2||0};mesure();if("ResizeObserver" in window)new ResizeObserver(mesure).observe(tr);else addEventListener("resize",mesure);
   const boucle=t=>{raf=0;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
-    if(!drag){const stop=ouvert||fx;const cible=stop?0:BASE;v+=(cible-v)*(1-Math.exp(-dt*(stop?6:1.4)));x+=v*dt}
+    if(!drag){const stop=ouvert||performance.now()-tapT<900;const cible=stop?0:BASE;v+=(cible-v)*(1-Math.exp(-dt*(stop?6:1.4)));x+=v*dt}
     if(half<2){mesure();if(half<2){raf=vis?requestAnimationFrame(boucle):0;return}}
     x=((x%half)-half)%half;
     const sk=Math.max(-9,Math.min(9,(v-BASE)/-260));
@@ -1410,33 +1410,25 @@ if(!calme&&matchMedia("(pointer:fine)").matches){const hero=$(".hero"),tl=$(".me
     const r=fl.getBoundingClientRect();Object.assign(fx.el.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
     return r}
   function finFx(){if(!fx)return;clearTimeout(fx.tm);if(fx.anim)fx.anim.cancel();fx.fl.style.visibility="";fx.el.remove();fx=null}
-  function tape(pz){const r=fantome(pz),el=fx.el;
+  function tape(pz){const r=fantome(pz),el=fx.el;tapT=performance.now();
     const k=pz._k=(pz._t&&performance.now()-pz._t<1700?pz._k||0:0)+1;pz._t=performance.now();
     const kk=Math.min(k,SEUIL),sg=k%2?1:-1;
     pz.style.setProperty("--k",kk);el.style.setProperty("--k",kk);pz.classList.add("chaud");
     etincelles(r.left+r.width/2,r.top,2+k,false);
     clearTimeout(pz._r);pz._r=setTimeout(()=>{pz._k=0;pz.style.setProperty("--k",0);pz.classList.remove("chaud")},1800);
-    clearTimeout(fx.tm);if(fx.anim)fx.anim.cancel();
-    if(k<SEUIL){
-      fx.anim=el.animate([{transform:"none"},{transform:`translateY(${-6-kk*5}px) scale(${1+kk*.11}) rotate(${sg*(5+kk*3)}deg)`,offset:.32},
-        {transform:`translateY(${-2-kk*1.5}px) scale(${1+kk*.03}) rotate(${-sg*3}deg)`,offset:.66},{transform:"none"}],{duration:520,easing:"cubic-bezier(.3,1.4,.5,1)"});
-      fx.tm=setTimeout(finFx,900);return}
-    pz._k=0;etincelles(r.left+r.width/2,r.top+r.height/2,26,true);
-    const cible=ouvre(pz,r);if(!cible){finFx();return}
-    /* le drapeau s'envole et se pose à sa place dans la fiche */
-    const dx=cible.x-r.left,dy=cible.y-r.top,sx=cible.w/r.width,sy=cible.h/r.height;
-    el.style.transformOrigin="0 0";
-    fx.anim=el.animate([{transform:"none"},
-      {transform:`translate(${dx*.25}px,${Math.min(dy*.5,-90)}px) scale(${sx*1.25},${sy*1.25}) rotate(${sg*14}deg)`,offset:.42},
-      {transform:`translate(${dx}px,${dy}px) scale(${sx},${sy}) rotate(-4deg)`}],{duration:calme?1:860,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"});
-    const f=fx;f.anim.onfinish=()=>{pop.classList.remove("vol");setTimeout(()=>{if(fx===f)finFx()},60)}}
+    clearTimeout(fx.tm);let dep="none";if(fx.anim){dep=getComputedStyle(el).transform;fx.anim.cancel()}if(!dep||dep==="none")dep="translate(0)";el.style.transformOrigin="";
+    {
+      fx.anim=el.animate([{transform:dep},{transform:`translateY(${-10-kk*6}px) scale(${1.08+kk*.12}) rotate(${sg*(6+kk*3)}deg)`,offset:.28,easing:"cubic-bezier(.2,.9,.3,1)"},
+        {transform:`translateY(${-2-kk*1.5}px) scale(${1+kk*.04}) rotate(${-sg*3}deg)`,offset:.68,easing:"ease-in-out"},{transform:"none"}],{duration:480,easing:"ease-out"});
+      fx.tm=setTimeout(finFx,900);if(k<SEUIL)return}
+    pz._k=0;etincelles(r.left+r.width/2,r.top+r.height/2,26,true);ouvre(pz,r)}
 
   function vus(){try{const v=JSON.parse(localStorage.getItem("munint-faits2")||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
   function ouvre(pz,r){if(!donnees){try{donnees=JSON.parse($("#pays-data").textContent)}catch(e){return null}}
     const i=+pz.dataset.i,p=donnees[i];if(!p)return null;const en=document.body.classList.contains("lang-en")?1:0;
     $(".pop-fl img",pop).src="img/drapeaux/"+p.c+".svg";$(".pop-n",pop).textContent=p.n[en];$(".pop-d span",pop).textContent=p.d[en];
     $(".pop-t",pop).textContent=p.t[en];
-    const st=$(".pop-s",pop);st.className="pop-s "+p.k;
+    const st=$(".pop-s",pop);st.className="pop-s "+p.k;st.hidden=p.k!=="h";
     $("b",st).textContent=p.k==="h"?(en?"Historical country, no longer exists":"Pays historique, n'existe plus"):p.s[en];
     $("span span",st).textContent=p.k==="h"?(p.p[en]+" · "+p.s[en]):(p.p[en]||"");$(".pop-p",pop).textContent=p.x[en];
     const l=vus(),cle=p.n[0];if(l.indexOf(cle)<0){l.push(cle);try{localStorage.setItem("munint-faits2",JSON.stringify(l))}catch(e){}}
@@ -1445,17 +1437,16 @@ if(!calme&&matchMedia("(pointer:fine)").matches){const hero=$(".hero"),tl=$(".me
     pop.classList.remove("on");pop.style.visibility="hidden";pop.style.display="block";
     const w=pop.offsetWidth,h=pop.offsetHeight,cx=r.left+r.width/2,left=Math.max(12,Math.min(innerWidth-w-12,cx-w/2)),top=Math.max(12,r.top-h-22);
     pop.style.left=left+"px";pop.style.top=top+"px";pop.style.bottom="auto";pop.style.setProperty("--ox",Math.max(24,Math.min(w-24,cx-left))+"px");
-    const pf=$(".pop-fl",pop),cible={x:left+pf.offsetLeft,y:top+pf.offsetTop,w:pf.offsetWidth,h:pf.offsetHeight};
-    pop.classList.add("vol");pop.style.visibility="";void pop.offsetWidth;ouvert=pz;
-    setTimeout(()=>{if(ouvert===pz){pop.classList.add("on");pop.setAttribute("aria-hidden","false")}},calme?0:260);
+    pop.style.visibility="";void pop.offsetWidth;ouvert=pz;
+    setTimeout(()=>{if(ouvert===pz){pop.classList.add("on");pop.setAttribute("aria-hidden","false")}},calme?0:30);
     requestAnimationFrame(()=>$(".pop-f .bar i",pop).style.setProperty("--pc",(l.length/donnees.length*100).toFixed(1)+"%"));
-    track("easter-"+p.c);return cible}
-  function fermer(){if(!ouvert)return;ouvert=null;finFx();pop.classList.remove("on","vol");pop.setAttribute("aria-hidden","true")}
+    track("easter-"+p.c);return true}
+  function fermer(){if(!ouvert)return;ouvert=null;finFx();pop.classList.remove("on");pop.setAttribute("aria-hidden","true")}
   $(".pop-c",pop).addEventListener("click",fermer);
   document.addEventListener("keydown",e=>{if(e.key==="Escape")fermer()});
   document.addEventListener("pointerdown",e=>{if(ouvert&&!pop.contains(e.target)&&!e.target.closest(".marq"))fermer()});
   addEventListener("scroll",()=>{if(ouvert)fermer()},{passive:true});
-  addEventListener("hashchange",fermer);
+  addEventListener("hashchange",fermer);addEventListener("popstate",fermer);
 })();
 
 /* ---- menu téléphone ---- */
@@ -1535,7 +1526,7 @@ function reveal(pg){if(!pg||calme||!io)return;
 /* écrit directement sur la barre : une variable posée sur <body> recalculait le style de toute la page à chaque image */
 const prog=$(".prog");let tick=0;window.addEventListener("scroll",()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const m=document.documentElement.scrollHeight-innerHeight;
   prog.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")"})},{passive:true});
-go((location.hash||"#accueil").slice(1));
+go(pageDeLUrl());
 }
 </script>
 </body>
