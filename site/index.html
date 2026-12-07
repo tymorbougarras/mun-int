@@ -522,17 +522,15 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 @keyframes swing{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 
 
-/* médaillon du logo (accueil) : rayons Art déco, anneaux champagne, drapeaux en orbite */
-.medal{--w:clamp(130px,min(16vw,22vh),240px);position:relative;width:var(--w);aspect-ratio:1;display:grid;place-items:center;margin:calc(var(--w)*.14) 0 calc(var(--w)*.24 + 16px) calc(var(--w)*.2)}
-.medal .seal{position:relative;z-index:3;width:86%;filter:drop-shadow(0 16px 26px rgba(0,0,0,.55));animation:float 9s ease-in-out infinite alternate}
-.medal .rays{position:absolute;inset:-34%;border-radius:50%;background:repeating-conic-gradient(rgba(232,214,174,.16) 0 5deg,transparent 5deg 12deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent 100%);mask:radial-gradient(closest-side,#000 30%,transparent 100%);animation:spin 160s linear infinite}
-.medal .ring{position:absolute;inset:-4%;border-radius:50%;border:1.5px solid rgba(232,214,174,.55);box-shadow:0 0 40px rgba(232,214,174,.12),inset 0 0 30px rgba(122,10,10,.35);background:radial-gradient(closest-side,rgba(122,10,10,.35),rgba(74,24,92,.25) 70%,transparent)}
-.medal .ring.r2{inset:-11%;border:1px dashed rgba(232,214,174,.35);box-shadow:none;background:none;animation:spin 220s linear infinite reverse}
-.medal .orbit{position:absolute;inset:-22%;animation:spin 120s linear infinite;z-index:2}
-.medal .orbit i{position:absolute;left:50%;top:50%;width:26px;height:19px;margin:-9.5px 0 0 -13px;transform:rotate(var(--a)) translateY(calc(var(--w) * -.68)) rotate(calc(-1 * var(--a)))}
-.medal .orbit img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 0 0 2px rgba(232,214,174,.85),0 6px 12px rgba(0,0,0,.45);animation:spin 120s linear infinite reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{from{transform:translateY(-4px) rotate(-1.5deg)}to{transform:translateY(5px) rotate(1.5deg)}}
+/* logo de l'accueil : grand, en relief, reflet qui passe, inclinaison au survol */
+.medal{--w:clamp(180px,min(24vw,31vh),340px);position:relative;width:var(--w);aspect-ratio:469/401;margin:6px 0 clamp(14px,2.4vh,26px) -6px;perspective:900px;animation:float 9s ease-in-out infinite alternate}
+.medal .glow{position:absolute;inset:-38% -55%;z-index:-1;pointer-events:none;background:radial-gradient(30% 36% at 38% 58%,#a01414,transparent),radial-gradient(32% 38% at 63% 42%,#6e22a0,transparent),radial-gradient(18% 22% at 50% 50%,rgba(232,214,174,.7),transparent);filter:blur(34px);opacity:.75;animation:breathe 11s ease-in-out infinite alternate}
+.medal .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.medal .seal{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(255,255,255,.35)) drop-shadow(0 18px 18px rgba(0,0,0,.45)) drop-shadow(0 40px 50px rgba(20,4,12,.6))}
+.medal .shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(img/logo-club.webp) center/contain no-repeat;mask:url(img/logo-club.webp) center/contain no-repeat;background:linear-gradient(115deg,transparent 46%,rgba(255,248,230,.9) 50%,rgba(232,214,174,.5) 52%,transparent 55%) 0 0/300% 100% no-repeat;animation:shine 7s ease-in-out infinite}
+@keyframes shine{0%,55%{background-position:120% 0}85%,100%{background-position:-30% 0}}
+@keyframes breathe{from{transform:scale(.92) rotate(-6deg)}to{transform:scale(1.08) rotate(6deg)}}
+@keyframes float{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
 
 /* ---------- tablette et téléphone (après les styles de base, pour les remplacer) ---------- */
 @media (max-width:980px){
@@ -605,7 +603,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
   <div class="ghost-word" aria-hidden="true"><span class="fr">Débattre</span><span class="en">Debate</span></div>
   <div class="wrap hero-in">
     <div>
-      <div class="medal rise" role="img" aria-label="Logo MUN'int"><span class="rays"></span><span class="ring"></span><span class="ring r2"></span><span class="orbit"><i style="--a:0deg"><img src="img/drapeaux/us.svg" alt="" width="26" height="19"></i><i style="--a:45deg"><img src="img/drapeaux/su.svg" alt="" width="26" height="19"></i><i style="--a:90deg"><img src="img/drapeaux/fr.svg" alt="" width="26" height="19"></i><i style="--a:135deg"><img src="img/drapeaux/cn.svg" alt="" width="26" height="19"></i><i style="--a:180deg"><img src="img/drapeaux/gb.svg" alt="" width="26" height="19"></i><i style="--a:225deg"><img src="img/drapeaux/cu.svg" alt="" width="26" height="19"></i><i style="--a:270deg"><img src="img/drapeaux/jp.svg" alt="" width="26" height="19"></i><i style="--a:315deg"><img src="img/drapeaux/yu.svg" alt="" width="26" height="19"></i></span><span class="seal"></span></div>
+      <div class="medal rise" role="img" aria-label="Logo MUN'int"><span class="glow"></span><span class="tilt"><span class="seal"></span><i class="shine"></i></span></div>
       <h1 class="rise d1"><span class="big">MUN’INT</span>
         <span class="tag mix"><span class="I"><span class="fr">Le club de</span><span class="en">The</span></span> <span class="A"><span class="fr">débat onusien</span><span class="en">UN-style debate</span></span> <span class="S"><span class="fr">de l’INT.</span><span class="en">club of INT.</span></span></span></h1>
       <div class="ctas rise d3">
@@ -1108,6 +1106,12 @@ function setLang(l){document.body.classList.remove("lang-fr","lang-en");document
   $("#b-fr").classList.toggle("on",l==="fr");$("#b-en").classList.toggle("on",l==="en");try{localStorage.setItem("munint-lang",l)}catch(e){}}
 $("#b-fr").onclick=()=>{setLang("fr");track("langue-fr")};$("#b-en").onclick=()=>{setLang("en");track("langue-en")};
 try{const s=localStorage.getItem("munint-lang");if(s)setLang(s)}catch(e){}
+
+/* ---- logo de l'accueil : inclinaison qui suit la souris ---- */
+if(!calme&&matchMedia("(pointer:fine)").matches){const hero=$(".hero"),tl=$(".medal .tilt");
+  hero.addEventListener("pointermove",e=>{const r=tl.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
+    tl.style.setProperty("--ry",(x*22).toFixed(2)+"deg");tl.style.setProperty("--rx",(-y*18).toFixed(2)+"deg")});
+  hero.addEventListener("pointerleave",()=>{tl.style.setProperty("--ry","0deg");tl.style.setProperty("--rx","0deg")})}
 
 /* ---- menu téléphone ---- */
 const burger=$("#burger"),menu=$("#menu");
