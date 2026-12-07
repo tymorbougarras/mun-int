@@ -118,6 +118,14 @@ def prochaine():
             f'<div class="ctas"><a class="btn wa lg" data-lien="whatsapp" data-track="prochaine-inscription">{ICON["wa"]}{{{{S\'inscrire sur WhatsApp||Sign up on WhatsApp}}}}</a>{g}</div></div></div>')
 
 
+MEDAILLE = ('<svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#7a0a0a"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c"/>'
+            '<circle cx="12" cy="15" r="7.2" fill="#d9b46a" stroke="#a37a34" stroke-width="1.2"/><circle cx="12" cy="15" r="5.2" fill="none" stroke="#fff3d6" stroke-width=".8" opacity=".7"/>'
+            '<path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#fff8e6"/></svg>')
+MENTION = ('<svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/>'
+           '<circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/>'
+           '<path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg>')
+
+
 def gallery():
     out = ""
     for n, fmt, titre, date, heure, lieu, img, guide, desc, prix in SIMULATIONS:
@@ -127,7 +135,7 @@ def gallery():
         rows = ""
         for typ, pre, nom, deleg, dr in prix:
             lab = "Best Delegate" if typ == "b" else "{{Mention honorable||Honourable mention}}"
-            sym = "★" if typ == "b" else "✦"
+            sym = MEDAILLE if typ == "b" else MENTION
             fl = (f'<span class="fl"><img src="img/drapeaux/{dr}.svg" alt="" width="30" height="22" loading="lazy"></span>' if dr else "")
             rows += (f'<li class="aw {typ}"><span class="sy" aria-hidden="true">{sym}</span>'
                      f'<span class="who"><b>{pre}{(" " + nom) if nom else ""}</b><em>{lab}</em></span>'

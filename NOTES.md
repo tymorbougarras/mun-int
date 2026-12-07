@@ -12,7 +12,7 @@
 ## Pour annoncer une simulation
 - Dans `src/build.py`, remplir `PROCHAINE` (format, titre, date, heure, salle, affiche, study guide, description). L'onglet « Prochaine simulation » n'est plus grisé et affiche la fiche.
 - Après la séance : la passer dans `SIMULATIONS` et remettre `PROCHAINE = None`.
-- Palmarès : 10e champ de chaque simulation dans `SIMULATIONS`, une liste de (type « b » Best Delegate ★ ou « m » mention ✦, prénom, nom, délégation ou rôle, drapeau). Seules les lignes présentes s'affichent.
+- Palmarès : 10e champ de chaque simulation dans `SIMULATIONS`, une liste de (type « b » Best Delegate, médaille dorée, ou « m » mention, médaille violette, prénom, nom, délégation ou rôle, drapeau). Seules les lignes présentes s'affichent.
 
 ## Décisions
 - Style : DA des study guides (papier crème, bordeaux, violet). Plus de mauve clair : la couleur d'accent est champagne (`--lil: #e8d6ae`).
