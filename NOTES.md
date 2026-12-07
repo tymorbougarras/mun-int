@@ -53,4 +53,8 @@
 - Performance : la barre de progression écrivait une variable CSS sur `<body>` à chaque défilement, ce qui recalculait le style de toute la page (cause principale des lenteurs, surtout sur le bureau). Elle écrit maintenant sur la barre seule. Le halo du logo n'utilise plus de filtre flou animé. Ne jamais poser de variable CSS animée sur `body` ou `html`.
 
 ## À vérifier avant la mise en ligne
-- Page bureau plus lourde et qui semble buguer depuis la refonte : cause principale trouvée et corrigée (barre de progression, voir Performance). Refaire un dernier check complet juste avant de déployer.
+- Page bureau plus lourde et qui semble buguer depuis la refonte : cause principale trouvée et corrigée (barre de progression, voir Performance). Check complet refait avant le déploiement du 7 décembre 2026 : rien à signaler.
+
+## GitHub Pages et visibilité du dépôt
+- Le dépôt doit rester **public** : avec un compte GitHub gratuit, Pages ne marche que sur un dépôt public. Le passer en privé désactive le site (arrivé le 7 décembre 2026, réparé en réactivant Pages : source « GitHub Actions », domaine munint.fr, puis relance du workflow).
+- Tout ce qui arrive sur `main` dans `site/` part en ligne automatiquement. Les collaborateurs travaillent de préférence sur une branche, avec une pull request validée avant `main`.
