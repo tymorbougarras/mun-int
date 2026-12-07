@@ -158,9 +158,9 @@ def gallery():
 
 
 def fan():
-    # les 3 dernières affiches, la plus récente au centre
-    a, b, c = SIMULATIONS[0], SIMULATIONS[1], SIMULATIONS[2]
-    return "".join(f'<a href="#simulations" data-track="accueil-affiche">{frame(s[6], "Affiche : " + s[2].split("||")[0], lazy=False)}</a>' for s in (c, a, b))
+        # les 2 dernières affiches de part et d'autre ; le logo est suspendu au centre (dans le modèle)
+    a, b = SIMULATIONS[0], SIMULATIONS[1]
+    return "".join(f'<a href="#simulations" data-track="accueil-affiche">{frame(s[6], "Affiche : " + s[2].split("||")[0], lazy=False)}</a>' for s in (b, a))
 
 
 def readers():
