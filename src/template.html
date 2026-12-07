@@ -597,6 +597,17 @@ body.home .foot{display:none}
 .part .part-c{position:absolute;inset:0;overflow:hidden}
 .part img{position:absolute;left:0;top:0;width:100%;object-fit:cover;object-position:50% 0}
 .part .malette{position:absolute;width:34%;bottom:2%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+.fee{position:fixed;left:0;top:0;z-index:92;width:120px;height:170px;margin:-60px 0 0 -60px;pointer-events:none;will-change:transform}
+.fee svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fee .ail{transform-box:fill-box;animation:battre .16s ease-in-out infinite alternate}
+.fee .ail.g{transform-origin:100% 60%}.fee .ail.d{transform-origin:0 60%}
+@keyframes battre{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+.fee .tete{position:absolute;left:26px;top:12px;width:68px;height:68px;border-radius:50%;border:2px solid #ffd1ec;box-shadow:0 0 14px rgba(255,120,200,.8)}
+.fee .bag{animation:baguette .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 100%}
+@keyframes baguette{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.payette{position:fixed;z-index:91;width:var(--t);height:var(--t);margin:calc(var(--t)/-2) 0 0 calc(var(--t)/-2);border-radius:50%;pointer-events:none;background:var(--c);box-shadow:0 0 8px var(--c),0 0 16px var(--c)}
+.payette.e{border-radius:0;background:none;box-shadow:none;width:calc(var(--t)*2.2);height:calc(var(--t)*2.2);color:var(--c);filter:drop-shadow(0 0 4px var(--c))}
+.payette.e:before{content:"✦";display:block;font:calc(var(--t)*2.2)/1 sans-serif}
 .prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:71;pointer-events:none;background:rgba(255,255,255,.75);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 @keyframes pgin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .page.on .ph-head .ghost-word{animation:drift 2.4s cubic-bezier(.2,.8,.2,1) both}
@@ -1436,6 +1447,39 @@ window.addEventListener("hashchange",()=>go(pageDeLUrl()));
         tm=setTimeout(()=>{d.getAnimations().forEach(x=>x.cancel());
           marche(d,dx,0,calme?1:Math.abs(dx)*3.2).onfinish=()=>{
             mal.animate([{opacity:1},{opacity:0,transform:"translateY(30%)"}],{duration:calme?1:350,fill:"forwards"}).onfinish=()=>{removeEventListener("scroll",annule);if(mo)mo.disconnect();fin()}}},calme?0:Math.max(800,10000-(performance.now()-t0)))}}},calme?0:600)});
+})();
+
+
+/* ---- easter egg : Vincent (mention honorable) se transforme en fée et s'envole ---- */
+(function(){const SEUIL=15;let vole=false;
+  const CORPS='<svg viewBox="0 0 120 170" aria-hidden="true">'
+   +'<g opacity=".85"><ellipse class="ail g" cx="34" cy="86" rx="30" ry="20" fill="#ffc2e6" stroke="#ff7ac4" stroke-width="1.5" transform="rotate(-25 34 86)"/><ellipse class="ail g" cx="38" cy="110" rx="20" ry="12" fill="#ffd9ef" stroke="#ff7ac4" stroke-width="1.2" transform="rotate(20 38 110)"/>'
+   +'<ellipse class="ail d" cx="86" cy="86" rx="30" ry="20" fill="#ffc2e6" stroke="#ff7ac4" stroke-width="1.5" transform="rotate(25 86 86)"/><ellipse class="ail d" cx="82" cy="110" rx="20" ry="12" fill="#ffd9ef" stroke="#ff7ac4" stroke-width="1.2" transform="rotate(-20 82 110)"/></g>'
+   +'<path d="M60 76c-6 0-9 6-10 14l-14 46h48L70 90c-1-8-4-14-10-14z" fill="#ff5fb4"/><path d="M38 132q22 10 44 0l2 6q-24 11-48 0z" fill="#ffd1ec"/>'
+   +'<path d="M54 84l-16 22M66 84l12 10" stroke="#ffcfa8" stroke-width="5" stroke-linecap="round"/>'
+   +'<path d="M54 138l-3 22M66 138l3 22" stroke="#ffcfa8" stroke-width="4.5" stroke-linecap="round"/><path d="M47 160h7M69 160h7" stroke="#ff5fb4" stroke-width="5" stroke-linecap="round"/>'
+   +'<g class="bag"><path d="M78 94l22-30" stroke="#f6d98a" stroke-width="3" stroke-linecap="round"/><path d="M101 52l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffe27a" stroke="#ffb3df" stroke-width="1"/></g>'
+   +'</svg>';
+  const coul=["#ff7ac4","#ffd1ec","#ffe27a","#ffffff","#e04a9c"];
+  function payette(x,y,f){const p=document.createElement("i"),t=3+Math.random()*(f?6:4),c=coul[Math.floor(Math.random()*coul.length)];
+    p.className="payette"+(Math.random()<.3?" e":"");p.style.cssText=`left:${x}px;top:${y}px;--t:${t}px;--c:${c}`;document.body.appendChild(p);
+    const dx=(Math.random()-.5)*(f?160:30),dy=(f?(Math.random()-.5)*160:20+Math.random()*50);
+    p.animate([{transform:"scale(1)",opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.2) rotate(${Math.random()*180}deg)`,opacity:0}],{duration:700+Math.random()*700,easing:"ease-out"}).onfinish=()=>p.remove()}
+  function envol(li){vole=true;const r=li.getBoundingClientRect(),W=innerWidth,H=innerHeight,x0=r.left+r.width*.3,y0=r.top+r.height/2;
+    const f=document.createElement("div");f.className="fee";f.setAttribute("aria-hidden","true");f.innerHTML=CORPS+'<img class="tete" src="img/vincent-fee.webp" alt=""><svg viewBox="0 0 120 170" aria-hidden="true"><path d="M42 20L66 -26 82 18z" fill="#ff5fb4"/><path d="M50 4l26 -6M58 -10l16 -4" stroke="#ffd1ec" stroke-width="2.5"/><ellipse cx="62" cy="19" rx="27" ry="6" fill="#e04a9c"/><circle cx="66" cy="-26" r="5" fill="#ffe27a"/><path d="M66 -26q14 8 22 -2" stroke="#ffd1ec" stroke-width="2" fill="none"/></svg>';document.body.appendChild(f);
+    for(let i=0;i<40;i++)payette(x0,y0,true);
+    /* trajet : apparaît, tourbillonne autour de l'écran, puis s'envole par le haut */
+    const P=[ [x0,y0,0,.2],[x0,y0-90,0,1.1],[W*.25,H*.3,-14,1],[W*.5,H*.18,10,1],[W*.75,H*.35,16,1],[W*.62,H*.62,-8,1],[W*.35,H*.55,-16,1],[W*.2,H*.32,8,1],[W*.5,H*.4,0,1.15],[W*.7,H*.2,14,1],[W*.9,-180,24,.9] ];
+    const G=innerWidth<640?1.15:1.7;const a=f.animate(P.map((q,i)=>({transform:`translate(${q[0]}px,${q[1]}px) rotate(${q[2]}deg) scale(${(q[3]*G).toFixed(2)})`,offset:i/(P.length-1),easing:"ease-in-out"})),{duration:calme?1:6500,fill:"forwards"});
+    let raf=0;const trace=()=>{const b=f.getBoundingClientRect();for(let i=0;i<2;i++)payette(b.left+b.width*.5+(Math.random()-.5)*30,b.top+b.height*.75,false);raf=requestAnimationFrame(trace)};
+    if(!calme)raf=requestAnimationFrame(trace);
+    a.onfinish=()=>{cancelAnimationFrame(raf);f.remove();vole=false}}
+  document.addEventListener("click",e=>{const li=e.target.closest('.aw[data-who="vincent"]');if(!li||vole)return;
+    const now=performance.now();li._k=(li._t&&now-li._t<1500?li._k||0:0)+1;li._t=now;const k=li._k,kk=Math.min(k,SEUIL),sg=k%2?1:-1;
+    if(li._a)li._a.cancel();
+    li._a=li.animate([{transform:"none"},{transform:`translateY(${-2-kk*.6}px) rotate(${sg*(.6+kk*.15)}deg) scale(${1+kk*.004})`,offset:.3},{transform:"none"}],{duration:420,easing:"ease-out"});
+    const b=li.getBoundingClientRect();for(let i=0;i<Math.min(2+k,8);i++)payette(b.left+b.width*.15,b.top+b.height/2,false);
+    if(k<SEUIL)return;li._k=0;track("easter-vincent");new Image().src="img/vincent-fee.webp";envol(li)});
 })();
 
 /* ---- langue ---- */
