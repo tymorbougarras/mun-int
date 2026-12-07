@@ -178,9 +178,8 @@ def team():
     def carte(m):
         fr, en, pre, nom, ph, co = m
         c = f'<p class="co">{{{{{co}}}}}</p>' if co else ""
-        return (f'<article class="mb"><div class="bdg"><div class="bdg-h"><img src="img/logo-club.webp" alt="" width="469" height="401" loading="lazy"><span>MUN’INT</span></div>'
-                f'<div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"></div>'
-                f'<div class="mb-t"><h4 class="role">{{{{{fr}||{en}}}}}</h4><p class="nm">{pre} {nom}</p>{c}</div></div></article>\n')
+        return (f'<article class="mb"><div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"></div>'
+                f'<div class="mb-t"><h4 class="role">{{{{{fr}||{en}}}}}</h4><p class="nm">{pre} {nom}</p>{c}</div></article>\n')
     return '<div class="team">' + "".join(carte(m) for m in BUREAU) + '<i class="brk"></i></div>'
 
 
