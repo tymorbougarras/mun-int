@@ -1,5 +1,5 @@
 import os, re, json
-from pays import PAYS
+from pays import PAYS, STATUT
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ICI, "..", "site")
@@ -204,7 +204,10 @@ def pays_json():
     def deux(s):
         fr, _, en = s.partition("||")
         return [fr, en or fr]
-    data = [{"c": c, "n": deux(n), "d": deux(d), "t": deux(t), "x": deux(x)} for c, n, d, t, x in PAYS]
+    def statut(nom):
+        k, per, txt = STATUT.get(nom.split("||")[0], ("v", "", "Existe toujours||Still exists"))
+        return {"k": k, "p": deux(per) if per else ["", ""], "s": deux(txt)}
+    data = [{"c": c, "n": deux(n), "d": deux(d), "t": deux(t), "x": deux(x), **statut(n)} for c, n, d, t, x in PAYS]
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 

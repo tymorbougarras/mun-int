@@ -217,3 +217,23 @@ PAYS = [
     ("sealand", "Principauté de Sealand||Principality of Sealand", "1967 – 1978", "Le pays sur une plateforme||The country on a platform",
      "Un ancien major britannique s'installe sur un fort militaire abandonné en mer du Nord et déclare son indépendance. En 1978, un homme d'affaires tente un coup d'État ; la famille reprend la plateforme… par hélicoptère.||A former British major moved onto an abandoned sea fort in the North Sea and declared independence. In 1978, a businessman attempted a coup; the family retook the platform… by helicopter."),
 ]
+
+# Statut affiché dans la fiche, à côté de la date. Par défaut : « Existe toujours ».
+# h = pays historique qui n'existe plus ; a = autre cas (territoire, nation, union, micronation…)
+STATUT = {
+    "URSS": ("h", "1922 – 1991", "Dissoute en 15 pays||Split into 15 countries"),
+    "RDA": ("h", "1949 – 1990", "Réunifiée avec la RFA||Reunified with West Germany"),
+    "RFA": ("h", "1949 – 1990", "Devenue l'Allemagne réunifiée||Became reunified Germany"),
+    "Yougoslavie": ("h", "1918 – 1992", "Éclatée en 7 pays||Broke up into 7 countries"),
+    "Tchécoslovaquie": ("h", "1918 – 1992", "Séparée en Tchéquie et Slovaquie||Split into Czechia and Slovakia"),
+    "Empire ottoman": ("h", "1299 – 1922", "Remplacé par la Turquie||Succeeded by Turkey"),
+    "Viêt Nam du Sud": ("h", "1955 – 1975", "Réunifié avec le Nord||Reunified with the North"),
+    "République du Texas": ("h", "1836 – 1845", "Devenue un État américain||Became a US state"),
+    "République arabe unie": ("h", "1958 – 1971", "Redevenue l'Égypte||Became Egypt again"),
+    "Sultanat de Zanzibar": ("h", "1856 – 1964", "Aujourd'hui en Tanzanie||Now part of Tanzania"),
+    "Principauté de Sealand": ("a", "Depuis 1967||Since 1967", "Micronation non reconnue||Unrecognised micronation"),
+    "Écosse": ("a", "", "Nation du Royaume-Uni||A nation of the United Kingdom"),
+    "Groenland": ("a", "", "Territoire autonome du Danemark||Autonomous territory of Denmark"),
+    "Union européenne": ("a", "Depuis 1993||Since 1993", "Union de 27 pays||A union of 27 countries"),
+    "Iran (Perse)": ("a", "", "Existe toujours, sous le nom d'Iran||Still exists, as Iran"),
+}
