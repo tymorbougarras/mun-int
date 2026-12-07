@@ -44,7 +44,5 @@
 - GoatCounter (il faut créer le compte). Les boutons ont déjà leur `data-track`. Quand il sera installé, mettre à jour les mentions légales (elles disent aujourd'hui « aucun outil de mesure d'audience »).
 - Référencement : sitemap, robots, image de partage 1200x630, schema.org, Search Console.
 
-- Accueil (maquette) : le logo n'est plus au-dessus du titre ; il est suspendu en grand au centre des pancartes, entre les 2 dernières affiches (légèrement assombries, nettes au survol). À gauche : titre, phrase, boutons seuls. Sur tablette et téléphone, les affiches sont masquées, le logo suspendu est en haut au centre et tout est centré.
-
 ## À vérifier avant la mise en ligne
 - Page bureau plus lourde et qui semble buguer depuis la refonte (plaques, carte en points, filtre photo). Faire un check complet des bugs avant de déployer.
