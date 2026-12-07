@@ -1400,6 +1400,12 @@ window.addEventListener("hashchange",()=>go(pageDeLUrl()));
 
 /* ---- easter egg : Lou se transforme (éclairs) ; rien n'est gardé : on revient à la normale en quittant le site ---- */
 (function(){const SEUIL=15,NS="http://www.w3.org/2000/svg";let fait=false;
+  /* Lou redevient normale après 10 secondes, ou dès qu'on quitte la page du bureau */
+  let retour=0;
+  function normale(){clearTimeout(retour);if(!fait)return;fait=false;
+    $$('.mb[data-ph="lou"] .mb-st img').forEach(i=>{i.src="img/bureau-lou.webp";if(!calme)i.animate([{opacity:0,filter:"brightness(2.2)"},{opacity:1,filter:"none"}],{duration:700,easing:"ease-out"})})}
+  const pb=document.getElementById("p-bureau");
+  if(pb&&"MutationObserver" in window)new MutationObserver(()=>{if(!pb.classList.contains("on"))normale()}).observe(pb,{attributes:true,attributeFilter:["class"]});
   function zigzag(x,y,y2,amp){const p=[ [x,y] ];let cx=x,cy=y;while(cy<y2){cy+=20+Math.random()*45;cx+=(Math.random()-.5)*amp;p.push([cx,Math.min(cy,y2)])}return p}
   const pts=a=>a.map(q=>q[0].toFixed(0)+","+q[1].toFixed(0)).join(" ");
   function eclair(cible,fin){const r=cible.getBoundingClientRect(),W=innerWidth,H=innerHeight,el=document.createElement("div");el.className="eclair";el.setAttribute("aria-hidden","true");
@@ -1422,7 +1428,7 @@ window.addEventListener("hashchange",()=>go(pageDeLUrl()));
     if(st._a)st._a.cancel();
     st._a=st.animate([{transform:"none"},{transform:`translateY(${-4-kk*1.4}px) rotate(${sg*(2+kk*.5)}deg) scale(${1+kk*.008})`,offset:.3},{transform:`rotate(${-sg*(1+kk*.2)}deg)`,offset:.65},{transform:"none"}],{duration:460,easing:"ease-out"});
     if(k<SEUIL)return;fait=true;track("easter-lou");
-    const change=()=>$$('.mb[data-ph="lou"] .mb-st img').forEach(i=>{i.loading="eager";i.src="img/bureau-lou-2.webp"});
+    const change=()=>{$$('.mb[data-ph="lou"] .mb-st img').forEach(i=>{i.loading="eager";i.src="img/bureau-lou-2.webp"});clearTimeout(retour);retour=setTimeout(normale,10000)};
     if(calme){change();return}
     new Image().src="img/bureau-lou-2.webp";eclair(st,change)});
 })();
