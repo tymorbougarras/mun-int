@@ -569,7 +569,7 @@ body.home .foot{display:none}
 .wipe:after{content:"";position:absolute;inset:0;background:url(img/logo-club.webp) center/min(28vw,200px) auto no-repeat;opacity:0;filter:drop-shadow(0 0 24px rgba(255,255,255,.45))}
 .wipe .wf{position:absolute;left:50%;top:50%;width:min(22vw,120px);aspect-ratio:4/3;margin:calc(min(22vw,120px)*-.375) 0 0 calc(min(22vw,120px)*-.5);border-radius:10px;background:center/cover no-repeat;opacity:0;display:none;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 18px rgba(255,255,255,.55),0 0 46px var(--nf,rgba(255,255,255,.4))}
 .wipe.lg-fr .wf,.wipe.lg-en .wf{display:block}
-.wipe.lg-fr:after,.wipe.lg-en:after{display:none}
+.wipe.lg-fr:after,.wipe.lg-en:after{visibility:hidden}
 .wipe.lg-fr .wf{background-image:url(img/drapeaux/fr.svg);--nf:rgba(80,120,255,.7)}
 .wipe.lg-en .wf{background-image:url(img/drapeaux/gb.svg);--nf:rgba(255,70,90,.65)}
 .wipe.lg-fr .wl{background:linear-gradient(90deg,#071a5c,#1c3c9c)}
@@ -1282,7 +1282,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-track]");i
 const pages=$$("main.page").map(m=>m.id.slice(2));
 const alias={"mun-classique":["mun","classique"],"mun-proces":["mun","proces"],"mun-crise":["mun","crise"]};
 let cur="";
-const calme=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,wipe=$(".wipe");
+const calme=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,wipe=$(".wipe");let lgT=0;
 let enCours=0,simVisee="";
 /* ---- pancartes de l'accueil : rotation et lien vers la simulation ---- */
 (function(){const fan=$(".fan");if(!fan)return;const cartes=[...fan.querySelectorAll("a[data-pos]")];
@@ -1298,7 +1298,7 @@ function go(h,anim){
   let tab=null; if(alias[h]){tab=alias[h][1];h=alias[h][0]}
   if(pages.indexOf(h)<0)h="accueil";
   if(anim&&cur&&h!==cur&&!calme){
-    clearTimeout(enCours);wipe.classList.remove("run");void wipe.offsetWidth;wipe.classList.add("run");closeMenu();
+    clearTimeout(enCours);wipe.classList.remove("run","lg-fr","lg-en");void wipe.offsetWidth;wipe.classList.add("run");closeMenu();
     enCours=setTimeout(()=>go(tab?Object.keys(alias).find(k=>alias[k][0]===h&&alias[k][1]===tab):h,false),500);return}
   document.body.classList.toggle("home",h==="accueil");
   if(h!==cur){$$("main.page").forEach(m=>m.classList.toggle("on",m.id==="p-"+h));window.scrollTo(0,0);cur=h;reveal($("#p-"+h))}
@@ -1317,13 +1317,12 @@ window.addEventListener("hashchange",()=>go((location.hash||"#accueil").slice(1)
 /* ---- langue ---- */
 function setLang(l){document.body.classList.remove("lang-fr","lang-en");document.body.classList.add("lang-"+l);document.documentElement.lang=l;
   $("#b-fr").classList.toggle("on",l==="fr");$("#b-en").classList.toggle("on",l==="en");try{localStorage.setItem("munint-lang",l)}catch(e){}}
-let lgT=0;
 function changeLang(l){
   if(document.body.classList.contains("lang-"+l))return;
   if(calme){setLang(l);return}
   clearTimeout(enCours);clearTimeout(lgT);closeMenu();
   wipe.classList.remove("run","lg-fr","lg-en");void wipe.offsetWidth;wipe.classList.add("run","lg-"+l);
-  lgT=setTimeout(()=>{setLang(l);lgT=setTimeout(()=>wipe.classList.remove("lg-fr","lg-en"),650)},480)}
+  lgT=setTimeout(()=>setLang(l),480)}
 $("#b-fr").onclick=()=>{changeLang("fr");track("langue-fr")};$("#b-en").onclick=()=>{changeLang("en");track("langue-en")};
 try{const s=localStorage.getItem("munint-lang");if(s)setLang(s)}catch(e){}
 
