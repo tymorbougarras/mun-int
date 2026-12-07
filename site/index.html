@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
 /* Direction artistique : celle des study guides MUN'int.
-   Papier crème, titres Playfair Display gras droits (jamais d'italique), Inter pour le texte, Anton pour les cris.
+   Papier crème, titres en Inter gras, Inter pour le texte, Anton pour les cris.
    Bordeaux + violet, filet bicolore en haut, cadres d'affiches suspendus, polaroïds, cercles numérotés.
    La nuit (prune) pour l'ouverture et le pied de page. Des mots géants qui débordent du cadre. */
 @font-face{font-family:"Anton";src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -19,15 +19,12 @@
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{
   --night:#150a1c;--plum:#22102b;--plum2:#2d1638;
   --bx:#7a0a0a;--bx2:#a01818;--vi:#55187a;--vi2:#7a35a6;--lil:#e8d6ae;
   --paper:#efe2c7;--card:#f8f1e2;--ink:#24130f;--muted:#5e4b41;--pline:rgba(70,40,25,.2);
   --text:#f8f1f7;--soft:#d8ccbb;--line:rgba(248,241,247,.15);
-  --A:"Anton",Impact,"Arial Narrow",sans-serif;--S:"Playfair Display",Georgia,serif;--I:"Inter",system-ui,-apple-system,sans-serif;
+  --A:"Anton",Impact,"Arial Narrow",sans-serif;--S:"Inter",system-ui,-apple-system,sans-serif;--I:"Inter",system-ui,-apple-system,sans-serif;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --navh:76px;
   color-scheme:dark;
@@ -49,7 +46,7 @@ h1,h2,h3{text-wrap:balance}
 .S{font-family:var(--S);font-weight:800;letter-spacing:-.01em}
 .I{font-family:var(--I);font-weight:800;letter-spacing:-.02em}
 
-.t{display:flex;align-items:center;gap:24px;font:800 clamp(30px,3.4vw,46px)/1.1 var(--S);color:var(--ink);letter-spacing:-.01em}
+.t{display:flex;align-items:center;gap:24px;font:800 clamp(30px,3.4vw,46px)/1.1 var(--S);color:var(--ink);letter-spacing:-.025em}
 .t:after,.sub-t:after{content:"";flex:1;min-width:30px;height:1.5px;background:rgba(36,19,15,.22);transform:translateY(3px)}
 
 .lead{font-size:clamp(17px,1.5vw,20px);max-width:62ch;margin-top:22px;color:var(--muted)}
@@ -220,7 +217,7 @@ body.home .foot{display:none}
 .tp:nth-of-type(2) .tp-head .A{color:var(--vi)}
 .tp:nth-of-type(3) .tp-head .A{color:var(--ink)}
 .tp-head p{font:700 clamp(19px,1.8vw,24px)/1.35 var(--S);color:var(--ink);max-width:36ch;padding-bottom:8px}
-.sub-t{display:flex;align-items:center;gap:18px;font:800 clamp(22px,2.2vw,28px)/1.2 var(--S);color:var(--ink);margin-top:60px}
+.sub-t{display:flex;align-items:center;gap:18px;letter-spacing:-.02em;font:800 clamp(22px,2.2vw,28px)/1.2 var(--S);color:var(--ink);margin-top:60px}
 .roles{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px;margin-top:26px}
 .roles>div{border-radius:18px;background:var(--card);border-top:5px solid var(--bx);padding:22px 22px 24px;box-shadow:0 14px 24px -20px rgba(0,0,0,.5)}
 .roles>div:nth-child(even){border-color:var(--vi)}
@@ -291,19 +288,28 @@ body.home .foot{display:none}
 .lb-hint{text-align:center;color:rgba(255,255,255,.6);font-size:13px;padding:8px 14px max(12px,env(safe-area-inset-bottom))}
 
 /* ---------- bureau ---------- */
-.team{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 26px;margin-top:40px}
-.mb{position:relative;flex:0 1 calc((100% - 78px)/4);min-width:0;background:rgba(255,255,255,.55);border:1.5px solid rgba(36,16,24,.12);border-radius:20px;padding:12px 12px 20px;box-shadow:0 18px 40px -28px rgba(36,16,24,.5)}
+.team{display:flex;flex-wrap:wrap;justify-content:center;gap:86px 30px;margin-top:84px}
+.mb{position:relative;flex:0 1 calc((100% - 90px)/4);min-width:0}
 .team>.mb:nth-child(3){order:1}.team>.mb:nth-child(1){order:2}.team>.mb:nth-child(2){order:3}.team>.brk{order:4;flex-basis:100%;height:0}.team>.mb:nth-child(n+4){order:5}
-.mb-st{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:url(img/fond-bureau.svg) center/cover no-repeat,radial-gradient(70% 50% at 50% 45%,rgba(232,214,174,.30),transparent 70%),radial-gradient(130% 60% at 50% 115%,rgba(20,4,12,.7),transparent 62%),linear-gradient(170deg,#8e1414 0%,var(--bx) 38%,#4a0a2a 72%,var(--vi) 100%);box-shadow:inset 0 0 0 1px rgba(232,214,174,.45),inset 0 0 0 5px rgba(20,4,12,.25)}
+.bdg{position:relative;background:#fffaf0;border-radius:22px;padding-bottom:22px;box-shadow:0 30px 44px -28px rgba(36,16,24,.65),0 0 0 1px rgba(36,16,24,.07);transform-origin:50% -60px;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.mb:hover .bdg{transform:rotate(-1.8deg)}
+.mb:nth-child(even):hover .bdg{transform:rotate(1.8deg)}
+.bdg:before{content:"";position:absolute;left:50%;bottom:100%;width:20px;height:66px;margin-left:-10px;background:linear-gradient(90deg,var(--bx) 0 50%,var(--vi) 50% 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.bdg:after{content:"";position:absolute;left:50%;top:-12px;width:34px;height:24px;margin-left:-17px;border-radius:7px;background:linear-gradient(180deg,#f3ede2,#b8ac98);box-shadow:0 3px 6px rgba(0,0,0,.3),inset 0 1px 0 #fff;z-index:2}
+.bdg-h{display:flex;align-items:center;justify-content:center;gap:10px;height:62px;padding-top:12px;border-radius:22px 22px 0 0;background:linear-gradient(100deg,var(--bx),#4a0a2a 55%,var(--vi));position:relative}
+.bdg-h:before{content:"";position:absolute;left:50%;top:10px;width:44px;height:7px;margin-left:-22px;border-radius:4px;background:rgba(255,250,240,.9);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.bdg-h img{width:30px;height:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.bdg-h span{font:400 19px/1 var(--A);color:var(--lil);letter-spacing:.02em}
+.mb-st{position:relative;aspect-ratio:4/5;margin:14px 14px 0;border-radius:14px;overflow:hidden;background:url(img/fond-bureau.svg) center/cover no-repeat,radial-gradient(70% 50% at 50% 45%,rgba(232,214,174,.30),transparent 70%),radial-gradient(130% 60% at 50% 115%,rgba(20,4,12,.7),transparent 62%),linear-gradient(170deg,#8e1414 0%,var(--bx) 38%,#4a0a2a 72%,var(--vi) 100%)}
 .mb:nth-child(even) .mb-st{background:url(img/fond-bureau.svg) center/cover no-repeat,radial-gradient(70% 50% at 50% 45%,rgba(232,214,174,.26),transparent 70%),radial-gradient(130% 60% at 50% 115%,rgba(20,4,12,.7),transparent 62%),linear-gradient(190deg,#6a2590 0%,var(--vi) 38%,#3a0d3e 72%,var(--bx) 100%)}
 .mb-st:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.5;pointer-events:none;mix-blend-mode:overlay}
 .mb-st img{position:absolute;left:0;bottom:0;width:100%;height:auto;z-index:1;transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
 .mb:hover .mb-st img{transform:scale(1.04)}
-.mb-t{padding:18px 8px 0;text-align:center}
-.mb .role{font:800 clamp(19px,1.7vw,23px)/1.15 var(--S);color:var(--bx);overflow-wrap:break-word;hyphens:auto}
+.mb-t{padding:18px 14px 0;text-align:center}
+.mb .role{font:400 clamp(22px,1.9vw,28px)/1.02 var(--A);text-transform:uppercase;color:var(--bx);letter-spacing:.01em;overflow-wrap:break-word}
 .mb:nth-child(even) .role{color:var(--vi)}
-.mb .nm{margin-top:10px;font:600 16px/1.3 var(--I);color:var(--ink)}
-.mb .co{display:inline-block;margin-top:10px;padding:4px 11px;border-radius:999px;background:rgba(232,214,174,.55);font:600 13px/1.3 var(--I);color:var(--ink)}
+.mb .nm{margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(36,16,24,.18);font:700 16px/1.3 var(--I);color:var(--ink)}
+.mb .co{display:inline-block;margin-top:9px;padding:4px 11px;border-radius:8px;background:rgba(232,214,174,.6);font:600 13px/1.3 var(--I);color:var(--ink)}
 
 /* ---------- rejoindre / contact ---------- */
 
@@ -374,7 +380,6 @@ body.home .foot{display:none}
   .steps>div:after{display:none}
   .lex,.cards,.roles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sim{grid-template-columns:minmax(0,220px) minmax(0,1fr);column-gap:28px}
-  .mb{flex-basis:calc((100% - 52px)/3)}
 }
 @media (max-width:640px){
   :root{--navh:66px}
@@ -410,13 +415,7 @@ body.home .foot{display:none}
   .aw .sy{width:26px;height:26px}
   .aw .dl{font-size:13.5px;gap:7px}
   .aw .fl img{width:24px;height:18px}
-  .team{gap:16px 12px}
   .team>*{order:0!important}.team>.brk{display:none}
-  .mb{flex-basis:calc((100% - 12px)/2);padding:8px 8px 16px;border-radius:16px}
-  .mb-st{border-radius:11px}
-  .mb .role{font-size:min(18px,4.5vw)}
-  .mb .nm{font-size:14px;margin-top:7px}
-  .mb .co{font-size:12px;padding:3px 9px}
   .sim .fmt{font-size:13px}
   .sim h3{font-size:21px}
   .sim .d{font-size:15px}
@@ -677,6 +676,23 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 @media (max-width:400px){
   .aw{grid-template-columns:26px minmax(0,1fr) auto}
   .aw .who em{white-space:normal}
+}
+@media (max-width:1120px){.mb{flex-basis:calc((100% - 60px)/3)}}
+@media (max-width:640px){
+  .team{gap:62px 12px;margin-top:66px}
+  .mb{flex-basis:calc((100% - 12px)/2)}
+  .bdg{border-radius:16px;padding-bottom:16px;transform-origin:50% -44px}
+  .bdg:before{height:50px;width:16px;margin-left:-8px}
+  .bdg:after{width:28px;height:20px;margin-left:-14px;top:-10px}
+  .bdg-h{height:46px;padding-top:10px;border-radius:16px 16px 0 0;gap:7px}
+  .bdg-h:before{width:34px;height:6px;margin-left:-17px;top:8px}
+  .bdg-h img{width:22px}
+  .bdg-h span{font-size:15px}
+  .mb-st{margin:9px 9px 0;border-radius:11px}
+  .mb-t{padding:13px 8px 0}
+  .mb .role{font-size:min(19px,5vw)}
+  .mb .nm{font-size:13.5px;margin-top:8px;padding-top:8px}
+  .mb .co{font-size:12px;padding:3px 8px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.wipe,.prog{display:none}}
 </style>
@@ -1110,13 +1126,13 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 <section class="ph-head"><div class="ghost-word" aria-hidden="true"><span class="fr">Bureau</span><span class="en">Board</span></div><div class="wrap">
   <h1 class="mix rise d1"><span class="A"><span class="fr">Le</span><span class="en">The</span></span> <span class="S"><span class="fr">bureau</span><span class="en">board</span></span></h1>
 </div></section>
-<section class="paper band"><div class="wrap"><div class="team"><article class="mb"><div class="mb-st"><img src="img/bureau-tymor.webp" width="640" height="800" alt="Tymor Bougarras" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Président</span><span class="en">President</span></h4><p class="nm">Tymor Bougarras</p><p class="co"><span class="fr">Co-fondateur</span><span class="en">Co-founder</span></p></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-mathieu.webp" width="640" height="800" alt="Mathieu Viala" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Vice-président</span><span class="en">Vice-President</span></h4><p class="nm">Mathieu Viala</p></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-lou.webp" width="640" height="800" alt="Lou Dixneuf" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Vice-présidente</span><span class="en">Vice-President</span></h4><p class="nm">Lou Dixneuf</p><p class="co"><span class="fr">Co-fondatrice</span><span class="en">Co-founder</span></p></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-violette.webp" width="640" height="800" alt="Violette Milian" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Trésorière</span><span class="en">Treasurer</span></h4><p class="nm">Violette Milian</p></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-timothee.webp" width="640" height="800" alt="Timothée Truong" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Secrétaire générale</span><span class="en">Secretary General</span></h4><p class="nm">Timothée Truong</p></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-emrick.webp" width="640" height="800" alt="Emrick Rakotomahefason" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Responsable communication</span><span class="en">Head of Communications</span></h4><p class="nm">Emrick Rakotomahefason</p></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-marwa.webp" width="640" height="800" alt="Marwa Ouaboun" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Responsable événementiel</span><span class="en">Head of Events</span></h4><p class="nm">Marwa Ouaboun</p></div></article>
+<section class="paper band"><div class="wrap"><div class="team"><article class="mb"><div class="bdg"><div class="bdg-h"><img src="img/logo-club.webp" alt="" width="469" height="401" loading="lazy"><span>MUN’INT</span></div><div class="mb-st"><img src="img/bureau-tymor.webp" width="640" height="800" alt="Tymor Bougarras" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Président</span><span class="en">President</span></h4><p class="nm">Tymor Bougarras</p><p class="co"><span class="fr">Co-fondateur</span><span class="en">Co-founder</span></p></div></div></article>
+<article class="mb"><div class="bdg"><div class="bdg-h"><img src="img/logo-club.webp" alt="" width="469" height="401" loading="lazy"><span>MUN’INT</span></div><div class="mb-st"><img src="img/bureau-mathieu.webp" width="640" height="800" alt="Mathieu Viala" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Vice-président</span><span class="en">Vice-President</span></h4><p class="nm">Mathieu Viala</p></div></div></article>
+<article class="mb"><div class="bdg"><div class="bdg-h"><img src="img/logo-club.webp" alt="" width="469" height="401" loading="lazy"><span>MUN’INT</span></div><div class="mb-st"><img src="img/bureau-lou.webp" width="640" height="800" alt="Lou Dixneuf" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Vice-présidente</span><span class="en">Vice-President</span></h4><p class="nm">Lou Dixneuf</p><p class="co"><span class="fr">Co-fondatrice</span><span class="en">Co-founder</span></p></div></div></article>
+<article class="mb"><div class="bdg"><div class="bdg-h"><img src="img/logo-club.webp" alt="" width="469" height="401" loading="lazy"><span>MUN’INT</span></div><div class="mb-st"><img src="img/bureau-violette.webp" width="640" height="800" alt="Violette Milian" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Trésorière</span><span class="en">Treasurer</span></h4><p class="nm">Violette Milian</p></div></div></article>
+<article class="mb"><div class="bdg"><div class="bdg-h"><img src="img/logo-club.webp" alt="" width="469" height="401" loading="lazy"><span>MUN’INT</span></div><div class="mb-st"><img src="img/bureau-timothee.webp" width="640" height="800" alt="Timothée Truong" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Secrétaire générale</span><span class="en">Secretary General</span></h4><p class="nm">Timothée Truong</p></div></div></article>
+<article class="mb"><div class="bdg"><div class="bdg-h"><img src="img/logo-club.webp" alt="" width="469" height="401" loading="lazy"><span>MUN’INT</span></div><div class="mb-st"><img src="img/bureau-emrick.webp" width="640" height="800" alt="Emrick Rakotomahefason" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Responsable communication</span><span class="en">Head of Communications</span></h4><p class="nm">Emrick Rakotomahefason</p></div></div></article>
+<article class="mb"><div class="bdg"><div class="bdg-h"><img src="img/logo-club.webp" alt="" width="469" height="401" loading="lazy"><span>MUN’INT</span></div><div class="mb-st"><img src="img/bureau-marwa.webp" width="640" height="800" alt="Marwa Ouaboun" loading="lazy"></div><div class="mb-t"><h4 class="role"><span class="fr">Responsable événementiel</span><span class="en">Head of Events</span></h4><p class="nm">Marwa Ouaboun</p></div></div></article>
 <i class="brk"></i></div></div></section>
 </main>
 
@@ -1154,7 +1170,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
     <li><span class="fr">Les textes, affiches, study guides et le logo appartiennent à MUN’int. Toute reproduction demande notre accord.</span><span class="en">Texts, posters, study guides and the logo belong to MUN’int. Any reproduction requires our consent.</span></li>
     <li><span class="fr">Les logos de Télécom SudParis et d’IMT Business School appartiennent à leurs écoles.</span><span class="en">The Télécom SudParis and IMT Business School logos belong to their schools.</span></li>
     <li><span class="fr">Les photographies historiques des study guides restent la propriété de leurs auteurs et sont utilisées dans un but pédagogique. Pour toute demande de retrait, écrivez au club.</span><span class="en">Historical photographs in the study guides remain the property of their authors and are used for educational purposes. To request removal, write to the club.</span></li>
-    <li><span class="fr">Drapeaux : flag-icons, licence MIT. Polices : Anton, Inter et Playfair Display, licence SIL Open Font License.</span><span class="en">Flags: flag-icons, MIT licence. Fonts: Anton, Inter and Playfair Display, SIL Open Font License.</span></li>
+    <li><span class="fr">Drapeaux : flag-icons, licence MIT. Polices : Anton et Inter, licence SIL Open Font License.</span><span class="en">Flags: flag-icons, MIT licence. Fonts: Anton and Inter, SIL Open Font License.</span></li>
   </ul>
 </div></section>
 </main>

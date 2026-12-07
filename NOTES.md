@@ -16,6 +16,7 @@
 
 ## Décisions
 - Style : DA des study guides (papier crème, bordeaux, violet). Plus de mauve clair : la couleur d'accent est champagne (`--lil: #e8d6ae`).
+- Polices : Anton (grands titres) et Inter (tout le reste). Plus de Playfair nulle part (Tymor ne l'aime pas).
 - Une seule police par phrase. Pas de petits textes au-dessus des titres, pas de petites capitales espacées, pas de phrases de remplissage, pas de statistiques.
 - On écrit « study guide », même en français.
 - Accueil en un seul écran, logo « autocollant » des study guides en grand, bandeau de drapeaux encadrés.
@@ -25,7 +26,7 @@
 - Le club n'a encore fait aucun vrai MUN de crise : G20 et Cuba sont des MUN classiques sur un sujet de crise. Ne pas dire que les directives passent par Discord.
 - Pas de page Activités, pas de page Study guides (on y accède par Simulations et par la page MUN).
 - Aucun lien avec le CINUP.
-- Bureau : photos du trombinoscope, accord des 7 membres pour leur photo. Premier rang : Lou, Tymor (au milieu), Mathieu ; sur téléphone : Tymor et Mathieu, puis Lou et Violette ; les autres en dessous. Le rôle est mis en avant, pas de nom d'école.
+- Bureau : photos du trombinoscope, accord des 7 membres pour leur photo. Premier rang : Lou, Tymor (au milieu), Mathieu ; sur téléphone : Tymor et Mathieu, puis Lou et Violette ; les autres en dessous. Le rôle est mis en avant, pas de nom d'école. Présentation en badges d'accréditation suspendus à un cordon bordeaux/violet.
 - Pas de planning minuté ni de durée de séance, jamais de nombre de personnes par rôle.
 - Menu : « Prochaine simulation » en dernier, séparé par un trait (ordinateur, téléphone, pied de page).
 - Boutons WhatsApp / Instagram doux : fond léger et cadre coloré, pas d'aplat vif. Logos de contact sans cercle.
