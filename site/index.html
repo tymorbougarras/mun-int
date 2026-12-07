@@ -581,6 +581,8 @@ body.home .foot{display:none}
 @keyframes wr{0%{transform:translateX(101%)}44%,60%{transform:none}100%{transform:translateX(101%)}}
 @keyframes neon{0%,36%{opacity:0;transform:scaleY(0)}46%{opacity:1;transform:scaleY(1)}58%{opacity:1;transform:scaleY(1)}68%,100%{opacity:0;transform:scaleY(1)}}
 @keyframes wlogo{0%,40%{opacity:0;transform:scale(.9)}50%,56%{opacity:1;transform:none}66%,100%{opacity:0}}
+.bonbon{position:fixed;top:-60px;z-index:88;pointer-events:none;width:var(--s);height:calc(var(--s)*.5);will-change:transform}
+.bonbon svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
 .prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:71;pointer-events:none;background:rgba(255,255,255,.75);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 @keyframes pgin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .page.on .ph-head .ghost-word{animation:drift 2.4s cubic-bezier(.2,.8,.2,1) both}
@@ -1204,13 +1206,13 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 <section class="ph-head bu-head"><div class="wrap">
   <h1 class="mix rise d1"><span class="A"><span class="fr">Le</span><span class="en">The</span></span> <span class="S"><span class="fr">bureau</span><span class="en">board</span></span></h1>
 </div></section>
-<section class="paper band"><div class="wrap"><div class="mandat" data-m="2026"><div class="periode"><p><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><b><span class="fr">Bureau 2026</span><span class="en">2026 board</span></b><i aria-hidden="true"></i><span><span class="fr">Janvier – décembre 2026</span><span class="en">January – December 2026</span></span></p></div><div class="team"><article class="mb"><div class="mb-st"><img src="img/bureau-tymor.webp" width="640" height="800" alt="Tymor Bougarras" loading="lazy"></div><div class="mb-pl"><span class="co"><span class="fr">Co-fondateur</span><span class="en">Co-founder</span></span><p class="nm"><b>Tymor</b> <span>Bougarras</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Président</span><span class="en">President</span></h4></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-mathieu.webp" width="640" height="800" alt="Mathieu Viala" loading="lazy"></div><div class="mb-pl"><p class="nm"><b>Mathieu</b> <span>Viala</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Vice-président</span><span class="en">Vice-President</span></h4></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-lou.webp" width="640" height="800" alt="Lou Dixneuf" loading="lazy"></div><div class="mb-pl"><span class="co"><span class="fr">Co-fondatrice</span><span class="en">Co-founder</span></span><p class="nm"><b>Lou</b> <span>Dixneuf</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Vice-présidente</span><span class="en">Vice-President</span></h4></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-violette.webp" width="640" height="800" alt="Violette Milian" loading="lazy"></div><div class="mb-pl"><p class="nm"><b>Violette</b> <span>Milian</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Trésorière</span><span class="en">Treasurer</span></h4></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-timothee.webp" width="640" height="800" alt="Timothée Truong" loading="lazy"></div><div class="mb-pl"><p class="nm"><b>Timothée</b> <span>Truong</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Secrétaire générale</span><span class="en">Secretary General</span></h4></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-emrick.webp" width="640" height="800" alt="Emrick Rakotomahefason" loading="lazy"></div><div class="mb-pl"><p class="nm"><b>Emrick</b> <span>Rakotomahefason</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Responsable communication</span><span class="en">Head of Communications</span></h4></div></article>
-<article class="mb"><div class="mb-st"><img src="img/bureau-marwa.webp" width="640" height="800" alt="Marwa Ouaboun" loading="lazy"></div><div class="mb-pl"><p class="nm"><b>Marwa</b> <span>Ouaboun</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Responsable événementiel</span><span class="en">Head of Events</span></h4></div></article>
+<section class="paper band"><div class="wrap"><div class="mandat" data-m="2026"><div class="periode"><p><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><b><span class="fr">Bureau 2026</span><span class="en">2026 board</span></b><i aria-hidden="true"></i><span><span class="fr">Janvier – décembre 2026</span><span class="en">January – December 2026</span></span></p></div><div class="team"><article class="mb" data-ph="tymor"><div class="mb-st"><img src="img/bureau-tymor.webp" width="640" height="800" alt="Tymor Bougarras" loading="lazy"></div><div class="mb-pl"><span class="co"><span class="fr">Co-fondateur</span><span class="en">Co-founder</span></span><p class="nm"><b>Tymor</b> <span>Bougarras</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Président</span><span class="en">President</span></h4></div></article>
+<article class="mb" data-ph="mathieu"><div class="mb-st"><img src="img/bureau-mathieu.webp" width="640" height="800" alt="Mathieu Viala" loading="lazy"></div><div class="mb-pl"><p class="nm"><b>Mathieu</b> <span>Viala</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Vice-président</span><span class="en">Vice-President</span></h4></div></article>
+<article class="mb" data-ph="lou"><div class="mb-st"><img src="img/bureau-lou.webp" width="640" height="800" alt="Lou Dixneuf" loading="lazy"></div><div class="mb-pl"><span class="co"><span class="fr">Co-fondatrice</span><span class="en">Co-founder</span></span><p class="nm"><b>Lou</b> <span>Dixneuf</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Vice-présidente</span><span class="en">Vice-President</span></h4></div></article>
+<article class="mb" data-ph="violette"><div class="mb-st"><img src="img/bureau-violette.webp" width="640" height="800" alt="Violette Milian" loading="lazy"></div><div class="mb-pl"><p class="nm"><b>Violette</b> <span>Milian</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Trésorière</span><span class="en">Treasurer</span></h4></div></article>
+<article class="mb" data-ph="timothee"><div class="mb-st"><img src="img/bureau-timothee.webp" width="640" height="800" alt="Timothée Truong" loading="lazy"></div><div class="mb-pl"><p class="nm"><b>Timothée</b> <span>Truong</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Secrétaire générale</span><span class="en">Secretary General</span></h4></div></article>
+<article class="mb" data-ph="emrick"><div class="mb-st"><img src="img/bureau-emrick.webp" width="640" height="800" alt="Emrick Rakotomahefason" loading="lazy"></div><div class="mb-pl"><p class="nm"><b>Emrick</b> <span>Rakotomahefason</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Responsable communication</span><span class="en">Head of Communications</span></h4></div></article>
+<article class="mb" data-ph="marwa"><div class="mb-st"><img src="img/bureau-marwa.webp" width="640" height="800" alt="Marwa Ouaboun" loading="lazy"></div><div class="mb-pl"><p class="nm"><b>Marwa</b> <span>Ouaboun</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role"><span class="fr">Responsable événementiel</span><span class="en">Head of Events</span></h4></div></article>
 <i class="brk"></i></div></div></div></section>
 </main>
 
@@ -1349,6 +1351,22 @@ document.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.but
   e.preventDefault();go(h,true);try{history.pushState(null,"",urlDe(h))}catch(err){}});
 window.addEventListener("popstate",()=>go(pageDeLUrl(),true));
 window.addEventListener("hashchange",()=>go(pageDeLUrl()));
+
+
+/* ---- easter egg : Timothée et les bonbons (clin d'œil à une simulation) ---- */
+(function(){const SEUIL=15,coul=[ ["#a01818","#e8d6ae"],["#7a35a6","#e8d6ae"],["#e8d6ae","#a01818"],["#55187a","#f6ead0"],["#7a0a0a","#f6ead0"]];
+  function bonbon(c1,c2){return '<svg viewBox="0 0 100 50" aria-hidden="true"><path d="M30 25 4 6c-3 6-3 32 0 38z" fill="'+c1+'"/><path d="M70 25 96 6c3 6 3 32 0 38z" fill="'+c1+'"/><path d="M4 6l10 19-10 19M96 6 86 25l10 19" stroke="'+c2+'" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="50" cy="25" rx="24" ry="17" fill="'+c1+'"/><path d="M36 12c6 8 6 18 0 26M50 8c6 10 6 24 0 34M64 12c6 8 6 18 0 26" stroke="'+c2+'" stroke-width="4" fill="none"/><ellipse cx="43" cy="18" rx="8" ry="4" fill="#fff" opacity=".35"/></svg>'}
+  function pluie(){const n=innerWidth<640?45:80;
+    for(let i=0;i<n;i++){const b=document.createElement("i"),c=coul[i%coul.length],s=26+Math.random()*26,x=Math.random()*innerWidth,dur=2600+Math.random()*2200,del=Math.random()*1800,r0=Math.random()*360,dr=(Math.random()<.5?-1:1)*(240+Math.random()*480),dx=(Math.random()-.5)*160;
+      b.className="bonbon";b.style.setProperty("--s",s+"px");b.style.left=x+"px";b.innerHTML=bonbon(c[0],c[1]);document.body.appendChild(b);
+      const a=b.animate([{transform:`translate(0,0) rotate(${r0}deg)`},{transform:`translate(${dx}px,${innerHeight+120}px) rotate(${r0+dr}deg)`}],{duration:calme?1:dur,delay:calme?0:del,easing:"cubic-bezier(.35,0,.75,1)",fill:"both"});
+      a.onfinish=()=>b.remove()}}
+  document.addEventListener("click",e=>{const st=e.target.closest('.mb[data-ph="timothee"] .mb-st');if(!st)return;
+    const now=performance.now();st._k=(st._t&&now-st._t<1500?st._k||0:0)+1;st._t=now;const k=st._k,kk=Math.min(k,SEUIL),sg=k%2?1:-1;
+    if(st._a)st._a.cancel();
+    st._a=st.animate([{transform:"none"},{transform:`translateY(${-4-kk*1.4}px) rotate(${sg*(2+kk*.5)}deg) scale(${1+kk*.008})`,offset:.3},{transform:`rotate(${-sg*(1+kk*.2)}deg)`,offset:.65},{transform:"none"}],{duration:460,easing:"ease-out"});
+    if(k>=SEUIL){st._k=0;pluie();track("easter-timothee")}});
+})();
 
 /* ---- langue ---- */
 function setLang(l){document.body.classList.remove("lang-fr","lang-en");document.body.classList.add("lang-"+l);document.documentElement.lang=l;

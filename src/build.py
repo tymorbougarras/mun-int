@@ -215,7 +215,7 @@ def team():
     def carte(m):
         fr, en, pre, nom, ph, co = m
         c = f'<span class="co">{{{{{co}}}}}</span>' if co else ""
-        return (f'<article class="mb"><div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"></div>'
+        return (f'<article class="mb" data-ph="{ph}"><div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"></div>'
                 f'<div class="mb-pl">{c}<p class="nm"><b>{pre}</b> <span>{nom}</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role">{{{{{fr}||{en}}}}}</h4></div></article>\n')
     sel = ""
     if len(BUREAUX) > 1:
