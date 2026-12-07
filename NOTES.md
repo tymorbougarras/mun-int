@@ -44,5 +44,7 @@
 - GoatCounter (il faut créer le compte). Les boutons ont déjà leur `data-track`. Quand il sera installé, mettre à jour les mentions légales (elles disent aujourd'hui « aucun outil de mesure d'audience »).
 - Référencement : sitemap, robots, image de partage 1200x630, schema.org, Search Console.
 
+- Accueil (maquette) : logo et titre forment un seul bloc. Le logo est à gauche du titre MUN'INT et de la phrase, un peu plus haut que le texte ; les boutons sont en dessous. Sur téléphone, le logo est à côté de MUN'INT et la phrase passe dessous sur toute la largeur. Idée du logo en pancarte au milieu des affiches testée puis refusée : elle casse la dynamique des pancartes.
+
 ## À vérifier avant la mise en ligne
 - Page bureau plus lourde et qui semble buguer depuis la refonte (plaques, carte en points, filtre photo). Faire un check complet des bugs avant de déployer.

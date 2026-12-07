@@ -131,11 +131,11 @@ body.home .foot{display:none}
   background:radial-gradient(70% 70% at 0% 100%,rgba(122,10,10,.55),transparent 70%),radial-gradient(60% 70% at 100% 0%,rgba(85,24,122,.65),transparent 70%),var(--night)}
 .hero:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.6;pointer-events:none}
 .ghost-word{position:absolute;left:-1.5vw;bottom:42px;font:400 27vw/.8 var(--A);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none}
-.hero-in{flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding-top:calc(var(--navh) + 20px);position:relative;z-index:2}
+.hero-in{flex:1;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:40px;padding-top:calc(var(--navh) + 20px);position:relative;z-index:2}
 .seal{width:clamp(84px,8.5vw,120px);aspect-ratio:469/401;background:url(img/logo-club.webp) center/contain no-repeat;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
 .hero h1{margin-top:6px}
-.hero h1 .big{display:block;font:400 clamp(86px,12.4vw,200px)/.84 var(--A);text-transform:uppercase;letter-spacing:.005em;margin-left:-.04em}
-.hero .tag{display:block;margin-top:18px;font-size:clamp(24px,2.7vw,40px);font-weight:400}
+.hero h1 .big{display:block;font:400 clamp(70px,9.4vw,152px)/.84 var(--A);text-transform:uppercase;letter-spacing:.005em;margin-left:-.04em}
+.hero .tag{display:block;margin-top:16px;font-size:clamp(22px,2.4vw,36px);line-height:1.12;font-weight:400}
 .hero .tag .I{font-weight:500;color:var(--soft)}
 .hero .tag .A{color:var(--lil)}
 .hero .tag .S{color:#fff}
@@ -387,6 +387,9 @@ body.home .foot{display:none}
 @media (max-width:980px){
   .hero-in{grid-template-columns:1fr;gap:0;align-content:center}
   .fan{display:none}
+  .hero .medal{--w:clamp(150px,26vw,300px)}
+  .hero h1 .big{font-size:clamp(70px,13vw,150px)}
+  .hero .tag{font-size:clamp(22px,3.6vw,34px)}
   .foot .top{grid-template-columns:1fr}
 
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -407,8 +410,11 @@ body.home .foot{display:none}
   .lang button{min-width:38px;min-height:36px}
   .hero{min-height:560px}
   .hero-in{padding-top:calc(var(--navh) + 14px)}
-  .hero h1 .big{font-size:clamp(76px,25vw,120px)}
-  .hero .tag{font-size:clamp(22px,6.6vw,30px)}
+  .lockup{grid-template-columns:auto minmax(0,1fr);column-gap:12px}
+  .lockup h1{display:contents}
+  .hero .medal{--w:clamp(96px,29vw,150px);margin-left:-4px}
+  .hero h1 .big{font-size:clamp(52px,18.5vw,90px)}
+  .hero .tag{grid-column:1/-1;margin-top:20px;font-size:clamp(22px,6.6vw,30px)}
   .hero .ctas{flex-direction:column;align-items:stretch;margin-top:24px}
   .hero .ctas .btn{width:100%}
   .ghost-word{font-size:44vw;bottom:56px}
@@ -546,7 +552,9 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 
 
 /* logo de l'accueil : grand, en relief, reflet qui passe, inclinaison au survol */
-.medal{--w:clamp(180px,min(24vw,31vh),340px);position:relative;width:var(--w);aspect-ratio:469/401;margin:6px 0 clamp(14px,2.4vh,26px) -6px;perspective:900px;animation:float 9s ease-in-out infinite alternate}
+.lockup{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:clamp(18px,2.2vw,36px)}
+.lockup h1{margin:0}
+.medal{--w:clamp(170px,min(18.5vw,30vh),320px);position:relative;width:var(--w);aspect-ratio:469/401;margin-left:-6px;perspective:900px;animation:float 9s ease-in-out infinite alternate}
 .medal .glow{position:absolute;inset:-38% -55%;z-index:-1;pointer-events:none;background:radial-gradient(30% 36% at 38% 58%,#a01414,transparent),radial-gradient(32% 38% at 63% 42%,#6e22a0,transparent),radial-gradient(18% 22% at 50% 50%,rgba(232,214,174,.7),transparent);filter:blur(34px);opacity:.75;animation:breathe 11s ease-in-out infinite alternate}
 .medal .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .medal .seal{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(255,255,255,.35)) drop-shadow(0 18px 18px rgba(0,0,0,.45)) drop-shadow(0 40px 50px rgba(20,4,12,.6))}
@@ -753,9 +761,11 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
   <div class="ghost-word" aria-hidden="true">{{Débattre||Debate}}</div>
   <div class="wrap hero-in">
     <div>
+      <div class="lockup">
       <div class="medal rise" role="img" aria-label="Logo MUN'int"><span class="glow"></span><span class="tilt"><span class="seal"></span><i class="shine"></i></span></div>
       <h1 class="rise d1"><span class="big">MUN'INT</span>
         <span class="tag mix"><span class="I">{{Le club de||The}}</span> <span class="A">{{débat onusien||UN-style debate}}</span> <span class="S">{{de l'INT.||club of INT.}}</span></span></h1>
+      </div>
       <div class="ctas rise d3">
         <a class="btn wa lg" data-lien="whatsapp" data-track="hero-whatsapp">[[ICON_WA]]{{Rejoindre la communauté||Join the community}}</a>
         <a class="btn ghost lg" href="#simulations" data-track="hero-simulations">{{Nos simulations||Our simulations}} <span class="ar">→</span></a>
