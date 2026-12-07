@@ -128,24 +128,25 @@ body.home .foot{display:none}
 
 /* ---------- hero (accueil) : exactement un écran ---------- */
 .hero{height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column;overflow:hidden;position:relative;
-  background:radial-gradient(70% 70% at 0% 100%,rgba(122,10,10,.55),transparent 70%),radial-gradient(60% 70% at 100% 0%,rgba(85,24,122,.65),transparent 70%),var(--night)}
+  background:radial-gradient(80% 80% at 0% 100%,rgba(122,10,10,.85),transparent 70%),radial-gradient(70% 80% at 100% 0%,rgba(85,24,122,.95),transparent 72%),radial-gradient(40% 50% at 8% 92%,rgba(122,10,10,.35),transparent 70%),var(--night)}
 .hero:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.6;pointer-events:none}
 .ghost-word{position:absolute;left:-1.5vw;bottom:42px;font:400 27vw/.8 var(--A);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none}
-.hero-in{flex:1;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:40px;padding-top:calc(var(--navh) + 20px);position:relative;z-index:2}
+.hero-in{flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding-top:calc(var(--navh) + 20px);position:relative;z-index:2}
 .seal{width:clamp(84px,8.5vw,120px);aspect-ratio:469/401;background:url(img/logo-club.webp) center/contain no-repeat;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
 .hero h1{margin-top:6px}
-.hero h1 .big{display:block;font:400 clamp(70px,9.4vw,152px)/.84 var(--A);text-transform:uppercase;letter-spacing:.005em;margin-left:-.04em}
-.hero .tag{display:block;margin-top:16px;font-size:clamp(22px,2.4vw,36px);line-height:1.12;font-weight:400}
+.hero .wrap.hero-in{width:min(1220px,100% - 64px)}
+.hero h1 .big{display:block;font:400 clamp(64px,8vw,130px)/.84 var(--A);text-transform:uppercase;letter-spacing:.005em;margin-left:-.04em}
+.hero .tag{display:block;margin-top:14px;font-size:clamp(20px,2.2vw,34px);line-height:1.12;font-weight:400}
 .hero .tag .I{font-weight:500;color:var(--soft)}
 .hero .tag .A{color:var(--lil)}
 .hero .tag .S{color:#fff}
 
-.fan{position:relative;height:min(62vh,560px);align-self:center}
-.fan a{position:absolute;width:min(44%,250px);transition:transform .5s cubic-bezier(.2,.8,.2,1),z-index 0s}
+.fan{position:relative;height:min(68vh,620px);align-self:center}
+.fan a{position:absolute;width:min(52%,300px);transition:transform .5s cubic-bezier(.2,.8,.2,1),z-index 0s}
 .fan a:hover{transform:rotate(0) translateY(-10px) scale(1.03)!important;z-index:5!important}
-.fan a:nth-child(1){left:2%;top:12%;transform:rotate(-9deg)}
-.fan a:nth-child(2){left:30%;top:2%;transform:rotate(3deg);z-index:2}
-.fan a:nth-child(3){right:0;top:16%;transform:rotate(10deg);z-index:1}
+.fan a:nth-child(1){left:0;top:14%;transform:rotate(-9deg)}
+.fan a:nth-child(2){left:24%;top:3%;transform:rotate(3deg);z-index:2}
+.fan a:nth-child(3){right:0;top:18%;transform:rotate(10deg);z-index:1}
 .fan .hang{position:relative;margin-top:34px;transform-origin:50% -34px;animation:swing 10s ease-in-out infinite alternate}
 .marq{position:relative;z-index:3;overflow:hidden;border-top:1px solid var(--line);background:rgba(10,4,14,.55);padding:14px 0;flex:none}
 .marq .tr{display:flex;width:max-content;animation:mq 150s linear infinite}
@@ -387,6 +388,7 @@ body.home .foot{display:none}
 @media (max-width:980px){
   .hero-in{grid-template-columns:1fr;gap:0;align-content:center}
   .fan{display:none}
+  .hero .wrap.hero-in{width:min(1200px,100% - 48px)}
   .hero .medal{--w:clamp(150px,26vw,300px)}
   .hero h1 .big{font-size:clamp(70px,13vw,150px)}
   .hero .tag{font-size:clamp(22px,3.6vw,34px)}
@@ -400,7 +402,7 @@ body.home .foot{display:none}
 @media (max-width:640px){
   :root{--navh:66px}
   body{font-size:16px}
-  .wrap{width:calc(100% - 36px)}
+  .wrap,.hero .wrap.hero-in{width:calc(100% - 36px)}
   .nav{top:10px;width:calc(100% - 16px);padding:6px 6px 6px 8px;gap:8px}
   .nav-wa .lg-l{display:none}.nav-wa .sm-l{display:inline}
   .nav-wa{padding:8px 13px;gap:7px;font-size:13.5px;min-height:40px}
@@ -554,7 +556,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 /* logo de l'accueil : grand, en relief, reflet qui passe, inclinaison au survol */
 .lockup{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:clamp(18px,2.2vw,36px)}
 .lockup h1{margin:0}
-.medal{--w:clamp(170px,min(18.5vw,30vh),320px);position:relative;width:var(--w);aspect-ratio:469/401;margin-left:-6px;perspective:900px;animation:float 9s ease-in-out infinite alternate}
+.medal{--w:clamp(160px,min(15.2vw,30vh),280px);position:relative;width:var(--w);aspect-ratio:469/401;margin-left:-4px;perspective:900px;animation:float 9s ease-in-out infinite alternate}
 .medal .glow{position:absolute;inset:-38% -55%;z-index:-1;pointer-events:none;background:radial-gradient(30% 36% at 38% 58%,#a01414,transparent),radial-gradient(32% 38% at 63% 42%,#6e22a0,transparent),radial-gradient(18% 22% at 50% 50%,rgba(232,214,174,.7),transparent);filter:blur(34px);opacity:.75;animation:breathe 11s ease-in-out infinite alternate}
 .medal .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .medal .seal{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(255,255,255,.35)) drop-shadow(0 18px 18px rgba(0,0,0,.45)) drop-shadow(0 40px 50px rgba(20,4,12,.6))}
