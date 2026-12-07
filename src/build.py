@@ -141,7 +141,7 @@ def gallery():
             lab = "Best Delegate" if typ == "b" else "{{Mention honorable||Honourable mention}}"
             sym = MEDAILLE if typ == "b" else MENTION
             fl = (f'<span class="fl"><img src="img/drapeaux/{dr}.svg" alt="" width="30" height="22" loading="lazy"></span>' if dr else "")
-            rows += (f'<li class="aw {typ}"><span class="sy" aria-hidden="true">{sym}</span>'
+            rows += (f'<li class="aw {typ}" data-who="{pre.lower()}"><span class="sy" aria-hidden="true">{sym}</span>'
                      f'<span class="who"><b>{pre}{(" " + nom) if nom else ""}</b><em>{lab}</em></span>'
                      f'<span class="dl"><span>{{{{{deleg}}}}}</span>{fl}</span></li>')
         aw = f'<ul class="awards">{rows}</ul>' if rows else ""
@@ -215,7 +215,7 @@ def team():
     def carte(m):
         fr, en, pre, nom, ph, co = m
         c = f'<span class="co">{{{{{co}}}}}</span>' if co else ""
-        return (f'<article class="mb"><div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"></div>'
+        return (f'<article class="mb" data-ph="{ph}"><div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"></div>'
                 f'<div class="mb-pl">{c}<p class="nm"><b>{pre}</b> <span>{nom}</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role">{{{{{fr}||{en}}}}}</h4></div></article>\n')
     sel = ""
     if len(BUREAUX) > 1:
