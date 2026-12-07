@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="g" cx="50%" cy="47%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="m"><rect width="400" height="500" fill="url(#g)"/></mask></defs>
+<g mask="url(#m)"><path d="M200 235L900.0 235.0L891.4 344.5ZM200 235L865.7 451.3L823.7 552.8ZM200 235L766.3 646.4L695.0 730.0ZM200 235L611.4 801.3L517.8 858.7ZM200 235L416.3 900.7L309.5 926.4ZM200 235L200.0 935.0L90.5 926.4ZM200 235L-16.3 900.7L-117.8 858.7ZM200 235L-211.4 801.3L-295.0 730.0ZM200 235L-366.3 646.4L-423.7 552.8ZM200 235L-465.7 451.3L-491.4 344.5ZM200 235L-500.0 235.0L-491.4 125.5ZM200 235L-465.7 18.7L-423.7 -82.8ZM200 235L-366.3 -176.4L-295.0 -260.0ZM200 235L-211.4 -331.3L-117.8 -388.7ZM200 235L-16.3 -430.7L90.5 -456.4ZM200 235L200.0 -465.0L309.5 -456.4ZM200 235L416.3 -430.7L517.8 -388.7ZM200 235L611.4 -331.3L695.0 -260.0ZM200 235L766.3 -176.4L823.7 -82.8ZM200 235L865.7 18.7L891.4 125.5Z" fill="#e8d6ae" opacity=".10"/></g>
+<g fill="none" stroke="#e8d6ae">
+<circle cx="200" cy="235" r="118" stroke-width="1.4" opacity=".38"/>
+<circle cx="200" cy="235" r="126" stroke-width=".8" opacity=".22"/>
+<circle cx="200" cy="235" r="160" stroke-width=".8" stroke-dasharray="1.5 6" opacity=".35"/>
+<path d="M22 500V150Q22 22 200 22Q378 22 378 150V500" stroke-width="1.2" opacity=".42"/>
+<path d="M32 500V154Q32 32 200 32Q368 32 368 154V500" stroke-width=".7" opacity=".25"/>
+<path d="M200 6l8 10-8 10-8-10z" fill="#e8d6ae" stroke="none" opacity=".6"/>
+<path d="M6 40h22M6 48h14M394 40h-22M394 48h-14" stroke-width="1.2" opacity=".4"/>
+</g>
+</svg>

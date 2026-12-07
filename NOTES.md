@@ -12,20 +12,22 @@
 ## Pour annoncer une simulation
 - Dans `src/build.py`, remplir `PROCHAINE` (format, titre, date, heure, salle, affiche, study guide, description). L'onglet « Prochaine simulation » n'est plus grisé et affiche la fiche.
 - Après la séance : la passer dans `SIMULATIONS` et remettre `PROCHAINE = None`.
-- Palmarès : 10e champ de chaque simulation dans `SIMULATIONS`, une liste de (type « b » Best Delegate ★ ou « m » mention ✦, prénom, nom, délégation ou rôle, drapeau). Seules les lignes présentes s'affichent.
+- Palmarès : 10e champ de chaque simulation dans `SIMULATIONS`, une liste de (type « b » Best Delegate, médaille dorée, ou « m » mention, médaille violette, prénom, nom, délégation ou rôle, drapeau). Seules les lignes présentes s'affichent.
 
 ## Décisions
 - Style : DA des study guides (papier crème, bordeaux, violet). Plus de mauve clair : la couleur d'accent est champagne (`--lil: #e8d6ae`).
+- Polices : Anton (grands titres) et Inter (tout le reste). Plus de Playfair nulle part (Tymor ne l'aime pas).
 - Une seule police par phrase. Pas de petits textes au-dessus des titres, pas de petites capitales espacées, pas de phrases de remplissage, pas de statistiques.
 - On écrit « study guide », même en français.
 - Accueil en un seul écran, logo « autocollant » des study guides en grand, bandeau de drapeaux encadrés.
-- Logo : version autocollant des study guides (`img/logo-club.webp`), aussi pour l'onglet du navigateur.
-- Contacts, dans cet ordre : WhatsApp (aussi en haut de chaque page), Instagram, e-mail.
-- « Qu'est-ce qu'un MUN ? » : le concept, pas le club. 3 onglets (classique, procès, crise), chacun avec des sous-onglets (déroulé, motions, phrases, objections, directives…), tirés des study guides.
+- Logo : version autocollant propre de l'affiche Canva (`img/logo-club.webp`), partout (barre, pied de page, transition, onglet du navigateur). Accueil : grand logo sans cadre, en relief, avec halo bordeaux/violet, reflet qui passe et inclinaison qui suit la souris.
+- Contacts, dans cet ordre : WhatsApp (aussi en haut de chaque page), Instagram, e-mail. Page contact : cartes arrondies (titres en Inter, pas en Playfair) et encadré « Première fois ? » en 3 étapes.
+- « Qu'est-ce qu'un MUN ? » : le concept, pas le club. Schéma de l'hémicycle en intro, 3 grandes cartes de format avec pictogrammes, sommaire à gauche (icônes) et bouton « Suivant » au bas de chaque partie, déroulé en frise. 3 onglets (classique, procès, crise), chacun avec des sous-onglets (déroulé, motions, phrases, objections, directives…), tirés des study guides.
 - Le club n'a encore fait aucun vrai MUN de crise : G20 et Cuba sont des MUN classiques sur un sujet de crise. Ne pas dire que les directives passent par Discord.
 - Pas de page Activités, pas de page Study guides (on y accède par Simulations et par la page MUN).
 - Aucun lien avec le CINUP.
-- Bureau : photos du trombinoscope, accord des 7 membres pour leur photo. Premier rang : Lou, Tymor (au milieu), Mathieu ; sur téléphone : Tymor et Mathieu, puis Lou et Violette ; les autres en dessous. Le rôle est mis en avant, pas de nom d'école.
+- Bureau : photos du trombinoscope, accord des 7 membres pour leur photo. Premier rang : Lou, Tymor (au milieu), Mathieu ; sur téléphone : Tymor et Mathieu, puis Lou et Violette ; les autres en dessous. Tymor est présenté comme les autres. Portrait détouré dans une arche bordeaux-violet identique pour tous (la tête dépasse), plaque encadrée champagne qui chevauche le bas de l'arche (cache la coupe des photos) : prénom en grand, nom, petit losange, rôle en bordeaux ; « Co-fondateur/Co-fondatrice » en étiquette dorée posée sur la plaque. Fond : carte du monde en points très discrète (`img/carte-points.svg`, et `carte-points-clair.svg` dans l'en-tête), générée depuis world-atlas ; le haut de la bande est arrondi en arche sur l'en-tête sombre. Photos : même filtre chaud, contraste et netteté appliqués aux 7 (originaux dans `sauvegardes/2026-12-07/bureau/`).
+- Mandats du bureau : liste `BUREAUX` dans `src/build.py`, du plus récent au plus ancien ; la page s'ouvre sur le premier. Bureau actuel : janvier – décembre 2026. Pour le bureau suivant (année scolaire), ajouter un dict en tête de liste avec ses membres et sa période ; les boutons de choix de mandat (data-track `bureau-mandat-<id>`) n'apparaissent qu'à partir de deux mandats.
 - Pas de planning minuté ni de durée de séance, jamais de nombre de personnes par rôle.
 - Menu : « Prochaine simulation » en dernier, séparé par un trait (ordinateur, téléphone, pied de page).
 - Boutons WhatsApp / Instagram doux : fond léger et cadre coloré, pas d'aplat vif. Logos de contact sans cercle.
@@ -41,3 +43,14 @@
 - Noms de famille des Best Delegate et mentions honorables (champ nom vide dans `SIMULATIONS`, Tymor les donnera).
 - GoatCounter (il faut créer le compte). Les boutons ont déjà leur `data-track`. Quand il sera installé, mettre à jour les mentions légales (elles disent aujourd'hui « aucun outil de mesure d'audience »).
 - Référencement : sitemap, robots, image de partage 1200x630, schema.org, Search Console.
+
+- Accueil (maquette) : logo et titre forment un seul bloc. Le logo est à gauche du titre MUN'INT et de la phrase, un peu plus haut que le texte ; les boutons sont en dessous. Sur téléphone, le logo est à côté de MUN'INT et la phrase passe dessous sur toute la largeur. Idée du logo en pancarte au milieu des affiches testée puis refusée : elle casse la dynamique des pancartes.
+
+- Accueil : toutes les affiches des simulations sont dans les pancartes (la plus récente devant). Deux petits boutons ronds discrets sous les pancartes les font tourner (data-track `accueil-affiche-prec` / `-suiv`). Cliquer une pancarte ouvre Simulations directement sur cette simulation (ancre `sim-<n°>`). Phrase d'accroche en blanc et champagne uniquement ; effets du logo ralentis (reflet 13 s, flottement 15 s).
+
+- Changement de langue : transition propre au lieu d'un changement brutal. Des bandes aux couleurs du drapeau de la langue choisie (bleu-blanc-rouge pour FR, bleu-blanc-rouge britannique pour EN) balaient l'écran, puis un fond noir fait apparaître le drapeau et le nom de la langue en néon ; le texte change pendant que l'écran est couvert (environ 1,3 s en tout). Désactivée si l'utilisateur a demandé moins d'animations. Suivi inchangé : `langue-fr`, `langue-en`.
+- Easter egg du bandeau des pays (accueil) : 130 pays actuels et historiques (statut affiché : existe toujours, pays historique avec ses dates, ou cas à part), listés avec leurs fun facts (FR et EN, date) dans `src/pays.py`. Les drapeaux du bandeau viennent d'une seule image `img/drapeaux-sprite.webp` (77 Ko) : après avoir ajouté un pays, lancer `python3 src/sprite.py` puis `python3 src/build.py`. Drapeaux actuels : flag-icons (MIT) ; drapeaux historiques dessinés à la main : su, ddr, vns, yu, texas, rau, zanzibar, sealand, austria-hungary, prusse, hawaii, venise, grande-colombie. Le bandeau se glisse à la souris ou au doigt (on peut le lancer dans l'autre sens, il repart ensuite vers la gauche). Chaque clic fait réagir le drapeau de plus en plus ; au 7e clic rapide, une fiche fun fact sort du drapeau, avec un compteur des fun facts découverts (gardé dans le navigateur, par nom de pays, clé `munint-faits2`). Suivi : `easter-<code>`, `easter-scratch`, `easter-fermer`.
+- Performance : la barre de progression écrivait une variable CSS sur `<body>` à chaque défilement, ce qui recalculait le style de toute la page (cause principale des lenteurs, surtout sur le bureau). Elle écrit maintenant sur la barre seule. Le halo du logo n'utilise plus de filtre flou animé. Ne jamais poser de variable CSS animée sur `body` ou `html`.
+
+## À vérifier avant la mise en ligne
+- Page bureau plus lourde et qui semble buguer depuis la refonte : cause principale trouvée et corrigée (barre de progression, voir Performance). Refaire un dernier check complet juste avant de déployer.

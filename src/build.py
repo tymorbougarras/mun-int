@@ -1,4 +1,5 @@
-import os, re
+import os, re, json
+from pays import PAYS, STATUT
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ICI, "..", "site")
@@ -63,12 +64,15 @@ BUREAU = [  # (rôle FR, rôle EN, prénom, nom, photo, mention) — d'après le
     ("Responsable événementiel", "Head of Events", "Marwa", "Ouaboun", "marwa", ""),
 ]
 
-# Bandeau défilant de l'accueil (délégations de nos simulations et pays historiques)
-DELEGATIONS = [("États-Unis", "us"), ("URSS", "su"), ("Cuba", "cu"), ("Royaume-Uni", "gb"), ("France", "fr"),
-               ("Chine", "cn"), ("Japon", "jp"), ("Allemagne", "de"), ("Brésil", "br"), ("Inde", "in"),
-               ("Union européenne", "eu"), ("Ghana", "gh"), ("Égypte", "eg"), ("Irlande", "ie"), ("Russie", "ru"),
-               ("Arabie saoudite", "sa"), ("Yougoslavie", "yu"), ("Corée du Nord", "kp"), ("RDA", "ddr"),
-               ("Tchécoslovaquie", "cz"), ("Empire ottoman", "tr"), ("Viêt Nam du Sud", "vns"), ("RFA", "de")]
+# Mandats du bureau, du plus récent au plus ancien : la page s'ouvre sur le premier.
+# Pour le bureau suivant (année scolaire), ajouter un dict EN TÊTE de liste avec sa propre liste de membres.
+# Le sélecteur de mandats n'apparaît que lorsqu'il y en a plus d'un.
+BUREAUX = [
+    {"id": "2026", "nom": "Bureau 2026||2026 board", "periode": "Janvier – décembre 2026||January – December 2026",
+     "membres": BUREAU},
+]
+
+# Bandeau défilant de l'accueil et fun facts de l'easter egg : voir src/pays.py (puis python3 src/sprite.py)
 
 # =================================================================================
 
@@ -100,7 +104,7 @@ def chans():
             + ligne.format(c="c2", lien='data-lien="instagram"', k="instagram", ico=ICON["ig"], nom="Instagram",
                            sous="@modelun_int", act="{{Suivre||Follow}}", fl="↗")
             + ligne.format(c="c3", lien=f'href="mailto:{MAIL}"', k="mail", ico=ICON["ml"], nom="E-mail",
-                           sous=MAIL, act="{{Écrire||Write}}", fl="→"))
+                           sous=MAIL.replace("@", "@<wbr>"), act="{{Écrire||Write}}", fl="→"))
 
 
 def prochaine():
@@ -118,6 +122,14 @@ def prochaine():
             f'<div class="ctas"><a class="btn wa lg" data-lien="whatsapp" data-track="prochaine-inscription">{ICON["wa"]}{{{{S\'inscrire sur WhatsApp||Sign up on WhatsApp}}}}</a>{g}</div></div></div>')
 
 
+MEDAILLE = ('<svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#7a0a0a"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c"/>'
+            '<circle cx="12" cy="15" r="7.2" fill="#d9b46a" stroke="#a37a34" stroke-width="1.2"/><circle cx="12" cy="15" r="5.2" fill="none" stroke="#fff3d6" stroke-width=".8" opacity=".7"/>'
+            '<path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#fff8e6"/></svg>')
+MENTION = ('<svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/>'
+           '<circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/>'
+           '<path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg>')
+
+
 def gallery():
     out = ""
     for n, fmt, titre, date, heure, lieu, img, guide, desc, prix in SIMULATIONS:
@@ -127,14 +139,14 @@ def gallery():
         rows = ""
         for typ, pre, nom, deleg, dr in prix:
             lab = "Best Delegate" if typ == "b" else "{{Mention honorable||Honourable mention}}"
-            sym = "★" if typ == "b" else "✦"
+            sym = MEDAILLE if typ == "b" else MENTION
             fl = (f'<span class="fl"><img src="img/drapeaux/{dr}.svg" alt="" width="30" height="22" loading="lazy"></span>' if dr else "")
             rows += (f'<li class="aw {typ}"><span class="sy" aria-hidden="true">{sym}</span>'
                      f'<span class="who"><b>{pre}{(" " + nom) if nom else ""}</b><em>{lab}</em></span>'
-                     f'<span class="dl">{fl}<span>{{{{{deleg}}}}}</span></span></li>')
+                     f'<span class="dl"><span>{{{{{deleg}}}}}</span>{fl}</span></li>')
         aw = f'<ul class="awards">{rows}</ul>' if rows else ""
         gd = f'<div class="sim-go">{g}</div>' if g else ""
-        out += (f'<article class="sim"><div class="sim-p">{frame(img, "Affiche : " + alt)}</div>'
+        out += (f'<article class="sim" id="sim-{n}"><div class="sim-p">{frame(img, "Affiche : " + alt)}</div>'
                 f'<div class="sim-card"><div class="meta"><span class="no">N° {n}</span><span class="fmt">{{{{{fmt}}}}}</span></div>'
                 f'<h3>{{{{{titre}}}}}</h3><p class="w">{infos}</p>'
                 f'<p class="d">{{{{{desc}}}}}</p>{aw}{gd}</div></article>\n')
@@ -142,9 +154,14 @@ def gallery():
 
 
 def fan():
-    # les 3 dernières affiches, la plus récente au centre
-    a, b, c = SIMULATIONS[0], SIMULATIONS[1], SIMULATIONS[2]
-    return "".join(f'<a href="#simulations" data-track="accueil-affiche">{frame(s[6], "Affiche : " + s[2].split("||")[0], lazy=False)}</a>' for s in (c, a, b))
+    # toutes les affiches ; la plus récente au premier plan, les boutons font tourner les pancartes
+    # positions : 0 devant, 1 à droite, 2 à gauche, 3 derrière (au-delà de 4 affiches, les plus anciennes attendent derrière)
+    out = ""
+    for i, s in enumerate(SIMULATIONS):
+        p = ["0", "1", "2", "3"][i] if i < 4 else "3"
+        out += (f'<a href="#simulations" data-sim="sim-{s[0]}" data-pos="{p}" data-track="accueil-affiche-{s[0]}">'
+                f'{frame(s[6], "Affiche : " + s[2].split("||")[0], lazy=i > 2)}</a>')
+    return out
 
 
 def readers():
@@ -166,18 +183,57 @@ def readers():
     return out
 
 
+SPRITE_COLS = 16  # doit correspondre à src/sprite.py
+
+
+def _sprite_codes():
+    return list(dict.fromkeys(c for c, *_ in PAYS))
+
+
+def marq():
+    codes = _sprite_codes()
+    out = ""
+    for i, (c, nom, *_r) in enumerate(PAYS):
+        k = codes.index(c)
+        out += (f'<span class="pz" data-i="{i}"><i class="fl" style="--x:{k % SPRITE_COLS};--y:{k // SPRITE_COLS}"></i>'
+                f'{{{{{nom}}}}}</span>')
+    return out
+
+
+def pays_json():
+    def deux(s):
+        fr, _, en = s.partition("||")
+        return [fr, en or fr]
+    def statut(nom):
+        k, per, txt = STATUT.get(nom.split("||")[0], ("v", "", "Existe toujours||Still exists"))
+        return {"k": k, "p": deux(per) if per else ["", ""], "s": deux(txt)}
+    data = [{"c": c, "n": deux(n), "d": deux(d), "t": deux(t), "x": deux(x), **statut(n)} for c, n, d, t, x in PAYS]
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
 def team():
     def carte(m):
         fr, en, pre, nom, ph, co = m
-        c = f'<p class="co">{{{{{co}}}}}</p>' if co else ""
+        c = f'<span class="co">{{{{{co}}}}}</span>' if co else ""
         return (f'<article class="mb"><div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"></div>'
-                f'<div class="mb-t"><h4 class="role">{{{{{fr}||{en}}}}}</h4><p class="nm">{pre} {nom}</p>{c}</div></article>\n')
-    return '<div class="team">' + "".join(carte(m) for m in BUREAU) + '<i class="brk"></i></div>'
+                f'<div class="mb-pl">{c}<p class="nm"><b>{pre}</b> <span>{nom}</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role">{{{{{fr}||{en}}}}}</h4></div></article>\n')
+    sel = ""
+    if len(BUREAUX) > 1:
+        sel = '<nav class="mandats" aria-label="Mandats">' + "".join(
+            f'<button type="button" class="mdt{" on" if i == 0 else ""}" data-m="{b["id"]}" data-track="bureau-mandat-{b["id"]}">{{{{{b["nom"]}}}}}</button>'
+            for i, b in enumerate(BUREAUX)) + "</nav>"
+    blocs = ""
+    for i, b in enumerate(BUREAUX):
+        blocs += (f'<div class="mandat" data-m="{b["id"]}"{"" if i == 0 else " hidden"}>'
+                  f'<div class="periode"><p><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><b>{{{{{b["nom"]}}}}}</b><i aria-hidden="true"></i><span>{{{{{b["periode"]}}}}}</span></p></div>'
+                  f'<div class="team">' + "".join(carte(m) for m in b["membres"]) + '<i class="brk"></i></div></div>')
+    return sel + blocs
 
 
 t = open(os.path.join(ICI, "template.html")).read()
 t = (t.replace("[[ICON_WA]]", ICON["wa"])
-      .replace("[[MARQ]]", "".join(f'<span><img src="img/drapeaux/{c}.svg" alt="" width="36" height="27">{d}</span>' for d, c in DELEGATIONS))
+      .replace("[[MARQ]]", marq())
+      .replace("[[PAYS_JSON]]", pays_json())
       .replace("[[FAN]]", fan())
       .replace("[[GALLERY]]", gallery())
       .replace("[[READERS]]", readers())
