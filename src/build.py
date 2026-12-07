@@ -257,5 +257,18 @@ body = re.sub(r">([^<]*)<", lambda m: ">" + m.group(1).replace("'", "’") + "<"
 t = head + "<body" + body + "<script>" + script
 
 assert "{{" not in t and "[[" not in t and "data-lien" not in t, "un marqueur n'a pas été remplacé"
-open(os.path.join(SITE, "index.html"), "w").write(t)
-print(len(t), "octets")
+# Liens propres : munint.fr/bureau/ au lieu de munint.fr/#bureau.
+# Chaque page a son dossier (site/bureau/index.html…) avec une copie de la page et <base href="../">,
+# pour que GitHub Pages réponde directement à l'adresse ; le routeur JS lit ensuite le chemin.
+PAGES = re.findall(r'<main class="page[^"]*" id="p-([a-z0-9-]+)"', t)
+ALIAS = re.findall(r'"(mun-[a-z]+)":\["mun"', t)
+ROUTES = [x for x in PAGES + ALIAS if x != "accueil"]
+t = t.replace('href="#accueil"', 'href="./"')
+t = re.sub(r'href="#(' + "|".join(map(re.escape, ROUTES)) + r')"', r'href="\1/"', t)
+# la racine fige aussi sa base, sinon après un changement d'adresse les images seraient cherchées dans /bureau/img/…
+open(os.path.join(SITE, "index.html"), "w").write(t.replace("<head>", '<head>\n<base href="./">', 1))
+for r in ROUTES:
+    os.makedirs(os.path.join(SITE, r), exist_ok=True)
+    open(os.path.join(SITE, r, "index.html"), "w").write(t.replace("<head>", '<head>\n<base href="../">', 1))
+open(os.path.join(SITE, "404.html"), "w").write(t.replace("<head>", '<head>\n<base href="/">', 1))
+print(len(t), "octets,", len(ROUTES), "pages avec leur propre adresse")

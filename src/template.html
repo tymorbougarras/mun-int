@@ -1304,10 +1304,19 @@ function go(h,anim){
   if(tab)setTab(tab,true);
   closeMenu();
 }
-document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href").slice(1);if(!h)return;
-  if(pages.indexOf(h)<0&&!alias[h])return;e.preventDefault();go(h,true);try{history.pushState(null,"","#"+h)}catch(err){}});
-window.addEventListener("popstate",()=>go((location.hash||"#accueil").slice(1),true));
-window.addEventListener("hashchange",()=>go((location.hash||"#accueil").slice(1)));
+/* adresses propres : munint.fr/bureau/ (les anciens liens munint.fr/#bureau marchent toujours) */
+const racine=new URL("./",document.baseURI).pathname;
+const urlDe=h=>h==="accueil"?"./":h+"/";
+function pageDeLUrl(){const hs=location.hash.slice(1);
+  if(hs&&(pages.indexOf(hs)>=0||alias[hs])){try{history.replaceState(null,"",urlDe(hs))}catch(e){}return hs}
+  let p=location.pathname;p=p.indexOf(racine)===0?p.slice(racine.length):"";p=p.replace(/index\.html$/,"").replace(/\/+$/,"");
+  if(p&&pages.indexOf(p)<0&&!alias[p]){try{history.replaceState(null,"","./")}catch(e){}return "accueil"}
+  return p||"accueil"}
+document.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const a=e.target.closest("a[href]");if(!a||a.target)return;
+  const v=a.getAttribute("href");const h=v==="./"?"accueil":(v.match(/^([a-z0-9-]+)\/$/)||[])[1];if(!h||(pages.indexOf(h)<0&&!alias[h]))return;
+  e.preventDefault();go(h,true);try{history.pushState(null,"",urlDe(h))}catch(err){}});
+window.addEventListener("popstate",()=>go(pageDeLUrl(),true));
+window.addEventListener("hashchange",()=>go(pageDeLUrl()));
 
 /* ---- langue ---- */
 function setLang(l){document.body.classList.remove("lang-fr","lang-en");document.body.classList.add("lang-"+l);document.documentElement.lang=l;
@@ -1405,7 +1414,7 @@ if(!calme&&matchMedia("(pointer:fine)").matches){const hero=$(".hero"),tl=$(".me
   document.addEventListener("keydown",e=>{if(e.key==="Escape")fermer()});
   document.addEventListener("pointerdown",e=>{if(ouvert&&!pop.contains(e.target)&&!e.target.closest(".marq"))fermer()});
   addEventListener("scroll",()=>{if(ouvert)fermer()},{passive:true});
-  addEventListener("hashchange",fermer);
+  addEventListener("hashchange",fermer);addEventListener("popstate",fermer);
 })();
 
 /* ---- menu téléphone ---- */
@@ -1485,7 +1494,7 @@ function reveal(pg){if(!pg||calme||!io)return;
 /* écrit directement sur la barre : une variable posée sur <body> recalculait le style de toute la page à chaque image */
 const prog=$(".prog");let tick=0;window.addEventListener("scroll",()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const m=document.documentElement.scrollHeight-innerHeight;
   prog.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")"})},{passive:true});
-go((location.hash||"#accueil").slice(1));
+go(pageDeLUrl());
 }
 </script>
 </body>
