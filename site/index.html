@@ -408,8 +408,6 @@ body.home .foot{display:none}
   .sim h3{font-size:21px}
   .sim .d{font-size:15px}
 
-  .tabs{width:100%;border-radius:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px}
-  .tabs button{padding:10px 6px;font-size:14px;border-radius:14px}
   .tp-head{grid-template-columns:1fr;gap:10px}
   .rd-list{width:calc(var(--z,1) * (100vw - 24px))}
   .rd-bar .lbl{display:none}
@@ -436,7 +434,7 @@ body.home .foot{display:none}
 .sp-intro{font:500 17px/1.65 var(--I);color:var(--ink);max-width:68ch;margin-top:14px}
 .flow li{padding-top:16px;padding-bottom:16px}
 .flow li b{display:block;font:800 18px/1.3 var(--I);color:var(--ink)}
-.flow li span{font-size:15.5px}
+.flow li>span:not(.fr):not(.en){font-size:15.5px}
 .phr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
 .phr>div{border-radius:18px;background:var(--card);border-left:5px solid var(--bx);padding:18px 22px;box-shadow:0 14px 24px -20px rgba(0,0,0,.5)}
 .phr>div:nth-child(even){border-left-color:var(--vi)}
@@ -446,7 +444,7 @@ body.home .foot{display:none}
 .rules{margin-top:26px;display:grid;gap:10px;max-width:780px;counter-reset:r}
 .rules li{border-radius:16px;list-style:none;position:relative;padding:14px 18px 14px 58px;background:var(--card);box-shadow:0 14px 24px -20px rgba(0,0,0,.5);font-weight:600;color:var(--ink);counter-increment:r}
 .rules li:before{content:counter(r);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--bx);color:#fff;font:400 16px/30px var(--A);text-align:center}
-.rules li span{display:block;font-weight:500;font-size:15px;color:var(--muted);margin-top:2px}
+.rules li>span:not(.fr):not(.en){display:block;font-weight:500;font-size:15px;color:var(--muted);margin-top:2px}
 .doc{border-radius:20px;overflow:hidden;margin-top:30px;max-width:760px;background:#fffaf0;padding:38px 42px 34px;box-shadow:0 26px 44px -26px rgba(0,0,0,.6);border-top:6px solid var(--bx);position:relative}
 .doc .hd{font:700 13.5px/1.3 var(--I);color:var(--muted)}
 .doc h4{font:800 24px/1.2 var(--S);color:var(--ink);margin-top:6px}
@@ -532,6 +530,98 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 @keyframes breathe{from{transform:scale(.92) rotate(-6deg)}to{transform:scale(1.08) rotate(6deg)}}
 @keyframes float{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
 
+
+/* ---------- page « Qu'est-ce qu'un MUN ? » ---------- */
+#p-mun .band{position:relative;overflow:clip}
+#p-mun .band:before{content:"";position:absolute;right:-260px;top:-120px;width:720px;height:720px;background:url(img/motif-onu.svg) center/contain no-repeat;opacity:.04;pointer-events:none}
+#p-mun .band>.wrap{position:relative}
+.mun-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hemi{position:relative;margin:0;padding:18px 18px 54px;border-radius:24px;background:radial-gradient(90% 80% at 50% 100%,rgba(122,10,10,.10),transparent 70%),var(--card);box-shadow:0 22px 44px -30px rgba(36,16,24,.55);border:1.5px solid rgba(36,16,24,.08)}
+.hemi-svg{display:block;width:100%;height:auto;overflow:visible}
+.hemi-svg .arc{fill:none;stroke:rgba(36,16,24,.16);stroke-width:14;stroke-linecap:round}
+.hemi-svg .desk{fill:var(--bx)}
+.hemi-svg .gavel{fill:var(--lil);stroke:var(--bx);stroke-width:3}
+.hemi-svg line{stroke:#7a5a3a;stroke-width:2.5;stroke-linecap:round}
+.hemi-svg rect{fill:#fff;stroke:rgba(36,16,24,.25);stroke-width:1.2}
+.hemi-svg .up rect{stroke:var(--bx);stroke-width:2.4}
+.hemi-svg .up{animation:raise 3.2s ease-in-out infinite alternate}
+.hemi-svg .ask{fill:none;stroke:var(--bx);stroke-width:1.8;stroke-dasharray:4 5}
+@keyframes raise{from{transform:translateY(5px)}to{transform:translateY(-3px)}}
+.h-l{position:absolute;font:700 13.5px/1.25 var(--I);color:var(--ink);background:#fff;padding:6px 11px;border-radius:9px;box-shadow:0 6px 14px -8px rgba(36,16,24,.5)}
+.h-del{left:16px;top:14px}
+.h-ask{right:14px;top:14px;max-width:46%;color:var(--bx)}
+.h-pre{left:50%;bottom:14px;transform:translateX(-50%);background:var(--bx);color:#fff;white-space:nowrap}
+.tabs{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px;padding:0;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.tabs button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:4px;align-items:center;text-align:left;min-height:0;padding:18px 20px;border-radius:18px;background:var(--card);border:2px solid transparent;box-shadow:0 16px 30px -24px rgba(36,16,24,.6);white-space:normal;color:var(--ink);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+.tabs button:hover{transform:translateY(-3px)}
+.tabs button i{grid-row:span 2;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:rgba(122,10,10,.1);color:var(--bx)}
+.tabs button:nth-child(2) i{background:rgba(74,24,92,.1);color:var(--vi)}
+.tabs button:nth-child(3) i{background:rgba(36,16,24,.08);color:var(--ink)}
+.tabs button i svg{width:28px;height:28px}
+.tabs .tn{font:800 22px/1.1 var(--S)}
+.tabs .tt{font:500 14px/1.4 var(--I);color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--bx);color:#fff;border-color:var(--bx)}
+.tabs button:nth-child(2)[aria-selected=true]{background:var(--vi);border-color:var(--vi)}
+.tabs button:nth-child(3)[aria-selected=true]{background:var(--ink);border-color:var(--ink)}
+.tabs button[aria-selected=true] i{background:rgba(255,255,255,.16);color:#fff}
+.tabs button[aria-selected=true] .tt{color:rgba(255,255,255,.82)}
+.tp-head{display:none}
+.tp{padding-top:44px}
+.tp.on{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:56px;align-items:start}
+.tp>*{grid-column:2;min-width:0}
+.tp>.subnav{grid-column:1;grid-row:1/span 40;position:sticky;top:calc(var(--navh) + 28px);display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;margin:0;padding:10px;border:0;border-radius:18px;background:var(--card);box-shadow:0 16px 30px -24px rgba(36,16,24,.6)}
+.subnav button{display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:7px 12px 7px 7px;border:0;border-radius:12px;text-align:left;font:700 14.5px/1.25 var(--I);color:var(--ink);background:none}
+.subnav button:hover{transform:none;background:rgba(36,16,24,.05)}
+.subnav button i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(36,16,24,.07);color:var(--bx)}
+.subnav button i svg{width:19px;height:19px}
+.subnav button .sl{flex:1}
+.subnav button b{font:700 12.5px/1 var(--I);color:var(--muted)}
+.subnav button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.subnav button[aria-selected=true] i{background:var(--bx);color:#fff}
+.subnav button[aria-selected=true] b{color:var(--lil)}
+#mun-proces .subnav button i{color:var(--vi)}#mun-proces .subnav button[aria-selected=true] i{background:var(--vi);color:#fff}
+.tp .sp>.sub-t:first-child{margin-top:0}
+.tp .sub-t{margin-top:48px}
+.tp .rules,.tp .note{max-width:none}
+.tp .ex{grid-column:2;margin-top:44px;padding-top:24px;border-top:1.5px solid var(--pline)}
+.rules.flow{gap:0;margin-top:30px}
+.rules.flow li{background:none;box-shadow:none;border-radius:0;padding:0 0 28px 66px;font-weight:500}
+.rules.flow li:before{left:0;top:0;transform:none;width:42px;height:42px;font-size:19px;line-height:42px;box-shadow:0 0 0 6px var(--paper)}
+.rules.flow li:nth-child(even):before{background:var(--vi)}
+.rules.flow li:after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:repeating-linear-gradient(rgba(36,16,24,.35) 0 6px,transparent 6px 12px)}
+.rules.flow li:last-child{padding-bottom:0}
+.rules.flow li:last-child:after{display:none}
+.rules.flow li b{display:block;font:800 20px/1.25 var(--S);color:var(--ink);padding-top:8px}
+.rules.flow li>span:not(.fr):not(.en){display:block;font:500 15.5px/1.55 var(--I);color:var(--muted);margin-top:4px}
+.sp .lex{gap:10px}
+.sp .lex>div{border-top:0;padding:16px 18px;border-radius:14px;background:var(--card);border-left:4px solid var(--bx);box-shadow:0 12px 22px -20px rgba(0,0,0,.55)}
+.sp .two>div:nth-child(2) .lex>div,.sp .lex>div:nth-child(even){border-left-color:var(--vi)}
+.sp .two>div:nth-child(2) .lex h4{color:var(--vi)}
+.sp .lex h4{font-size:19px}
+.nxt{display:inline-flex;align-items:center;gap:10px;margin-top:40px;padding:12px 18px;border-radius:14px;border:1.5px solid rgba(36,16,24,.22);font:700 15px/1.2 var(--I);color:var(--ink);background:rgba(255,255,255,.45);transition:background .3s,border-color .3s}
+.nxt:hover{background:#fff;border-color:var(--ink)}
+.nxt i{font-style:normal;color:var(--bx)}
+@media (max-width:980px){
+  .mun-intro{grid-template-columns:1fr;gap:28px}
+  .tabs{grid-template-columns:1fr;gap:10px;margin-top:36px}
+  .tabs button{padding:14px 16px}
+  .tabs button i{width:44px;height:44px}
+  .tabs .tn{font-size:20px}
+  .tp.on{display:block}
+  .tp>.subnav{position:static;flex-direction:row;overflow-x:auto;margin:0 -12px;padding:8px 12px;border-radius:0;background:none;box-shadow:none;scrollbar-width:none}
+  .subnav button{width:auto;flex:none;border:1.5px solid rgba(36,19,15,.2);background:rgba(255,255,255,.4)}
+  .subnav button b{display:none}
+  .tp .sp{padding-top:22px}
+  .rules.flow li{padding-left:56px}
+  .rules.flow li:before{width:36px;height:36px;line-height:36px;font-size:17px}
+  .rules.flow li:after{left:17px;top:40px}
+  .rules.flow li b{font-size:18px;padding-top:6px}
+  .h-l{font-size:12px;padding:5px 9px}
+  .hemi{padding:46px 10px 50px}
+  .h-ask{max-width:52%}
+  #p-mun .band:before{width:420px;height:420px;right:-160px;top:760px}
+}
+
 /* ---------- tablette et téléphone (après les styles de base, pour les remplacer) ---------- */
 @media (max-width:980px){
   .phr,.obj,.two{grid-template-columns:1fr}
@@ -542,9 +632,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
   .nx-empty{text-align:left}
   .two{gap:0}
   .doc{padding:26px 20px 24px}
-  .subnav{flex-wrap:nowrap;overflow-x:auto;margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px;scrollbar-width:none}
   .subnav::-webkit-scrollbar{display:none}
-  .subnav button{flex:none}
 }
 @media (max-width:1300px){
   .brand{margin-right:auto}
@@ -568,6 +656,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 </style>
 </head>
 <body class="lang-fr">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-placard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="9" rx="1.5"/><path d="M12 12v9M8 21h8"/></symbol><symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol><symbol id="i-path" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h7"/></symbol><symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 10V3.5a1.5 1.5 0 0 1 3 0V10M14 10V5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.6L8 13"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4M9 11h7M9 15h7M9 19h4"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol><symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/></symbol><symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></symbol><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol><symbol id="i-loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 2v5h-5M6 22v-5h5"/></symbol></defs></svg>
 <div class="topline" aria-hidden="true"></div><div class="prog" aria-hidden="true"></div><div class="wipe" aria-hidden="true"><i class="wl"></i><i class="wr"></i><b></b></div>
 
 <header class="nav" id="top">
@@ -633,25 +722,27 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 </div></section>
 
 <section class="paper band"><div class="wrap">
+  <div class="mun-intro"><div>
   <h2 class="t"><span class="fr">Une simulation de l’ONU</span><span class="en">A UN simulation</span></h2>
   <p class="lead" style="color:var(--ink)"><span class="fr">Chaque participant représente un pays et défend sa position, pas son avis personnel. On parle à la troisième personne (« La France estime que… »), on lève sa pancarte pour demander la parole, et c’est la présidence qui la donne.</span><span class="en">Each participant represents a country and defends its position, not their personal opinion. You speak in the third person ("France believes that…"), raise your placard to ask for the floor, and the chair gives it.</span></p>
+  </div><figure class="hemi"><svg viewBox="0 0 400 270" class="hemi-svg" aria-hidden="true"><path d="M28 244A172 172 0 0 1 372 244" class="arc"/><path d="M88 244A112 112 0 0 1 312 244" class="arc"/><path d="M140 224h120v26h-120z" class="desk"/><circle cx="200" cy="214" r="7" class="gavel"/><path d="M110 92Q160 118 192 200" class="ask"/><g><line x1="32" y1="206" x2="32" y2="200"/><rect x="15" y="184" width="34" height="24" rx="4"/><image href="img/drapeaux/us.svg" x="18" y="187" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g><line x1="56" y1="148" x2="56" y2="142"/><rect x="39" y="126" width="34" height="24" rx="4"/><image href="img/drapeaux/su.svg" x="42" y="129" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g class="up"><line x1="99" y1="103" x2="99" y2="75"/><rect x="82" y="59" width="34" height="24" rx="4"/><image href="img/drapeaux/fr.svg" x="85" y="62" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g><line x1="155" y1="76" x2="155" y2="70"/><rect x="138" y="54" width="34" height="24" rx="4"/><image href="img/drapeaux/cn.svg" x="141" y="57" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g><line x1="245" y1="76" x2="245" y2="70"/><rect x="228" y="54" width="34" height="24" rx="4"/><image href="img/drapeaux/gb.svg" x="231" y="57" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g><line x1="301" y1="103" x2="301" y2="97"/><rect x="284" y="81" width="34" height="24" rx="4"/><image href="img/drapeaux/cu.svg" x="287" y="84" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g><line x1="344" y1="148" x2="344" y2="142"/><rect x="327" y="126" width="34" height="24" rx="4"/><image href="img/drapeaux/jp.svg" x="330" y="129" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g><line x1="368" y1="206" x2="368" y2="200"/><rect x="351" y="184" width="34" height="24" rx="4"/><image href="img/drapeaux/br.svg" x="354" y="187" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g><line x1="95" y1="204" x2="95" y2="198"/><rect x="78" y="182" width="34" height="24" rx="4"/><image href="img/drapeaux/de.svg" x="81" y="185" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g><line x1="136" y1="150" x2="136" y2="144"/><rect x="119" y="128" width="34" height="24" rx="4"/><image href="img/drapeaux/in.svg" x="122" y="131" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g><line x1="200" y1="130" x2="200" y2="124"/><rect x="183" y="108" width="34" height="24" rx="4"/><image href="img/drapeaux/eg.svg" x="186" y="111" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g><line x1="264" y1="150" x2="264" y2="144"/><rect x="247" y="128" width="34" height="24" rx="4"/><image href="img/drapeaux/ie.svg" x="250" y="131" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g><g><line x1="305" y1="204" x2="305" y2="198"/><rect x="288" y="182" width="34" height="24" rx="4"/><image href="img/drapeaux/yu.svg" x="291" y="185" width="28" height="18" preserveAspectRatio="xMidYMid slice"/></g></svg><figcaption class="h-l h-del"><span class="fr">Les délégations</span><span class="en">Delegations</span></figcaption><figcaption class="h-l h-ask"><span class="fr">Pancarte levée : on demande la parole</span><span class="en">Placard raised: asking for the floor</span></figcaption><figcaption class="h-l h-pre"><span class="fr">La présidence</span><span class="en">The chair</span></figcaption></figure></div>
 
   <div class="tabs" role="tablist" aria-label="Formats">
-    <button role="tab" id="t-classique" aria-controls="mun-classique" aria-selected="true" data-tab="classique" data-track="tab-classique"><span class="fr">Classique</span><span class="en">Classic</span></button>
-    <button role="tab" id="t-proces" aria-controls="mun-proces" aria-selected="false" data-tab="proces" data-track="tab-proces"><span class="fr">Procès</span><span class="en">Trial</span></button>
-    <button role="tab" id="t-crise" aria-controls="mun-crise" aria-selected="false" data-tab="crise" data-track="tab-crise"><span class="fr">Crise</span><span class="en">Crisis</span></button>
+    <button role="tab" id="t-classique" aria-controls="mun-classique" aria-selected="true" data-tab="classique" data-track="tab-classique"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-placard"/></svg></i><span class="tn"><span class="fr">Classique</span><span class="en">Classic</span></span><span class="tt"><span class="fr">Un comité, des pays, et un texte à faire voter.</span><span class="en">A committee, countries, and a text to vote on.</span></span></button>
+    <button role="tab" id="t-proces" aria-controls="mun-proces" aria-selected="false" data-tab="proces" data-track="tab-proces"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scale"/></svg></i><span class="tn"><span class="fr">Procès</span><span class="en">Trial</span></span><span class="tt"><span class="fr">On rejuge une décision historique : un accusé, deux camps, des juges, un verdict.</span><span class="en">A historical decision is put on trial: one defendant, two sides, judges, a verdict.</span></span></button>
+    <button role="tab" id="t-crise" aria-controls="mun-crise" aria-selected="false" data-tab="crise" data-track="tab-crise"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></i><span class="tn"><span class="fr">Crise</span><span class="en">Crisis</span></span><span class="tt"><span class="fr">Une crise qui évolue en direct : chaque décision a des conséquences.</span><span class="en">A crisis unfolding live: every decision has consequences.</span></span></button>
   </div>
 
   <!-- MUN classique -->
   <div class="tp on" id="mun-classique" role="tabpanel" aria-labelledby="t-classique">
     <div class="tp-head"><span class="A"><span class="fr">Classique</span><span class="en">Classic</span></span><p><span class="fr">Un comité, des pays, et un texte à faire voter.</span><span class="en">A committee, countries, and a text to vote on.</span></p></div>
     <div class="subnav" role="tablist" aria-label="Classique">
-      <button type="button" role="tab" aria-selected="true" data-sp="c-base"><i>1</i><span class="fr">L’essentiel</span><span class="en">The basics</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="c-deroule"><i>2</i><span class="fr">Le déroulé</span><span class="en">Step by step</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="c-motions"><i>3</i><span class="fr">Motions et points</span><span class="en">Motions and points</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="c-phrases"><i>4</i><span class="fr">Les phrases</span><span class="en">What to say</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="c-texte"><i>5</i><span class="fr">Le texte final</span><span class="en">The final text</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="c-discours"><i>6</i><span class="fr">Le discours</span><span class="en">The speech</span></button>
+      <button type="button" role="tab" aria-selected="true" data-sp="c-base"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg></i><span class="sl"><span class="fr">L’essentiel</span><span class="en">The basics</span></span><b>1</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="c-deroule"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-path"/></svg></i><span class="sl"><span class="fr">Le déroulé</span><span class="en">Step by step</span></span><b>2</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="c-motions"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg></i><span class="sl"><span class="fr">Motions et points</span><span class="en">Motions and points</span></span><b>3</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="c-phrases"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></i><span class="sl"><span class="fr">Les phrases</span><span class="en">What to say</span></span><b>4</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="c-texte"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg></i><span class="sl"><span class="fr">Le texte final</span><span class="en">The final text</span></span><b>5</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="c-discours"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"/></svg></i><span class="sl"><span class="fr">Le discours</span><span class="en">The speech</span></span><b>6</b></button>
     </div>
 
     <div class="sp on" id="c-base">
@@ -777,12 +868,12 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
   <div class="tp" id="mun-proces" role="tabpanel" aria-labelledby="t-proces">
     <div class="tp-head"><span class="A"><span class="fr">Procès</span><span class="en">Trial</span></span><p><span class="fr">On rejuge une décision historique : un accusé, deux camps, des juges, un verdict.</span><span class="en">A historical decision is put on trial: one defendant, two sides, judges, a verdict.</span></p></div>
     <div class="subnav" role="tablist" aria-label="Procès">
-      <button type="button" role="tab" aria-selected="true" data-sp="pr-base"><i>1</i><span class="fr">L’essentiel</span><span class="en">The basics</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="pr-deroule"><i>2</i><span class="fr">Le déroulé</span><span class="en">Step by step</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="pr-regles"><i>3</i><span class="fr">Les règles</span><span class="en">The rules</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="pr-objections"><i>4</i><span class="fr">Les objections</span><span class="en">Objections</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="pr-phrases"><i>5</i><span class="fr">Les phrases</span><span class="en">What to say</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="pr-lexique"><i>6</i><span class="fr">Le lexique</span><span class="en">Glossary</span></button>
+      <button type="button" role="tab" aria-selected="true" data-sp="pr-base"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg></i><span class="sl"><span class="fr">L’essentiel</span><span class="en">The basics</span></span><b>1</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="pr-deroule"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-path"/></svg></i><span class="sl"><span class="fr">Le déroulé</span><span class="en">Step by step</span></span><b>2</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="pr-regles"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg></i><span class="sl"><span class="fr">Les règles</span><span class="en">The rules</span></span><b>3</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="pr-objections"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stop"/></svg></i><span class="sl"><span class="fr">Les objections</span><span class="en">Objections</span></span><b>4</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="pr-phrases"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></i><span class="sl"><span class="fr">Les phrases</span><span class="en">What to say</span></span><b>5</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="pr-lexique"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></i><span class="sl"><span class="fr">Le lexique</span><span class="en">Glossary</span></span><b>6</b></button>
     </div>
 
     <div class="sp on" id="pr-base">
@@ -888,10 +979,10 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
   <div class="tp" id="mun-crise" role="tabpanel" aria-labelledby="t-crise">
     <div class="tp-head"><span class="A"><span class="fr">Crise</span><span class="en">Crisis</span></span><p><span class="fr">Une crise qui évolue en direct : chaque décision a des conséquences.</span><span class="en">A crisis unfolding live: every decision has consequences.</span></p></div>
     <div class="subnav" role="tablist" aria-label="Crise">
-      <button type="button" role="tab" aria-selected="true" data-sp="cr-base"><i>1</i><span class="fr">L’essentiel</span><span class="en">The basics</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="cr-directives"><i>2</i><span class="fr">Les directives</span><span class="en">Directives</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="cr-deroule"><i>3</i><span class="fr">Le déroulé</span><span class="en">Step by step</span></button>
-      <button type="button" role="tab" aria-selected="false" data-sp="cr-phrases"><i>4</i><span class="fr">Les phrases</span><span class="en">What to say</span></button>
+      <button type="button" role="tab" aria-selected="true" data-sp="cr-base"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg></i><span class="sl"><span class="fr">L’essentiel</span><span class="en">The basics</span></span><b>1</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="cr-directives"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg></i><span class="sl"><span class="fr">Les directives</span><span class="en">Directives</span></span><b>2</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="cr-deroule"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-loop"/></svg></i><span class="sl"><span class="fr">Le déroulé</span><span class="en">Step by step</span></span><b>3</b></button>
+      <button type="button" role="tab" aria-selected="false" data-sp="cr-phrases"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></i><span class="sl"><span class="fr">Les phrases</span><span class="en">What to say</span></span><b>4</b></button>
     </div>
 
     <div class="sp on" id="cr-base">
@@ -1127,7 +1218,11 @@ $$(".tabs button").forEach(b=>b.onclick=()=>{setTab(b.dataset.tab,false);const e
 /* ---- sous-onglets MUN ---- */
 $$(".subnav").forEach(n=>{const bs=$$("button",n);bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute("aria-selected",x===b));
   $$(".sp",n.parentNode).forEach(p=>p.classList.toggle("on",p.id===b.dataset.sp));track("mun-"+b.dataset.sp);
-  const y=n.getBoundingClientRect().top+scrollY-170;if(scrollY>y)window.scrollTo({top:y,behavior:"smooth"})})});
+  const y=n.parentNode.getBoundingClientRect().top+scrollY-130;if(scrollY>y)window.scrollTo({top:y,behavior:"smooth"})})});
+/* ---- bouton « Suivant » au bas de chaque partie du MUN ---- */
+$$(".subnav").forEach(n=>{const bs=$$("button",n);bs.forEach((b,i)=>{const nx=bs[i+1],sp=document.getElementById(b.dataset.sp);if(!nx||!sp)return;
+  const k=document.createElement("button");k.type="button";k.className="nxt";k.dataset.track="mun-suivant";
+  k.innerHTML='<span class="fr">Suivant :</span><span class="en">Next:</span> '+$(".sl",nx).innerHTML+' <i>→</i>';k.onclick=()=>nx.click();sp.appendChild(k)})});
 /* ---- lecteur de guides ---- */
 $$(".sim-p .hang").forEach((h,i,all)=>h.onclick=()=>{srcs=all.map(x=>$("img",x).src);lb.classList.add("on");document.body.style.overflow="hidden";show(i);track("affiche-zoom")});
 $$(".reader").forEach(r=>{
