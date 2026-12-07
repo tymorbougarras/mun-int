@@ -32,7 +32,10 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{background:var(--night);scroll-padding-top:90px;-webkit-text-size-adjust:100%}
-body{background:var(--night);color:var(--text);font:400 17px/1.6 var(--I);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{-webkit-tap-highlight-color:transparent}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}
+:focus:not(:focus-visible){outline:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--night);color:var(--text);font:400 17px/1.6 var(--I);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -603,6 +606,7 @@ body.home .foot{display:none}
 .vio img{position:absolute;object-fit:cover;object-position:50% 0;filter:drop-shadow(0 10px 14px rgba(40,10,10,.35));will-change:transform}
 .part .part-c{position:absolute;inset:0;overflow:hidden}
 .part img{position:absolute;left:0;top:0;width:100%;object-fit:cover;object-position:50% 0}
+.part .trot{position:absolute;left:-2%;width:104%;bottom:-24%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
 .part .malette{position:absolute;width:34%;bottom:2%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
 .fee{position:fixed;left:0;top:0;z-index:92;width:120px;height:170px;margin:-60px 0 0 -60px;pointer-events:none;will-change:transform}
 .fee svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -1509,6 +1513,14 @@ window.addEventListener("hashchange",()=>go(pageDeLUrl()));
 /* ---- easter egg : Emrick prend sa malette et s'en va, puis revient à sa place 10 secondes après ---- */
 (function(){const SEUIL=15;let parti=false;
   const MAL='<svg class="malette" viewBox="0 0 120 96" aria-hidden="true"><path d="M44 22V12a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v10" fill="none" stroke="#2a1a12" stroke-width="7"/><rect x="4" y="20" width="112" height="72" rx="10" fill="#6b3a1e"/><rect x="4" y="20" width="112" height="24" rx="10" fill="#7d4524"/><path d="M4 46h112" stroke="#3b1f10" stroke-width="3"/><rect x="50" y="40" width="20" height="13" rx="3" fill="#e8d6ae"/><rect x="18" y="20" width="7" height="72" fill="#3b1f10" opacity=".5"/><rect x="95" y="20" width="7" height="72" fill="#3b1f10" opacity=".5"/></svg>';
+  /* trottinette aux couleurs du club (tournée vers la droite ; retournée s'il part à gauche) */
+  const TROT=v=>'<svg class="trot" viewBox="0 0 220 150" aria-hidden="true"><g'+(v<0?' transform="translate(220 0) scale(-1 1)"':'')+'><path d="M26 118h128l10-8" fill="none" stroke="#e8d6ae" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 124h124" stroke="#7a0a0a" stroke-width="4" stroke-linecap="round"/><path d="M186 126 168 16" stroke="#a01818" stroke-width="9" stroke-linecap="round"/><path d="M148 14h38" stroke="#2a1a12" stroke-width="9" stroke-linecap="round"/><path d="M148 14h10M176 14h10" stroke="#e8d6ae" stroke-width="11" stroke-linecap="round"/><g class="roue"><circle cx="34" cy="128" r="17" fill="#2a1a12"/><circle cx="34" cy="128" r="7" fill="#e8d6ae"/></g><g class="roue"><circle cx="186" cy="128" r="17" fill="#2a1a12"/><circle cx="186" cy="128" r="7" fill="#e8d6ae"/></g></g></svg>';
+  /* il file en trottinette : un petit élan, puis il accélère (départ) ou freine (retour), avec les bosses de la route */
+  function roule(el,de,a,dur,depart,vers){const n=28,k=[];
+    for(let j=0;j<=n;j++){const t=j/n,f=depart?(t<.18?t*.25:.045+(t-.18)/.82*(t-.18)/.82*.955):1-(1-t)*(1-t),x=de+(a-de)*f,y=j%3===1?-3:0;
+      const pen=depart?vers*Math.min(1,t*5)*5:-vers*Math.min(1,(1-t)*5)*4,flip=depart?"":" scaleX(-1)";
+      k.push({transform:`translate(${x.toFixed(1)}px,${y}px) rotate(${(j===n?0:pen).toFixed(1)}deg)${flip}`,offset:t})}
+    return el.animate(k,{duration:dur,easing:"linear",fill:"forwards"})}
   /* petits pas : il avance par à-coups en se dandinant */
   function marche(el,de,a,dur){const n=Math.max(6,Math.round(Math.abs(a-de)/70)),k=[];
     for(let j=0;j<=n;j++){const t=j/n,x=de+(a-de)*t;k.push({transform:`translate(${x.toFixed(1)}px,${j%2?-14:0}px) rotate(${j===0||j===n?0:(j%2?-4:4)}deg)`,offset:t})}
@@ -1522,20 +1534,25 @@ window.addEventListener("hashchange",()=>go(pageDeLUrl()));
     const d=document.createElement("div");d.className="part";d.setAttribute("aria-hidden","true");
     const pl=$(".mb-pl",st.closest(".mb")),hh=pl?Math.min(r.height,pl.getBoundingClientRect().top-r.top+4):r.height;
     Object.assign(d.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:hh+"px"});
-    d.innerHTML='<i class="part-c"><img src="'+img.src+'" alt="" style="height:'+r.height+'px"></i>'+MAL;document.body.appendChild(d);img.style.visibility="hidden";
-    const vers=(r.left+r.width/2<innerWidth/2)?-1:1,mal=$(".malette",d);mal.style[vers>0?"right":"left"]="-10%";
+    const vers=(r.left+r.width/2<innerWidth/2)?-1:1;
+    d.innerHTML='<i class="part-c"><img src="'+img.src+'" alt="" style="height:'+r.height+'px"></i>'+MAL+TROT(vers);document.body.appendChild(d);img.style.visibility="hidden";
+    const mal=$(".malette",d),tro=$(".trot",d);mal.style[vers>0?"right":"left"]="-10%";
     const dx=vers>0?innerWidth-r.left+40:-(r.right+40);
     const fin=()=>{img.style.visibility="";d.remove();parti=false};
     /* s'il quitte la page du bureau ou fait défiler, tout revient en place */
-    const annule=()=>{if(!parti)return;d.getAnimations({subtree:true}).forEach(x=>x.cancel());clearTimeout(tm);fin()};let tm=0;
-    addEventListener("scroll",annule,{once:true,passive:true});const pb=document.getElementById("p-bureau"),mo=pb&&"MutationObserver" in window?new MutationObserver(()=>{if(!pb.classList.contains("on")){mo.disconnect();annule()}}):null;if(mo)mo.observe(pb,{attributes:true,attributeFilter:["class"]});
-    /* 1. la malette tombe dans sa main ; 2. il regarde vers la sortie ; 3. il s'en va à petits pas ; 4. il revient */
+    const annule=()=>{if(!parti)return;removeEventListener("scroll",defile);d.getAnimations({subtree:true}).forEach(x=>x.cancel());clearTimeout(tm);fin()};let tm=0;
+    /* seulement un vrai défilement : un tap sur téléphone fait parfois bouger la page d'un pixel */const y0=scrollY,defile=()=>{if(Math.abs(scrollY-y0)>80){removeEventListener("scroll",defile);annule()}};addEventListener("scroll",defile,{passive:true});const pb=document.getElementById("p-bureau"),mo=pb&&"MutationObserver" in window?new MutationObserver(()=>{if(!pb.classList.contains("on")){mo.disconnect();annule()}}):null;if(mo)mo.observe(pb,{attributes:true,attributeFilter:["class"]});
+    /* 1. la malette tombe dans sa main, puis la trottinette arrive sous lui ; 2. il regarde vers la sortie ; 3. il file en trottinette ; 4. il revient en freinant */
+    tro.animate([{transform:`translateX(${-vers*120}%) rotate(${-vers*8}deg)`,opacity:0},{transform:`translateX(${vers*4}%)`,opacity:1,offset:.75},{transform:"none",opacity:1}],{duration:calme?1:560,delay:calme?0:300,easing:"cubic-bezier(.3,1.2,.5,1)",fill:"backwards"});
     mal.animate([{transform:"translateY(-260%) rotate(-25deg)",opacity:0},{transform:"translateY(8%) rotate(4deg)",opacity:1,offset:.7},{transform:"none",opacity:1}],{duration:calme?1:520,easing:"cubic-bezier(.3,1.3,.5,1)",fill:"backwards"});
     tm=setTimeout(()=>{d.animate([{transform:"none"},{transform:`rotate(${vers*6}deg)`},{transform:"none"}],{duration:calme?1:420}).onfinish=()=>{
-      marche(d,0,dx,calme?1:Math.abs(dx)*4.2).onfinish=()=>{
+      roule(d,0,dx,calme?1:Math.max(1400,Math.abs(dx)*1.9),true,vers).onfinish=()=>{
         tm=setTimeout(()=>{d.getAnimations().forEach(x=>x.cancel());
-          marche(d,dx,0,calme?1:Math.abs(dx)*3.2).onfinish=()=>{
-            mal.animate([{opacity:1},{opacity:0,transform:"translateY(30%)"}],{duration:calme?1:350,fill:"forwards"}).onfinish=()=>{removeEventListener("scroll",annule);if(mo)mo.disconnect();fin()}}},calme?0:Math.max(800,10000-(performance.now()-t0)))}}},calme?0:600)});
+          roule(d,dx,0,calme?1:Math.max(1200,Math.abs(dx)*1.6),false,vers).onfinish=()=>{
+            /* il se retourne, range la trottinette et la malette, et se rassoit */
+            d.getAnimations().forEach(x=>x.cancel());d.animate([{transform:"scaleX(-1)"},{transform:"scaleX(1)"}],{duration:calme?1:260,fill:"forwards"});
+            tro.animate([{opacity:1},{opacity:0,transform:`translateX(${vers*40}%)`}],{duration:calme?1:420,fill:"forwards"});
+            mal.animate([{opacity:1},{opacity:0,transform:"translateY(30%)"}],{duration:calme?1:420,fill:"forwards"}).onfinish=()=>{removeEventListener("scroll",defile);if(mo)mo.disconnect();fin()}}},calme?0:Math.max(800,10000-(performance.now()-t0)))}}},calme?0:900)});
 })();
 
 
