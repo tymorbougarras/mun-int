@@ -150,7 +150,7 @@ def gallery():
                      f'<span class="dl"><span>{{{{{deleg}}}}}</span>{fl}</span></li>')
         aw = f'<ul class="awards">{rows}</ul>' if rows else ""
         gd = f'<div class="sim-go">{g}</div>' if g else ""
-        out += (f'<article class="sim"><div class="sim-p">{frame(img, "Affiche : " + alt)}</div>'
+        out += (f'<article class="sim" id="sim-{n}"><div class="sim-p">{frame(img, "Affiche : " + alt)}</div>'
                 f'<div class="sim-card"><div class="meta"><span class="no">N° {n}</span><span class="fmt">{{{{{fmt}}}}}</span></div>'
                 f'<h3>{{{{{titre}}}}}</h3><p class="w">{infos}</p>'
                 f'<p class="d">{{{{{desc}}}}}</p>{aw}{gd}</div></article>\n')
@@ -158,9 +158,14 @@ def gallery():
 
 
 def fan():
-    # les 3 dernières affiches, la plus récente au centre
-    a, b, c = SIMULATIONS[0], SIMULATIONS[1], SIMULATIONS[2]
-    return "".join(f'<a href="#simulations" data-track="accueil-affiche">{frame(s[6], "Affiche : " + s[2].split("||")[0], lazy=False)}</a>' for s in (c, a, b))
+    # toutes les affiches ; la plus récente au premier plan, les boutons font tourner les pancartes
+    # positions : 0 devant, 1 à droite, 2 à gauche, 3 derrière (au-delà de 4 affiches, les plus anciennes attendent derrière)
+    out = ""
+    for i, s in enumerate(SIMULATIONS):
+        p = ["0", "1", "2", "3"][i] if i < 4 else "3"
+        out += (f'<a href="#simulations" data-sim="sim-{s[0]}" data-pos="{p}" data-track="accueil-affiche-{s[0]}">'
+                f'{frame(s[6], "Affiche : " + s[2].split("||")[0], lazy=i > 2)}</a>')
+    return out
 
 
 def readers():

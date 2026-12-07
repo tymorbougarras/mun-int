@@ -46,5 +46,7 @@
 
 - Accueil (maquette) : logo et titre forment un seul bloc. Le logo est à gauche du titre MUN'INT et de la phrase, un peu plus haut que le texte ; les boutons sont en dessous. Sur téléphone, le logo est à côté de MUN'INT et la phrase passe dessous sur toute la largeur. Idée du logo en pancarte au milieu des affiches testée puis refusée : elle casse la dynamique des pancartes.
 
+- Accueil : toutes les affiches des simulations sont dans les pancartes (la plus récente devant). Deux petits boutons ronds discrets sous les pancartes les font tourner (data-track `accueil-affiche-prec` / `-suiv`). Cliquer une pancarte ouvre Simulations directement sur cette simulation (ancre `sim-<n°>`). Phrase d'accroche en blanc et champagne uniquement ; effets du logo ralentis (reflet 13 s, flottement 15 s).
+
 ## À vérifier avant la mise en ligne
 - Page bureau plus lourde et qui semble buguer depuis la refonte (plaques, carte en points, filtre photo). Faire un check complet des bugs avant de déployer.
