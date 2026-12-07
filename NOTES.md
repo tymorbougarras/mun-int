@@ -43,3 +43,6 @@
 - Noms de famille des Best Delegate et mentions honorables (champ nom vide dans `SIMULATIONS`, Tymor les donnera).
 - GoatCounter (il faut créer le compte). Les boutons ont déjà leur `data-track`. Quand il sera installé, mettre à jour les mentions légales (elles disent aujourd'hui « aucun outil de mesure d'audience »).
 - Référencement : sitemap, robots, image de partage 1200x630, schema.org, Search Console.
+
+## À vérifier avant la mise en ligne
+- Page bureau plus lourde et qui semble buguer depuis la refonte (plaques, carte en points, filtre photo). Faire un check complet des bugs avant de déployer.
