@@ -19,7 +19,7 @@
 - Une seule police par phrase. Pas de petits textes au-dessus des titres, pas de petites capitales espacées, pas de phrases de remplissage, pas de statistiques.
 - On écrit « study guide », même en français.
 - Accueil en un seul écran, logo « autocollant » des study guides en grand, bandeau de drapeaux encadrés.
-- Logo : version autocollant des study guides (`img/logo-club.webp`), aussi pour l'onglet du navigateur.
+- Logo : version autocollant propre de l'affiche Canva (`img/logo-club.webp`), partout (barre, pied de page, transition, onglet du navigateur). Accueil : médaillon Art déco (rayons, anneaux champagne, drapeaux en orbite).
 - Contacts, dans cet ordre : WhatsApp (aussi en haut de chaque page), Instagram, e-mail.
 - « Qu'est-ce qu'un MUN ? » : le concept, pas le club. 3 onglets (classique, procès, crise), chacun avec des sous-onglets (déroulé, motions, phrases, objections, directives…), tirés des study guides.
 - Le club n'a encore fait aucun vrai MUN de crise : G20 et Cuba sont des MUN classiques sur un sujet de crise. Ne pas dire que les directives passent par Discord.

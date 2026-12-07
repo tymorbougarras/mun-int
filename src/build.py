@@ -178,6 +178,7 @@ def team():
 t = open(os.path.join(ICI, "template.html")).read()
 t = (t.replace("[[ICON_WA]]", ICON["wa"])
       .replace("[[MARQ]]", "".join(f'<span><img src="img/drapeaux/{c}.svg" alt="" width="36" height="27">{d}</span>' for d, c in DELEGATIONS))
+      .replace("[[ORBIT]]", "".join(f'<i style="--a:{k*45}deg"><img src="img/drapeaux/{c}.svg" alt="" width="26" height="19"></i>' for k, c in enumerate(["us", "su", "fr", "cn", "gb", "cu", "jp", "yu"])))
       .replace("[[FAN]]", fan())
       .replace("[[GALLERY]]", gallery())
       .replace("[[READERS]]", readers())
