@@ -63,6 +63,14 @@ BUREAU = [  # (rôle FR, rôle EN, prénom, nom, photo, mention) — d'après le
     ("Responsable événementiel", "Head of Events", "Marwa", "Ouaboun", "marwa", ""),
 ]
 
+# Mandats du bureau, du plus récent au plus ancien : la page s'ouvre sur le premier.
+# Pour le bureau suivant (année scolaire), ajouter un dict EN TÊTE de liste avec sa propre liste de membres.
+# Le sélecteur de mandats n'apparaît que lorsqu'il y en a plus d'un.
+BUREAUX = [
+    {"id": "2026", "nom": "Bureau 2026||2026 board", "periode": "Janvier – décembre 2026||January – December 2026",
+     "membres": BUREAU},
+]
+
 # Bandeau défilant de l'accueil (délégations de nos simulations et pays historiques)
 DELEGATIONS = [("États-Unis", "us"), ("URSS", "su"), ("Cuba", "cu"), ("Royaume-Uni", "gb"), ("France", "fr"),
                ("Chine", "cn"), ("Japon", "jp"), ("Allemagne", "de"), ("Brésil", "br"), ("Inde", "in"),
@@ -177,10 +185,20 @@ def readers():
 def team():
     def carte(m):
         fr, en, pre, nom, ph, co = m
-        c = f'<p class="co">{{{{{co}}}}}</p>' if co else ""
+        c = f'<span class="co">{{{{{co}}}}}</span>' if co else ""
         return (f'<article class="mb"><div class="mb-st"><img src="img/bureau-{ph}.webp" width="640" height="800" alt="{pre} {nom}" loading="lazy"></div>'
-                f'<div class="mb-t"><h4 class="role">{{{{{fr}||{en}}}}}</h4><p class="nm">{pre} {nom}</p>{c}</div></article>\n')
-    return '<div class="team">' + "".join(carte(m) for m in BUREAU) + '<i class="brk"></i></div>'
+                f'<div class="mb-pl">{c}<p class="nm"><b>{pre}</b> <span>{nom}</span></p><i class="mb-or" aria-hidden="true"></i><h4 class="role">{{{{{fr}||{en}}}}}</h4></div></article>\n')
+    sel = ""
+    if len(BUREAUX) > 1:
+        sel = '<nav class="mandats" aria-label="Mandats">' + "".join(
+            f'<button type="button" class="mdt{" on" if i == 0 else ""}" data-m="{b["id"]}" data-track="bureau-mandat-{b["id"]}">{{{{{b["nom"]}}}}}</button>'
+            for i, b in enumerate(BUREAUX)) + "</nav>"
+    blocs = ""
+    for i, b in enumerate(BUREAUX):
+        blocs += (f'<div class="mandat" data-m="{b["id"]}"{"" if i == 0 else " hidden"}>'
+                  f'<div class="periode"><p><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><b>{{{{{b["nom"]}}}}}</b><i aria-hidden="true"></i><span>{{{{{b["periode"]}}}}}</span></p></div>'
+                  f'<div class="team">' + "".join(carte(m) for m in b["membres"]) + '<i class="brk"></i></div></div>')
+    return sel + blocs
 
 
 t = open(os.path.join(ICI, "template.html")).read()
