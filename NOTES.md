@@ -20,7 +20,7 @@
 - On écrit « study guide », même en français.
 - Accueil en un seul écran, logo « autocollant » des study guides en grand, bandeau de drapeaux encadrés.
 - Logo : version autocollant propre de l'affiche Canva (`img/logo-club.webp`), partout (barre, pied de page, transition, onglet du navigateur). Accueil : grand logo sans cadre, en relief, avec halo bordeaux/violet, reflet qui passe et inclinaison qui suit la souris.
-- Contacts, dans cet ordre : WhatsApp (aussi en haut de chaque page), Instagram, e-mail.
+- Contacts, dans cet ordre : WhatsApp (aussi en haut de chaque page), Instagram, e-mail. Page contact : cartes arrondies (titres en Inter, pas en Playfair) et encadré « Première fois ? » en 3 étapes.
 - « Qu'est-ce qu'un MUN ? » : le concept, pas le club. Schéma de l'hémicycle en intro, 3 grandes cartes de format avec pictogrammes, sommaire à gauche (icônes) et bouton « Suivant » au bas de chaque partie, déroulé en frise. 3 onglets (classique, procès, crise), chacun avec des sous-onglets (déroulé, motions, phrases, objections, directives…), tirés des study guides.
 - Le club n'a encore fait aucun vrai MUN de crise : G20 et Cuba sont des MUN classiques sur un sujet de crise. Ne pas dire que les directives passent par Discord.
 - Pas de page Activités, pas de page Study guides (on y accède par Simulations et par la page MUN).

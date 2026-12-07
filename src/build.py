@@ -100,7 +100,7 @@ def chans():
             + ligne.format(c="c2", lien='data-lien="instagram"', k="instagram", ico=ICON["ig"], nom="Instagram",
                            sous="@modelun_int", act="{{Suivre||Follow}}", fl="↗")
             + ligne.format(c="c3", lien=f'href="mailto:{MAIL}"', k="mail", ico=ICON["ml"], nom="E-mail",
-                           sous=MAIL, act="{{Écrire||Write}}", fl="→"))
+                           sous=MAIL.replace("@", "@<wbr>"), act="{{Écrire||Write}}", fl="→"))
 
 
 def prochaine():
