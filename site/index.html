@@ -1390,7 +1390,8 @@ function go(h,anim){
 const racine=new URL("./",document.baseURI).pathname;
 const urlDe=h=>h==="accueil"?"./":h+"/";
 function pageDeLUrl(){const hs=location.hash.slice(1);
-  if(/\/panel$/.test(location.pathname)){location.replace(location.pathname+"/"+location.search);return "accueil"}
+  /* MUN Panel : /panel sans barre finale, ou une adresse du panel inconnue (page 404) -> munint.fr/panel/ */
+  {const m=location.pathname.match(/^(.*\/panel)(\/|$)/);if(m){location.replace(m[1]+"/");return "accueil"}}
   if(hs&&(pages.indexOf(hs)>=0||alias[hs])){try{history.replaceState(null,"",urlDe(hs))}catch(e){}return hs}
   let p=location.pathname;p=p.indexOf(racine)===0?p.slice(racine.length):"";p=p.replace(/index\.html$/,"").replace(/\/+$/,"");
   if(p&&pages.indexOf(p)<0&&!alias[p]){try{history.replaceState(null,"","./")}catch(e){}return "accueil"}

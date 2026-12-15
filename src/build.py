@@ -1,4 +1,4 @@
-import os, re, json
+import os, re, json, shutil
 from pays import PAYS, STATUT
 import panel_pays as PP
 
@@ -75,15 +75,20 @@ BUREAUX = [
 
 # MUN Panel (munint.fr/panel/) : un preset par simulation, fabriqué à partir de SIMULATIONS et PROCHAINE.
 # Le type de séance vient du format (« Procès… » = procès, « Crise… » = crise, sinon classique).
-# Il reste à donner ici les délégations de chaque simulation : n° -> noms FR, tels qu'ils sont écrits dans src/panel_pays.py.
-# Pour la prochaine simulation : clé "prochaine". Sans liste, le preset s'ouvre sur le choix des délégations.
-PANEL_DELEGATIONS = {
-    "04": ["États-Unis", "Canada", "Mexique", "Brésil", "Argentine", "Royaume-Uni", "France", "Allemagne", "Italie",
-           "Union européenne", "Russie", "Turquie", "Arabie saoudite", "Afrique du Sud", "Inde", "Chine", "Japon",
-           "Corée du Sud", "Indonésie", "Australie"],  # les 20 délégations votantes du study guide G20
-    "03": ["Juges", "Procureurs", "Avocats", "Victimes", "Accusé", "Témoin"],  # les rôles du study guide Truman
-    "02": [],
-    "01": [],
+# Pour chaque simulation (n°, ou "prochaine") : l'adresse du preset (munint.fr/panel/<adresse>/), les délégations,
+# et les autres pays ou organisations cités dans le study guide (ajoutés si on coche l'option, ou depuis « Délégations »).
+# Les noms sont écrits en français, comme dans src/panel_pays.py. Sans délégations, le preset s'ouvre sur leur choix.
+PANEL = {
+    "04": {"adresse": "g20",
+           "delegations": ["États-Unis", "Canada", "Mexique", "Brésil", "Argentine", "Royaume-Uni", "France", "Allemagne", "Italie",
+                           "Union européenne", "Russie", "Turquie", "Arabie saoudite", "Afrique du Sud", "Inde", "Chine", "Japon",
+                           "Corée du Sud", "Indonésie", "Australie"],  # les 20 délégations votantes du study guide G20
+           "cites": ["Espagne", "Pays-Bas", "FMI", "Banque mondiale", "ONU", "Forum de stabilité financière"]},  # observateurs et invités (guide, p. 11)
+    "03": {"adresse": "truman",
+           "delegations": ["Juges", "Procureurs", "Avocats", "Victimes", "Accusé", "Témoin"],  # les rôles du study guide Truman
+           "cites": ["États-Unis", "Japon", "URSS", "Allemagne"]},  # les pays dont parle le study guide
+    "02": {"adresse": "cuba", "delegations": [], "cites": []},
+    "01": {"adresse": "armes", "delegations": [], "cites": []},
 }
 
 # Bandeau défilant de l'accueil et fun facts de l'easter egg : voir src/pays.py (puis python3 src/sprite.py)
@@ -266,17 +271,24 @@ def panel_data():
     def typ(fmt):
         f = fmt.split("||")[0].lower()
         return "proces" if f.startswith("procès") else "crise" if f.startswith("crise") else "classique"
-    def dels(cle):
-        noms = PANEL_DELEGATIONS.get(cle, [])
+    def liste(cle, champ):
+        noms = PANEL.get(cle, {}).get(champ, [])
         for n in noms:
             assert n in index, f"MUN Panel : « {n} » n'est pas dans src/panel_pays.py"
         return [index[n] for n in noms]
+    def adresse(cle, defaut):
+        a = PANEL.get(cle, {}).get("adresse") or defaut
+        assert re.fullmatch(r"[a-z0-9-]+", a) and a != "neutre", f"MUN Panel : adresse « {a} » (minuscules, chiffres et tirets)"
+        return a
     presets = []
     if PROCHAINE:
-        presets.append({"id": "prochaine", "no": "", "titre": deux(PROCHAINE["titre"]), "type": typ(PROCHAINE["format"]),
-                        "guide": PROCHAINE.get("guide", ""), "dels": dels("prochaine")})
+        presets.append({"id": "prochaine", "slug": adresse("prochaine", "prochaine"), "no": "", "titre": deux(PROCHAINE["titre"]), "type": typ(PROCHAINE["format"]),
+                        "guide": PROCHAINE.get("guide", ""), "dels": liste("prochaine", "delegations"), "cites": liste("prochaine", "cites")})
     for s in SIMULATIONS:
-        presets.append({"id": s[0], "no": s[0], "titre": deux(s[2]), "type": typ(s[1]), "guide": s[7], "dels": dels(s[0])})
+        presets.append({"id": s[0], "slug": adresse(s[0], s[0]), "no": s[0], "titre": deux(s[2]), "type": typ(s[1]), "guide": s[7],
+                        "dels": liste(s[0], "delegations"), "cites": liste(s[0], "cites")})
+    slugs = [p["slug"] for p in presets]
+    assert len(set(slugs)) == len(slugs), "MUN Panel : deux presets ont la même adresse"
     return json.dumps({"cats": out, "presets": presets}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
@@ -331,8 +343,14 @@ open(os.path.join(SITE, "404.html"), "w").write(t.replace("<head>", '<head>\n<ba
 # MUN Panel : site/panel/index.html. Les données sont injectées après les contrôles (le JSON contient des « [[ »).
 panel = bilingue(panel)
 assert "{{" not in panel and "[[P_DATA]]" in panel, "MUN Panel : un marqueur n'a pas été remplacé"
-panel = panel.replace("[[P_DATA]]", panel_data()).replace("<head>", '<head>\n<base href="../">', 1)
-os.makedirs(os.path.join(SITE, "panel"), exist_ok=True)
-open(os.path.join(SITE, "panel", "index.html"), "w").write(panel)
+# Une page par adresse : /panel/, /panel/<preset>/, /panel/neutre/ et /panel/neutre/<preset>/ (le JS lit l'adresse).
+data = panel_data()
+panel = panel.replace("[[P_DATA]]", data)
+shutil.rmtree(os.path.join(SITE, "panel"), ignore_errors=True)
+for chemin in [""] + ["neutre"] + [s for p in json.loads(data)["presets"] for s in (p["slug"], "neutre/" + p["slug"])]:
+    dossier = os.path.join(SITE, "panel", chemin)
+    os.makedirs(dossier, exist_ok=True)
+    base = "../" * (2 + chemin.count("/")) if chemin else "../"
+    open(os.path.join(dossier, "index.html"), "w").write(panel.replace("<head>", f'<head>\n<base href="{base}">', 1))
 print("MUN Panel :", len(panel), "octets")
 print(len(t), "octets,", len(ROUTES), "pages avec leur propre adresse")

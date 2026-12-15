@@ -189,7 +189,7 @@ Ligne `wide: SPAN.glow` sur l'accueil dans la vérification complète : c'est le
 
 ## 9 bis. MUN Panel (munint.fr/panel/)
 
-Outil de séance (chrono, appel, orateurs, motions, votes, récap), mis en ligne le 15 décembre 2026. C'est une page à part : un deuxième document à la fin de `src/template.html`, après la ligne `<!-- ===== MUN PANEL … -->`, que `src/build.py` écrit dans `site/panel/index.html`. Délégations dans `src/panel_pays.py`, presets fabriqués à partir de `SIMULATIONS` + `PANEL_DELEGATIONS` dans `src/build.py`. Détails dans `NOTES.md` (section MUN Panel). Test : `node tests/panel.js`.
+Outil de séance (chrono, appel, orateurs, motions, votes, récap), mis en ligne le 15 décembre 2026. C'est une page à part : un deuxième document à la fin de `src/template.html`, après la ligne `<!-- ===== MUN PANEL … -->`, que `src/build.py` écrit dans `site/panel/index.html`. Une page par adresse (`/panel/`, `/panel/g20/`, `/panel/neutre/g20/`…). Délégations dans `src/panel_pays.py`, presets fabriqués à partir de `SIMULATIONS` + `PANEL` (adresse, délégations, pays cités dans le study guide) dans `src/build.py`. Base champagne, interface allégée (le reste dans le menu), historique de séance, points d'ordre dans la bande, « Tout réinitialiser ». Détails dans `NOTES.md` (section MUN Panel). Test : `node tests/panel.js`.
 
 ## 10. Autres outils liés au club
 
