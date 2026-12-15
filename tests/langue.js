@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:860}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/#accueil');await p.waitForTimeout(1200);
+const op=()=>p.evaluate(()=>{const w=document.querySelector('.wipe'),cs=getComputedStyle(w,'::after');return +cs.opacity*(cs.visibility==='visible'&&getComputedStyle(w).visibility==='visible'?1:0)});
+const samp=async()=>{let m=0;for(let i=0;i<40;i++){m=Math.max(m,await op());await p.waitForTimeout(50)}return m};
+await p.click('#b-en');console.log('logo max pendant/après langue EN',await samp());
+await p.click('#b-fr');console.log('logo max pendant/après langue FR',await samp());
+await p.click('a[data-p="bureau"]');console.log('logo max changement de page',await samp());
+await p.click('#b-en');await p.waitForTimeout(300);await p.click('a[data-p="contact"]');console.log('langue puis page vite',await samp(),await p.evaluate(()=>[document.body.className,document.querySelector('main.page.on').id]));
+console.log(errs);await b.close()})();

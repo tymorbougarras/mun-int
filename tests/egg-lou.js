@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:860}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const src=()=>p.locator('.mandat:not([hidden]) .mb[data-ph="lou"] img').getAttribute('src');
+const go=async()=>{await p.goto('http://localhost:8765/bureau/');await p.waitForTimeout(1300);const st=p.locator('.mandat:not([hidden]) .mb[data-ph="lou"] .mb-st');await st.scrollIntoViewIfNeeded();for(let k=0;k<15;k++){await st.click({force:true});await p.waitForTimeout(90)}await p.waitForTimeout(1800)};
+await go();console.log('transformée',await src());
+await p.waitForTimeout(6000);console.log('après ~8 s',await src());
+await p.waitForTimeout(3500);console.log('après ~11 s',await src());
+await go();console.log('transformée',await src());
+await p.click('.nav a[data-p="contact"]');await p.waitForTimeout(1500);await p.click('.nav a[data-p="bureau"]');await p.waitForTimeout(1500);console.log('après changement de page',await src());
+await go();for(let k=0;k<15;k++){await p.locator('.mandat:not([hidden]) .mb[data-ph="lou"] .mb-st').click({force:true});await p.waitForTimeout(90)}await p.waitForTimeout(1800);console.log('retransformable',await src(),errs);
+await b.close()})();
