@@ -85,6 +85,7 @@ Ajouter un dict en **tête** de `BUREAUX` dans `src/build.py` (id, nom, période
 - Domaine **munint.fr** acheté chez OVH le 6 décembre 2026 (renouvellement en décembre 2027, 7,79 € HT). `site/CNAME` = munint.fr. HTTPS activé.
 - **Le dépôt doit rester public** : avec un compte GitHub gratuit, Pages ne marche que sur un dépôt public. (Le 7 décembre 2026, le dépôt a été passé en privé sur le conseil d'un ami, le site a disparu ; réparé en le repassant en public, en réactivant Pages avec la source « GitHub Actions » et le domaine munint.fr, puis en relançant le workflow.)
 - Réglages GitHub faits le 7 décembre : règle de protection sur `main` (pas de force-push ni de suppression, l'admin peut passer outre ; pas de pull request obligatoire), wiki et projets désactivés, alertes Dependabot et signalement privé de vulnérabilités activés. Un collaborateur a été ajouté (Hideobrain).
+- **Dossier temporaire `site/boomerang/`** (mis en ligne le 16 décembre 2026) : maquette du projet d'école Boomerang de Tymor, sans lien avec le club, en ligne sur munint.fr/boomerang/ juste pour un cours le 16 décembre. Page `noindex`, aucun lien depuis le site. À supprimer après le cours (`git rm -r site/boomerang` puis publier). `build.py` ne touche pas ce dossier.
 - Si la publication échoue avec « Deployment failed, try again later » : c'est GitHub, relancer le workflow à la main (workflow_dispatch), pas « re-run ».
 - Procédure utilisée pour publier depuis la branche de travail :
   ```
