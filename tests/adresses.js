@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:860}});const errs=[],bad=[];p.on('pageerror',e=>errs.push(e.message));p.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url())});
+const U='http://localhost:8765/';const st=async l=>console.log(l.padEnd(26),new URL(p.url()).pathname+new URL(p.url()).hash,await p.evaluate(()=>document.querySelector('main.page.on').id+' '+[...document.images].filter(i=>i.loading!=='lazy'&&i.complete&&!i.naturalWidth).length+'img-cassées '+(document.querySelector('.tabs button[aria-selected="true"]')?.dataset.tab||'')));
+await p.goto(U+'bureau/');await p.waitForTimeout(800);await st('direct /bureau/');
+await p.click('.nav a[data-p="contact"]');await p.waitForTimeout(1300);await st('clic Contact');
+await p.goBack();await p.waitForTimeout(1300);await st('retour');
+await p.click('.nav .brand');await p.waitForTimeout(1300);await st('clic logo');
+await p.goto(U+'#mun-proces');await p.waitForTimeout(900);await st('ancien lien #mun-proces');
+await p.goto(U+'mun-crise/');await p.waitForTimeout(900);await st('direct /mun-crise/');
+await p.goto(U+'guide-g20/');await p.waitForTimeout(900);await st('direct /guide-g20/');
+await p.goto(U);await p.waitForTimeout(900);await p.click('.fan a[data-pos="0"]');await p.waitForTimeout(1500);await st('clic affiche');
+console.log('erreurs',errs,'404',bad.slice(0,5));await b.close()})();

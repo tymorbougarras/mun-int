@@ -1,5 +1,6 @@
 import os, re, json
 from pays import PAYS, STATUT
+import panel_pays as PP
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ICI, "..", "site")
@@ -71,6 +72,19 @@ BUREAUX = [
     {"id": "2026", "nom": "Bureau 2026||2026 board", "periode": "Janvier – décembre 2026||January – December 2026",
      "membres": BUREAU},
 ]
+
+# MUN Panel (munint.fr/panel/) : un preset par simulation, fabriqué à partir de SIMULATIONS et PROCHAINE.
+# Le type de séance vient du format (« Procès… » = procès, « Crise… » = crise, sinon classique).
+# Il reste à donner ici les délégations de chaque simulation : n° -> noms FR, tels qu'ils sont écrits dans src/panel_pays.py.
+# Pour la prochaine simulation : clé "prochaine". Sans liste, le preset s'ouvre sur le choix des délégations.
+PANEL_DELEGATIONS = {
+    "04": ["États-Unis", "Canada", "Mexique", "Brésil", "Argentine", "Royaume-Uni", "France", "Allemagne", "Italie",
+           "Union européenne", "Russie", "Turquie", "Arabie saoudite", "Afrique du Sud", "Inde", "Chine", "Japon",
+           "Corée du Sud", "Indonésie", "Australie"],  # les 20 délégations votantes du study guide G20
+    "03": ["Juges", "Procureurs", "Avocats", "Victimes", "Accusé", "Témoin"],  # les rôles du study guide Truman
+    "02": [],
+    "01": [],
+}
 
 # Bandeau défilant de l'accueil et fun facts de l'easter egg : voir src/pays.py (puis python3 src/sprite.py)
 
@@ -230,7 +244,54 @@ def team():
     return sel + blocs
 
 
-t = open(os.path.join(ICI, "template.html")).read()
+def panel_data():
+    """Catalogue des délégations et presets du MUN Panel."""
+    def deux(s):
+        fr, _, en = s.replace("'", "’").partition("||")
+        return [fr, en or fr]
+    cats = [("pays", "Pays||Countries", PP.ACTUELS), ("autres", "Observateurs et territoires||Observers and territories", PP.AUTRES),
+            ("hist", "Pays historiques||Historical countries", PP.HISTORIQUES), ("org", "Organisations||Organisations", PP.ORGANISATIONS),
+            ("lobby", "ONG et lobbys||NGOs and lobbies", PP.LOBBYS), ("roles", "Rôles de procès||Trial roles", PP.ROLES)]
+    out, index = [], {}
+    for ci, (k, nom, liste) in enumerate(cats):
+        items = []
+        for ii, (f, n) in enumerate(liste):
+            if k == "roles":
+                f = None
+            elif isinstance(f, str):
+                assert os.path.exists(os.path.join(SITE, "img", "drapeaux", f + ".svg")), "drapeau manquant : " + f
+            items.append({"f": list(f) if isinstance(f, tuple) else f, "n": deux(n)})
+            index.setdefault(n.split("||")[0], [ci, ii])
+        out.append({"k": k, "n": deux(nom), "items": items})
+    def typ(fmt):
+        f = fmt.split("||")[0].lower()
+        return "proces" if f.startswith("procès") else "crise" if f.startswith("crise") else "classique"
+    def dels(cle):
+        noms = PANEL_DELEGATIONS.get(cle, [])
+        for n in noms:
+            assert n in index, f"MUN Panel : « {n} » n'est pas dans src/panel_pays.py"
+        return [index[n] for n in noms]
+    presets = []
+    if PROCHAINE:
+        presets.append({"id": "prochaine", "no": "", "titre": deux(PROCHAINE["titre"]), "type": typ(PROCHAINE["format"]),
+                        "guide": PROCHAINE.get("guide", ""), "dels": dels("prochaine")})
+    for s in SIMULATIONS:
+        presets.append({"id": s[0], "no": s[0], "titre": deux(s[2]), "type": typ(s[1]), "guide": s[7], "dels": dels(s[0])})
+    return json.dumps({"cats": out, "presets": presets}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def bilingue(t):
+    """{{FR||EN}} -> deux <span>, et apostrophes typographiques dans le texte visible."""
+    t = re.sub(r"\{\{(.*?)\|\|(.*?)\}\}", lambda m: f'<span class="fr">{m.group(1)}</span><span class="en">{m.group(2)}</span>', t, flags=re.S)
+    head, rest = t.split("<body", 1)
+    body, script = rest.split("<script>", 1)
+    body = re.sub(r">([^<]*)<", lambda m: ">" + m.group(1).replace("'", "’") + "<", body)
+    return head + "<body" + body + "<script>" + script
+
+
+# Le modèle contient deux documents : le site, puis le MUN Panel (page à part, plus légère).
+t, panel = open(os.path.join(ICI, "template.html")).read().split("<!-- ======================= MUN PANEL", 1)
+panel = panel.split("-->", 1)[1].lstrip()
 t = (t.replace("[[ICON_WA]]", ICON["wa"])
       .replace("[[MARQ]]", marq())
       .replace("[[PAYS_JSON]]", pays_json())
@@ -250,11 +311,7 @@ for cle, url in LIENS.items():
     else:
         t = re.sub(rf'<a [^>]*data-lien="{cle}"[^>]*>.*?</a>', "", t, flags=re.S)
 
-t = re.sub(r"\{\{(.*?)\|\|(.*?)\}\}", lambda m: f'<span class="fr">{m.group(1)}</span><span class="en">{m.group(2)}</span>', t, flags=re.S)
-head, rest = t.split("<body", 1)
-body, script = rest.split("<script>", 1)
-body = re.sub(r">([^<]*)<", lambda m: ">" + m.group(1).replace("'", "’") + "<", body)
-t = head + "<body" + body + "<script>" + script
+t = bilingue(t)
 
 assert "{{" not in t and "[[" not in t and "data-lien" not in t, "un marqueur n'a pas été remplacé"
 # Liens propres : munint.fr/bureau/ au lieu de munint.fr/#bureau.
@@ -271,4 +328,11 @@ for r in ROUTES:
     os.makedirs(os.path.join(SITE, r), exist_ok=True)
     open(os.path.join(SITE, r, "index.html"), "w").write(t.replace("<head>", '<head>\n<base href="../">', 1))
 open(os.path.join(SITE, "404.html"), "w").write(t.replace("<head>", '<head>\n<base href="/">', 1))
+# MUN Panel : site/panel/index.html. Les données sont injectées après les contrôles (le JSON contient des « [[ »).
+panel = bilingue(panel)
+assert "{{" not in panel and "[[P_DATA]]" in panel, "MUN Panel : un marqueur n'a pas été remplacé"
+panel = panel.replace("[[P_DATA]]", panel_data()).replace("<head>", '<head>\n<base href="../">', 1)
+os.makedirs(os.path.join(SITE, "panel"), exist_ok=True)
+open(os.path.join(SITE, "panel", "index.html"), "w").write(panel)
+print("MUN Panel :", len(panel), "octets")
 print(len(t), "octets,", len(ROUTES), "pages avec leur propre adresse")
