@@ -49,6 +49,7 @@ Site statique, sans framework. Tout le HTML, le CSS et le JS sont dans un seul m
 ```
 src/template.html   modèle unique (CSS + HTML de toutes les pages + JS), ~1750 lignes
 src/build.py        DONNÉES en haut (liens, simulations, prochaine, guides, bureau) + fabrication
+src/panel_pays.py   délégations du MUN Panel (pays, organisations, lobbys, rôles), noms FR/EN
 src/pays.py         130 pays du bandeau d'accueil + fun facts FR/EN (+ STATUT des pays disparus)
 src/sprite.py       fabrique img/drapeaux-sprite.webp à partir de img/drapeaux/
 site/               le site publié (généré : ne pas modifier les HTML à la main)
@@ -157,6 +158,7 @@ Lancer d'abord un serveur local : `cd site && python3 -m http.server 8765`, puis
 - `verification-complete.js` : toutes les pages et tous les sous-onglets sur ordinateur, tablette, téléphone et petit téléphone (débordements, images cassées, liens morts, menu, visionneuse, zoom des affiches) ; écrit les captures dans `apercus/`. ~8 minutes. Doit finir par `ERREURS: []`.
 - `egg-timothee.js`, `egg-lou.js`, `egg-emrick.js`, `egg-violette.js`, `egg-vincent.js` : chaque easter egg sur ordinateur et téléphone.
 - `conditions.js` : easter eggs avec « moins d'animations », en anglais, sur tablette, petit téléphone.
+- `panel.js` : parcours complet du MUN Panel (ordinateur, téléphone, petit téléphone, animations coupées).
 - `adresses.js` (adresses propres et redirections), `affiches.js` (pancartes de l'accueil), `langue.js` (transition de langue), `drapeaux.js` (bandeau).
 - Dans Playwright, cliquer sur les éléments animés avec `{force:true}`.
 - Les captures des tests d'easter eggs vont dans `/tmp/munint-tests/`.
@@ -184,6 +186,10 @@ Ligne `wide: SPAN.glow` sur l'accueil dans la vérification complète : c'est le
 - Référencement : sitemap, robots.txt, image de partage 1200×630, schema.org, Google Search Console.
 - La maquette artifact n'a pas les derniers changements (trottinette, non-sélection du texte).
 - Possible : faire défiler doucement jusqu'à Timothée sur téléphone pendant l'easter egg de Violette.
+
+## 9 bis. MUN Panel (munint.fr/panel/)
+
+Outil de séance (chrono, appel, orateurs, motions, votes, récap), mis en ligne le 15 décembre 2026. C'est une page à part : un deuxième document à la fin de `src/template.html`, après la ligne `<!-- ===== MUN PANEL … -->`, que `src/build.py` écrit dans `site/panel/index.html`. Délégations dans `src/panel_pays.py`, presets fabriqués à partir de `SIMULATIONS` + `PANEL_DELEGATIONS` dans `src/build.py`. Détails dans `NOTES.md` (section MUN Panel). Test : `node tests/panel.js`.
 
 ## 10. Autres outils liés au club
 

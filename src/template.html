@@ -253,6 +253,8 @@ body.home .foot{display:none}
 .ph-head+.band:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(70% 380px at 50% 0%,rgba(255,250,236,.7),transparent 75%)}
 .ph-head h1{position:relative;z-index:2;font-size:clamp(46px,7.4vw,112px);line-height:.98}
 .ph-head h1 .A{display:inline}
+.ph-head .wrap:has(.panel-b){display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 28px}
+.panel-b{position:relative;z-index:2;color:var(--lil);margin-bottom:clamp(4px,1vw,14px)}
 
 .ph-head .mix .S{color:var(--lil)}
 .ph-head .mix .A{color:#fff}
@@ -1205,6 +1207,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 <main class="page" id="p-simulations">
 <section class="ph-head"><div class="wrap">
   <h1 class="mix rise d1"><span class="A">{{Nos||Our}}</span> <span class="S">simulations</span></h1>
+  <a class="btn ghost panel-b rise d2" href="panel/" data-track="simulations-mun-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 4 6 6M10 7.5l6 6M11.8 5.7l-4 4 6 6 4-4M9.8 11.7 3 18.5 5.5 21l6.8-6.8M14 21h7"/></svg>MUN Panel</a>
 </div></section>
 
 <section class="paper band"><div class="wrap"><div class="sims">[[GALLERY]]</div></div></section>
@@ -1355,6 +1358,7 @@ function go(h,anim){
 const racine=new URL("./",document.baseURI).pathname;
 const urlDe=h=>h==="accueil"?"./":h+"/";
 function pageDeLUrl(){const hs=location.hash.slice(1);
+  if(/\/panel$/.test(location.pathname)){location.replace(location.pathname+"/"+location.search);return "accueil"}
   if(hs&&(pages.indexOf(hs)>=0||alias[hs])){try{history.replaceState(null,"",urlDe(hs))}catch(e){}return hs}
   let p=location.pathname;p=p.indexOf(racine)===0?p.slice(racine.length):"";p=p.replace(/index\.html$/,"").replace(/\/+$/,"");
   if(p&&pages.indexOf(p)<0&&!alias[p]){try{history.replaceState(null,"","./")}catch(e){}return "accueil"}
@@ -1734,6 +1738,767 @@ function reveal(pg){if(!pg||calme||!io)return;
 const prog=$(".prog");let tick=0;window.addEventListener("scroll",()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const m=document.documentElement.scrollHeight-innerHeight;
   prog.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")"})},{passive:true});
 go(pageDeLUrl());
+}
+</script>
+</body>
+</html>
+
+<!-- ======================= MUN PANEL : page à part (munint.fr/panel/), fabriquée par src/build.py ======================= -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUN Panel – MUN'int</title>
+<meta name="description" content="MUN Panel, l'outil de séance du club MUN'int : chrono, appel, liste des orateurs, motions et votes pour une simulation de l'ONU, un procès ou une crise.">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=3">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+/* MUN Panel : outil de séance. Page à part (munint.fr/panel/), sans serveur, rien n'est mémorisé sauf la langue.
+   Même direction artistique que le site (nuit prune, champagne, Anton + Inter). body.neutre = thème sans branding. */
+@font-face{font-family:"Anton";src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{
+  --night:#150a1c;--plum:#22102b;--plum2:#2d1638;--bx:#7a0a0a;--bx2:#a01818;--vi:#55187a;--vi2:#7a35a6;--lil:#e8d6ae;
+  --text:#f8f1f7;--soft:#d8ccbb;--mute:#a99cab;--line:rgba(248,241,247,.14);--card:rgba(248,241,247,.045);--card2:rgba(248,241,247,.08);
+  --or:#f29a3a;--red:#ef4b4b;--ok:#6fc08d;
+  --A:"Anton",Impact,"Arial Narrow",sans-serif;--I:"Inter",system-ui,-apple-system,sans-serif;
+  --fond:radial-gradient(60% 70% at 100% 0%,rgba(85,24,122,.5),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(122,10,10,.38),transparent 70%),var(--night);
+  color-scheme:dark;
+}
+body.neutre{--night:#0f1216;--plum:#171b21;--plum2:#1f242c;--lil:#dfe5ec;--soft:#c5ccd6;--mute:#8e98a6;--text:#f3f5f8;--line:rgba(230,236,245,.14);--card:rgba(230,236,245,.04);--card2:rgba(230,236,245,.08);--fond:var(--night)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--night);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--fond);background-attachment:fixed;color:var(--text);font:400 15px/1.45 var(--I);-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip}
+input,textarea,select{-webkit-user-select:text;user-select:text;font:inherit;color:inherit}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--lil);outline-offset:2px;border-radius:6px}
+body.lang-fr .en,body.lang-en .fr{display:none!important}
+[hidden]{display:none!important}
+.topline{height:4px;flex:none;background:linear-gradient(90deg,var(--bx) 50%,var(--vi) 50%)}
+body.neutre .topline{display:none}
+
+/* boutons : discrets, pour rester lisibles à l'écran projeté sans prendre la place */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13.5px;line-height:1.1;white-space:nowrap;color:var(--soft);transition:background .2s,color .2s,border-color .2s}
+.b:hover{background:var(--card2);color:var(--text)}
+.b svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.b.pri{background:var(--lil);border-color:var(--lil);color:var(--night);font-weight:700}
+.b.pri:hover{filter:brightness(1.06)}
+.b.ic{padding:7px;min-width:36px}
+.b.sm{min-height:30px;padding:5px 11px;font-size:12.5px}
+.b.on{background:var(--lil);border-color:var(--lil);color:var(--night)}
+.b.dng{border-color:rgba(239,75,75,.55);color:#ffb1b1}
+.b:disabled{opacity:.4;cursor:default}
+.in{min-height:36px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);width:100%;font-size:14px}
+.in:focus{outline:none;border-color:var(--lil)}
+select.in{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+select.in option{background:#1d1024;color:#f8f1f7}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--mute)}
+
+/* barre du haut */
+.pb{display:flex;align-items:center;gap:14px;padding:8px clamp(12px,2vw,24px);border-bottom:1px solid var(--line);flex:none}
+.pb-brand{display:flex;align-items:center;gap:10px;flex:none;max-width:46vw}
+.pb-brand img{width:46px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.pb-brand svg{width:26px;height:26px;fill:none;stroke:var(--lil);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pb-brand span{font:400 22px/1 var(--A);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.neutre .pb-brand img,body.conf .pb-brand img{display:none}
+body:not(.neutre) .pb-brand svg,body.conf .pb-brand svg{display:none}
+.pb-ti{flex:1;display:flex;align-items:baseline;gap:10px;overflow:hidden;white-space:nowrap}
+.pb-ti b{font-weight:700;font-size:15.5px;overflow:hidden;text-overflow:ellipsis}
+.pb-ti span{color:var(--lil);font-size:13px;font-weight:600;flex:none}
+.pb-act{display:flex;align-items:center;gap:7px;flex:none}
+.lang{display:flex;padding:3px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.lang button{min-width:34px;min-height:28px;border-radius:999px;font-size:11.5px;font-weight:800;color:var(--soft)}
+.lang button.on{background:var(--text);color:var(--night)}
+
+/* étapes */
+.steps{display:flex;align-items:center;gap:10px;padding:8px clamp(12px,2vw,24px);border-bottom:1px solid var(--line);flex:none}
+.st-l{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+.st-l::-webkit-scrollbar{display:none}
+.st{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 7px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;flex:none}
+.st i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--card2);font-size:11.5px;font-weight:800}
+.st.fait{color:var(--soft)}
+.st.fait i{background:rgba(111,192,141,.22);color:var(--ok)}
+.st.on{background:var(--lil);border-color:var(--lil);color:var(--night)}
+.st.on i{background:var(--night);color:var(--lil)}
+.st-x{flex:none;font-size:12.5px;font-weight:700;color:var(--or);border:1px solid rgba(242,154,58,.5);border-radius:999px;padding:5px 11px;white-space:nowrap}
+
+/* grille */
+.grid{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.9fr);gap:clamp(12px,1.6vw,22px);padding:clamp(12px,1.6vw,22px) clamp(12px,2vw,24px);align-items:stretch}
+.stage{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,16px);text-align:center;padding:clamp(12px,2vh,22px) clamp(12px,2vw,26px);border:1px solid var(--line);border-radius:26px;background:var(--card)}
+.sg-et{font-size:clamp(14px,1.3vw,17px);font-weight:600;color:var(--soft);max-width:100%}
+.sg-et b{color:var(--lil);font-weight:700}
+.sg-who{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,22px);max-width:100%;min-height:clamp(54px,8vh,84px)}
+.sg-who h1{font:400 clamp(30px,4.6vw,68px)/1 var(--A);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.sg-who .fl{width:clamp(58px,6.5vw,100px);height:clamp(44px,4.9vw,75px);font-size:clamp(15px,1.7vw,24px)}
+.sg-q{font-size:14px;font-weight:700;color:var(--or)}
+
+/* drapeaux */
+.fl{position:relative;display:inline-grid;place-items:center;flex:none;width:30px;height:22px;border-radius:4px;overflow:hidden;background:#2a1a33;box-shadow:0 0 0 1px rgba(255,255,255,.16);font:800 9.5px/1 var(--I);color:var(--lil);letter-spacing:-.02em;text-transform:uppercase}
+.fl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fl i{position:absolute;inset:0}
+.fl.cad{padding:3px;border-radius:7px;background:#f3e6cb;border:3px solid #24130f;box-shadow:0 6px 14px rgba(0,0,0,.5);overflow:visible}
+.fl.cad img,.fl.cad i{position:static;width:100%;height:100%;border-radius:2px;display:block}
+.fl.cad.sg{background:#2a1a33;border-color:#f3e6cb}
+body.neutre .fl.cad{background:#e9edf2;border-color:#0f1216}
+body.neutre .fl.cad.sg,body.neutre .fl{background:#232a33}
+
+/* chrono */
+.ring-w{flex:1 1 auto;min-height:170px;width:100%;display:grid;place-items:center;container-type:size}
+.ring{position:relative;--r:min(100cqh,100cqw,460px);width:var(--r);height:var(--r);flex:none;--c:var(--lil)}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:var(--card2)}
+.ring .fg{stroke:var(--c);stroke-linecap:round;stroke-dasharray:339.3;transition:stroke .6s}
+.ring .tm{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(var(--r)*.3)/1 var(--A);color:var(--c);letter-spacing:.01em;transition:color .6s;font-variant-numeric:tabular-nums}
+.ring.warn{--c:var(--or)}
+.ring.over{--c:var(--red)}
+.ring.pause .tm{opacity:.72}
+.mo-bar{width:min(560px,100%);display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--soft)}
+.mo-bar p{display:flex;justify-content:space-between;gap:12px}
+.mo-bar b{color:var(--text);font-variant-numeric:tabular-nums}
+.mo-bar .br{height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+.mo-bar .br i{display:block;height:100%;width:100%;background:var(--lil);border-radius:99px;transform-origin:0 50%}
+.mo-bar.warn .br i{background:var(--or)}
+.mo-bar.over .br i{background:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center;max-width:100%}
+.row .lb{font-size:12.5px;font-weight:600;color:var(--mute)}
+.row .in{width:auto}
+.b.go{min-width:150px;min-height:44px;font-size:15px}
+.ban{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:9px 16px;border-radius:16px;border:1px solid rgba(242,154,58,.55);background:rgba(242,154,58,.1);font-weight:700;color:#ffd2a3}
+
+/* conseils */
+.tips{margin-top:auto;width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px;border-radius:16px;border:1px dashed var(--line);color:var(--soft);font-size:14px;min-height:62px}
+.tips svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--lil);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tips p{flex:1;transition:opacity .9s}
+.tips p.out{opacity:0}
+
+/* colonne de droite */
+.side{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:26px;background:var(--card);overflow:hidden;min-height:420px}
+.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;padding:8px 10px;border-radius:999px;font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.tabs button.on{background:var(--card2);color:var(--lil)}
+.pane{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.pane>*{flex:none}
+/* ordinateur : tout tient dans l'écran (projection), la bande reste visible en bas */
+@media (min-width:981px) and (min-height:640px){
+  body{height:100vh;height:100dvh}
+  .grid{min-height:0;grid-template-rows:minmax(0,1fr)}
+  .stage{overflow-y:auto;min-height:0}
+  .side{min-height:0}
+}
+.pane h2{font-size:15px;font-weight:800}
+.pane h3{font-size:13px;font-weight:700;color:var(--mute)}
+.hint{font-size:13px;color:var(--mute)}
+.li{display:flex;flex-direction:column;gap:6px}
+.it{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid transparent}
+.it .nm{flex:1;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .no{font-size:12px;font-weight:800;color:var(--mute);width:18px;text-align:center;flex:none}
+.it.cur{border-color:var(--lil)}
+.it .x{display:flex;gap:4px;flex:none}
+.mini{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--soft);flex:none}
+.mini:hover{background:var(--card2);color:var(--text)}
+.mini svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:none}
+.seg button{padding:5px 9px;font-size:12px;font-weight:700;color:var(--mute);min-height:28px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--lil);color:var(--night)}
+.seg button.on.non{background:var(--red);color:#fff}
+.seg button.on.oui{background:var(--ok);color:#0d1f14}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{padding:9px 6px;border-radius:12px;background:rgba(0,0,0,.2);text-align:center;font-size:12px;font-weight:600;color:var(--mute)}
+.stats b{display:block;font:400 26px/1.1 var(--A);color:var(--lil)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{padding:11px;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.card.win{border-color:var(--lil);background:rgba(232,214,174,.08)}
+.card .tt{font-weight:700;font-size:14.5px;overflow-wrap:anywhere}
+.card .mt{font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:800;background:var(--card2);color:var(--soft)}
+.tag.ok{background:rgba(111,192,141,.2);color:var(--ok)}
+.tag.ko{background:rgba(239,75,75,.18);color:#ff9d9d}
+.cnt{display:flex;align-items:center;gap:6px}
+.cnt b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.bars{display:flex;flex-direction:column;gap:5px}
+.bars .l{display:grid;grid-template-columns:minmax(0,1fr) 60px 46px;align-items:center;gap:8px;font-size:13px}
+.bars .l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .l i{height:7px;border-radius:9px;background:var(--lil);justify-self:start}
+.bars .l b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* bande défilante */
+.marq{flex:none;overflow:hidden;border-top:1px solid var(--line);background:rgba(10,4,14,.5);padding:11px 0}
+body.neutre .marq{background:rgba(0,0,0,.3)}
+.marq .tr{display:flex;width:max-content;animation:defile var(--d,40s) linear infinite}
+.marq .pz{display:inline-flex;align-items:center;gap:12px;font:400 21px/1 var(--A);text-transform:uppercase;letter-spacing:.02em;padding:0 24px;white-space:nowrap;color:var(--soft)}
+.marq .fl{width:44px;height:36px;font-size:11px}
+.marq .pz.on{color:var(--lil)}
+.marq .pz.on .fl{animation:parle 1.1s ease-in-out infinite;box-shadow:0 0 0 2px var(--lil),0 6px 18px rgba(232,214,174,.35)}
+@keyframes defile{to{transform:translateX(-50%)}}
+@keyframes parle{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-5px) rotate(-5deg)}70%{transform:translateY(-2px) rotate(4deg)}}
+
+/* fenêtres */
+.ov{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,3,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ov.on{display:flex}
+.box{width:min(760px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;border-radius:24px;border:1px solid var(--line);background:var(--plum);padding:clamp(16px,2.4vw,26px);display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.box.lg{width:min(980px,100%)}
+.box>*{flex:none}
+.box-h{display:flex;align-items:center;gap:12px}
+.box-h h2{flex:1;font:400 clamp(24px,3vw,34px)/1.05 var(--A);text-transform:uppercase;letter-spacing:.01em}
+.pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.pre button{display:flex;flex-direction:column;gap:5px;text-align:left;padding:13px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:border-color .2s,background .2s}
+.pre button:hover{border-color:var(--lil);background:var(--card2)}
+.pre .no{font-size:12px;font-weight:800;color:var(--lil)}
+.pre b{font-size:15px;line-height:1.25}
+.pre span{font-size:12.5px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 6px 4px 5px;border-radius:99px;background:var(--card2);font-size:13px;font-weight:600;max-width:100%}
+.chip span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.3);font-size:12px;line-height:1;flex:none}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;max-height:min(40vh,360px);overflow-y:auto;padding:2px}
+.cat button{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:11px;border:1px solid var(--line);font-size:13.5px;font-weight:600;text-align:left;color:var(--soft)}
+.cat button span.n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat button:hover{background:var(--card2)}
+.cat button.on{border-color:var(--lil);background:rgba(232,214,174,.1);color:var(--text)}
+body.neutre .cat button.on,body.neutre .card.win{background:rgba(223,229,236,.1)}
+.cu{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.cu label.f{flex:1 1 150px}
+#cu-pv .fl{width:50px;height:40px}
+.cu input[type=color]{width:38px;height:36px;padding:2px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.28)}
+.sw{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.2);font-weight:600;font-size:14px;cursor:pointer}
+.sw span{flex:1}
+.sw small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.sw input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:99px;background:var(--card2);border:1px solid var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.sw input:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--soft);transition:transform .2s}
+.sw input:checked{background:var(--lil)}
+.sw input:checked:after{transform:translateX(18px);background:var(--night)}
+.flash{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:6vw;text-align:center;background:radial-gradient(70% 70% at 50% 40%,#8f1111,#3a0606 75%)}
+.flash.on{display:flex}
+.flash h2{font:400 clamp(54px,11vw,170px)/.95 var(--A);text-transform:uppercase;color:#fff}
+.flash p{font-size:clamp(20px,3.2vw,46px);font-weight:700;line-height:1.25;max-width:26ch;overflow-wrap:anywhere;color:#fff3d6}
+.flash.obj{background:radial-gradient(70% 70% at 50% 40%,#5d1c86,#1d0a2b 75%)}
+body.neutre .flash,body.neutre .flash.obj{background:#161a20}
+.flash .row{max-width:900px}
+.flash.on h2{animation:tombe .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes tombe{from{transform:scale(1.5);opacity:0}}
+.imp{display:none}
+
+/* grand écran */
+body.plein .pb,body.plein .steps{padding-top:6px;padding-bottom:6px}
+body.plein .ring{--r:min(100cqh,100cqw,640px)}
+
+@media (max-width:980px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .side{min-height:0}
+  .pb-ti span{display:none}
+  .ring-w{flex:none;height:min(62vw,320px)}
+}
+@media (max-width:620px){
+  .pb{gap:8px;flex-wrap:wrap}
+  .pb-ti{order:3;flex:1 1 100%}
+  .pb-brand{flex:1}
+  .pb-brand img{width:38px}.pb-brand span{font-size:19px}
+  .b .lbl{display:none}
+  .steps .b .lbl{display:inline}
+  .marq .pz{font-size:17px;padding:0 16px}
+  .marq .fl{width:38px;height:31px}
+  .g3{grid-template-columns:1fr 1fr}
+  .stage,.side,.box{border-radius:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .marq{overflow-x:auto}
+  .marq .tr{animation:none}
+  .marq .pz.on .fl{animation:none}
+  .marq .pz.on{background:rgba(232,214,174,.16);border-radius:12px;padding-top:6px;padding-bottom:6px}
+  .flash.on h2{animation:none}
+}
+@media print{
+  html,body{background:#fff!important;color:#000}
+  body>*{display:none!important}
+  body>.imp{display:block!important;font:400 12px/1.45 var(--I);color:#111;padding:8mm}
+  .imp h1{font:400 26px/1.1 var(--A);text-transform:uppercase;margin-bottom:2mm}
+  .imp h2{font:800 14px/1.2 var(--I);margin:6mm 0 2mm;border-bottom:1px solid #999;padding-bottom:1mm}
+  .imp table{width:100%;border-collapse:collapse}
+  .imp td,.imp th{text-align:left;padding:1.2mm 2mm;border-bottom:1px solid #ddd;vertical-align:top}
+  .imp th{font-weight:700}
+  .imp p{margin:1mm 0}
+}
+</style>
+</head>
+<body class="lang-fr">
+<div class="topline" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="g-mart" viewBox="0 0 24 24"><path d="m13.5 4 6 6M10 7.5l6 6M11.8 5.7l-4 4 6 6 4-4M9.8 11.7 3 18.5 5.5 21l6.8-6.8M14 21h7"/></symbol>
+<symbol id="g-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.300.9 2-3.4-2-1.500c.1-.4.1-.8.1-1.200z"/></symbol>
+<symbol id="g-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="g-pays" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="g-book" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.500 2.500 0 0 0-2.500-2.500H3zM21 5h-6a3 3 0 0 0-3 3v12a2.500 2.500 0 0 1 2.500-2.500H21z"/></symbol>
+<symbol id="g-tip" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="g-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+<symbol id="g-dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="g-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="g-nx" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<header class="pb">
+  <a class="pb-brand" href="./" data-track="panel-retour-site" aria-label="MUN'int"><img src="img/logo-club.webp" alt="" width="469" height="401"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#g-mart"/></svg><span id="marque">MUN Panel</span></a>
+  <div class="pb-ti"><b id="titre"></b><span id="typ"></span></div>
+  <div class="pb-act">
+    <a class="b" id="b-guide" target="_blank" rel="noopener" data-track="panel-study-guide" hidden><svg viewBox="0 0 24 24"><use href="#g-book"/></svg><span class="lbl">Study guide</span></a>
+    <button class="b" type="button" data-a="ovDel" data-track="panel-delegations"><svg viewBox="0 0 24 24"><use href="#g-pays"/></svg><span class="lbl">{{Délégations||Delegations}}</span></button>
+    <button class="b ic" type="button" data-a="plein" data-track="panel-grand-ecran" aria-label="Grand écran" title="Grand écran"><svg viewBox="0 0 24 24"><use href="#g-full"/></svg></button>
+    <button class="b ic" type="button" data-a="ovSet" data-track="panel-parametres" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24"><use href="#g-set"/></svg></button>
+    <div class="lang" role="group" aria-label="Langue"><button id="b-fr" class="on" type="button" data-track="panel-langue-fr">FR</button><button id="b-en" type="button" data-track="panel-langue-en">EN</button></div>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Étapes"><div class="st-l" id="steps"></div><span class="st-x" id="st-x" hidden>{{Vote des motions||Voting on motions}}</span><button class="b pri" type="button" data-a="suiv" data-track="panel-etape-suivante"><span class="lbl">{{Étape suivante||Next step}}</span><svg viewBox="0 0 24 24"><use href="#g-nx"/></svg></button></nav>
+
+<main class="grid">
+  <section class="stage" id="stage" aria-live="off"></section>
+  <aside class="side">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="pane" id="pane"></div>
+  </aside>
+</main>
+
+<div class="marq" id="marq" aria-hidden="true"><div class="tr"></div></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
+<div class="flash" id="flash" role="alertdialog" aria-modal="true"></div>
+<div class="imp" id="imp"></div>
+<script type="application/json" id="pd">[[P_DATA]]</script>
+<script>
+{
+/* ============ MUN Panel ============
+   Tout l'état de la séance est dans S, en mémoire seulement : rien n'est gardé si on recharge (sauf la langue).
+   Les données (catalogue des délégations, presets) viennent de src/build.py et src/panel_pays.py.
+   Les étapes et les conseils reprennent les pages /mun-classique/, /mun-proces/ et /mun-crise/ et les study guides. */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const track=n=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"clic-"+n,title:n,event:true})}catch(e){}};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-track]");if(t)track(t.dataset.track)});
+const D=JSON.parse($("#pd").textContent);
+const calme=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
+let lang="fr";
+const T=a=>a?(a[lang==="en"?1:0]||a[0]):"";
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const ico=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#g-'+n+'"/></svg>';
+/* un bouton : data-a = action, data-track = suivi */
+const B=(a,txt,cls,arg,tr)=>'<button type="button" class="'+(cls||"b")+'" data-a="'+a+'"'+(arg!=null?' data-v="'+esc(arg)+'"':"")+' data-track="panel-'+(tr||a.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()))+'">'+txt+"</button>";
+
+const TYPES={classique:["MUN classique","Classic MUN"],proces:["Procès","Trial"],crise:["Crise","Crisis"]};
+/* étapes : n = nom, d = ce qui s'y passe, ch = chronos proposés (le premier est réglé en entrant dans l'étape), tab = onglet ouvert, tips = conseils */
+const STEPS={
+classique:[
+ {n:["Accueil et règles","Welcome and rules"],d:["Chacun reçoit sa délégation et sa fiche pays.","Everyone receives their delegation and country brief."],ch:[ [["Accueil","Welcome"],600] ],
+  tips:[ ["On parle au nom de sa délégation, jamais en son nom propre : « La France estime que… », pas « je pense que… ».","You speak for your delegation, never for yourself: “France believes that…”, not “I think that…”."],["On lève sa pancarte pour parler, pour poser une motion et pour voter. C’est la présidence qui donne la parole.","You raise your placard to speak, to make a motion and to vote. The chair gives the floor."],["On ne sort pas de la date de la simulation : aucun argument ne peut s’appuyer sur ce qui s’est passé après.","You stay at the date of the simulation: no argument may rely on what happened afterwards."] ]},
+ {n:["Appel","Roll call"],d:["La présidence appelle chaque pays, qui répond « présente ».","The chair calls each country, which answers “present”."],ch:[],tab:"ap",
+  tips:[ ["Une délégation, une voix.","One delegation, one vote."],["Chacun représente un pays : on défend la position de son pays, pas son avis personnel, et on cherche des alliés.","Each represents a country, defends its position rather than a personal opinion, and looks for allies."] ]},
+ {n:["Discours d’ouverture","Opening speeches"],d:["Chaque délégation pose sa position. On repère ses alliés.","Each delegation sets out its position. Spot your allies."],ch:[ [["Discours","Speech"],60] ],tab:"sp",
+  tips:[ ["Une minute pour convaincre, en trois temps : le constat, la priorité, la proposition.","One minute to convince, in three parts: the situation, the priority, the proposal."],["Commencer un discours : « Monsieur le Président, chers collègues… »","Opening a speech: “Mr President, fellow delegates…”"],["On respecte son temps de parole. Le temps restant peut être cédé à la présidence ou à une autre délégation.","You keep to your speaking time. Remaining time can be yielded to the chair or to another delegation."] ]},
+ {n:["Débat modéré","Moderated debate"],d:["Sur un sujet précis, les orateurs prennent la parole tour à tour.","On a precise topic, speakers take the floor in turn."],ch:[ [["Orateur","Speaker"],60] ],tab:"mo",
+  tips:[ ["Une motion propose de changer ce que fait le comité. La présidence l’accepte ou la refuse, puis le comité vote.","A motion proposes to change what the committee does. The chair accepts or rejects it, then the committee votes."],["« La délégation du Japon propose un débat modéré de 10 minutes sur le FMI. »","“The delegation of Japan moves for a 10-minute moderated debate on the IMF.”"],["Point d’ordre : la procédure n’est pas respectée.","Point of order: the procedure is not being followed."],["Point d’information : une question à l’orateur, après son discours.","Point of information: a question to the speaker, after their speech."],["Point de privilège : un problème pratique. On n’entend pas, il fait froid…","Point of privilege: a practical problem. You can’t hear, it’s cold…"] ]},
+ {n:["Débat libre","Free debate"],d:["On se lève, on circule, on négocie et on rédige les projets de texte.","Everyone gets up, moves around, negotiates and drafts."],ch:[ [["Débat libre","Free debate"],900] ],tab:"mo",
+  tips:[ ["Au moins 3 délégations signent un projet de texte et le présentent ensemble. Les autres peuvent l’amender.","At least 3 delegations sign a draft and present it together. The others can amend it."],["« Nous pourrions soutenir votre texte si vous ajoutez un paragraphe sur… »","“We could support your text if you add a paragraph on…”"],["« Nos positions sont proches : rejoignez-nous comme signataires. »","“Our positions are close: join us as sponsors.”"],["Bloqué ? Allez voir un pays de votre bloc, ou proposez un amendement d’une phrase.","Stuck? Go and see a country in your bloc, or propose a one-sentence amendment."] ]},
+ {n:["Présentation des projets","Presenting the drafts"],d:["Les signataires lisent leur texte, puis répondent aux questions.","Sponsors read their text, then answer questions."],ch:[ [["Lecture","Reading"],120],[["Questions","Questions"],60] ],tab:"sp",
+  tips:[ ["Un texte en deux parties : le préambule (le constat) et le dispositif (les décisions, numérotées, une idée par paragraphe).","A text in two parts: the preamble (the findings) and the operative part (the decisions, numbered, one idea per paragraph)."],["Le préambule : Constatant, Préoccupés par, Rappelant, Reconnaissant.","The preamble: Noting, Concerned by, Recalling, Recognising."],["Le dispositif : Décide, Demande, Appelle, S’engage à.","The operative part: Decides, Requests, Calls upon, Commits to."] ]},
+ {n:["Amendements","Amendments"],d:["On ajoute, supprime ou modifie un paragraphe. Chaque amendement est voté.","A paragraph is added, removed or changed. Each amendment is voted on."],ch:[ [["Orateur","Speaker"],60] ],tab:"vo",
+  tips:[ ["Toute délégation peut proposer d’ajouter, de supprimer ou de modifier un paragraphe.","Any delegation can propose to add, remove or change a paragraph."],["« Sur ce point, notre délégation ne peut pas aller plus loin. »","“On this point, our delegation cannot go further.”"] ]},
+ {n:["Vote","Vote"],d:["Les projets sont votés dans l’ordre de présentation. Dès qu’un texte est adopté, la séance s’arrête là.","Drafts are voted in the order presented. As soon as one passes, the session ends there."],ch:[],tab:"vo",
+  tips:[ ["Un texte est adopté à la majorité simple. Une abstention ne compte ni pour ni contre.","A text passes by simple majority. An abstention counts neither for nor against."],["Une délégation, une voix.","One delegation, one vote."] ]},
+ {n:["Clôture","Closing"],d:["La présidence lève la séance.","The chair closes the session."],ch:[],tab:"re",tips:[ ["La présidence lève la séance.","The chair closes the session."] ]}
+],
+proces:[
+ {n:["Accueil","Welcome"],d:["Chacun reçoit son rôle.","Everyone receives their role."],ch:[ [["Accueil","Welcome"],600] ],tips:[ ["La règle d’or : on n’utilise que ce qui était connu à la date du procès.","The golden rule: only use what was known on the date of the trial."] ]},
+ {n:["Préparation","Preparation"],d:["Par équipes : accusation, défense, victimes, juges.","In teams: prosecution, defence, victims, judges."],ch:[ [["Préparation","Preparation"],900] ],tips:[ ["L’accusation attaque l’accusé, chef par chef. La défense le défend : l’acquittement, ou au moins le doute.","The prosecution attacks the defendant, count by count. The defence defends him: acquittal, or at least doubt."] ]},
+ {n:["Ouverture","Opening"],d:["Les juges ouvrent l’audience et lisent l’acte d’accusation.","The judges open the hearing and read the indictment."],ch:[ [["Ouverture","Opening"],300] ],tab:"ap",tips:[ ["« L’audience est ouverte. »","“The hearing is open.”"],["On parle aux juges : « Votre Honneur ». On dit « Maître » aux avocats.","You address the judges: “Your Honour”. Lawyers are addressed as “Counsel”."] ]},
+ {n:["Déclarations d’ouverture","Opening statements"],d:["L’accusation, puis la défense.","The prosecution, then the defence."],ch:[ [["Accusation","Prosecution"],120],[["Défense","Defence"],120] ],tab:"sp",tips:[ ["« L’accusation va démontrer que… »","“The prosecution will show that…”"],["On se lève pour parler. Un seul à la fois.","You stand to speak. One at a time."] ]},
+ {n:["Chefs d’accusation","The counts"],d:["Pour chaque chef : l’accusation, la défense, les questions de l’accusation puis des victimes, la défense interroge l’accusé, puis les juges.","For each count: prosecution, defence, questions from the prosecution then the victims, the defence questions the accused, then the judges."],ch:[ [["Accusation","Prosecution"],120],[["Défense","Defence"],120],[["Questions","Questions"],180],[["La défense interroge","Defence questions"],60],[["Juges","Judges"],120] ],tab:"sp",
+  tips:[ ["Objection : on se lève (« Objection, Votre Honneur ! »), on donne le motif en un mot, le juge tranche : retenue ou rejetée.","Objection: stand up (“Objection, Your Honour!”), give the ground in one word, the judge rules: sustained or overruled."],["Pas de bavardage : des notes écrites.","No chatting: pass written notes."],["Question suggestive : la réponse est dans la question. Spéculation : on demande de deviner.","Leading question: the answer is in the question. Speculation: asking someone to guess."],["Anachronisme : un fait connu après la date du procès.","Anachronism: a fact known after the date of the trial."] ]},
+ {n:["Témoin","Witness"],d:["Appelé à la barre pour éclairer les faits. Optionnel.","Called to the stand to shed light on the facts. Optional."],ch:[ [["Témoin","Witness"],300] ],tab:"sp",tips:[ ["Ouï-dire : « Quelqu’un m’a dit que… »","Hearsay: “Someone told me that…”"],["Intimidation : on agresse la personne. Déformation : on déforme ce qui a été dit.","Badgering: attacking the person. Misquoting: twisting what was said."] ]},
+ {n:["Réquisitoire et plaidoirie","Closing speeches"],d:["Le réquisitoire, la plaidoirie, puis la demande finale des victimes. L’accusé a le dernier mot.","The prosecution’s closing, the defence’s closing, then the victims’ final request. The accused has the last word."],ch:[ [["Réquisitoire","Prosecution’s closing"],120],[["Plaidoirie","Defence’s closing"],120],[["Demande des victimes","Victims’ request"],60] ],tab:"sp",tips:[ ["L’accusé parle en dernier.","The accused speaks last."],["« Nous parlons pour ceux qui ne peuvent plus parler. »","“We speak for those who can no longer speak.”"] ]},
+ {n:["Délibération et verdict","Deliberation and verdict"],d:["Les juges se retirent, décident à la majorité, puis rendent un verdict motivé.","The judges withdraw, decide by majority, then give a reasoned verdict."],ch:[ [["Délibération","Deliberation"],480],[["Verdict","Verdict"],300] ],tab:"re",tips:[ ["Des juges, pas de jury. Ils décident seuls, à la majorité.","Judges, no jury. They decide alone, by majority."],["Pas de peine, juste un verdict : coupable ou non coupable.","No sentence, only a verdict: guilty or not guilty."] ]}
+],
+crise:[
+ {n:["La situation","The situation"],d:["La cellule de crise présente le point de départ.","The crisis team presents the starting point."],ch:[],tab:"ap",tips:[ ["On joue souvent une personne (ministre, général, conseiller) plutôt qu’un pays, avec ses propres pouvoirs.","You often play a person (minister, general, adviser) rather than a country, with their own powers."],["Pas de long texte final : on agit vite, par directives.","No long final text: you act fast, through directives."] ]},
+ {n:["Le débat","The debate"],d:["Débat modéré, puis négociations pour rédiger des directives.","Moderated debate, then negotiations to draft directives."],ch:[ [["Débat modéré","Moderated debate"],300],[["Orateur","Speaker"],60] ],tab:"mo",tips:[ ["« Je propose un débat modéré de 5 minutes sur cette mise à jour. »","“I move a 5-minute moderated debate on this update.”"],["« Signez avec moi : seuls, nous n’avons pas les moyens d’agir. »","“Sign with me: alone, we cannot act.”"],["Une directive est un ordre écrit, envoyé à la cellule de crise. Elle dit qui agit, ce qui est fait, comment et pourquoi.","A directive is a written order sent to the crisis team. It says who acts, what is done, how and why."] ]},
+ {n:["Les directives","The directives"],d:["Votes des directives communes, envoi des directives personnelles.","Joint directives voted, personal directives sent."],ch:[],tab:"vo",tips:[ ["Directive commune : proposée par plusieurs membres, débattue puis votée. Si elle passe, tout le comité agit.","Joint directive: proposed by several members, debated then voted. If it passes, the whole committee acts."],["Directive personnelle : un membre utilise seul les pouvoirs de son personnage, sans le dire aux autres.","Personal directive: a member uses their character’s powers alone, without telling the others."] ]},
+ {n:["La mise à jour","The update"],d:["Les conséquences tombent, et tout recommence.","The consequences land, and it starts again."],ch:[],tips:[ ["La cellule de crise annonce ce qui vient de se passer : conséquences des directives, nouvel événement, fuite dans la presse. Le comité doit réagir.","The crisis team announces what has just happened: consequences of directives, a new event, a press leak. The committee must react."],["La crise continue jusqu’à la fin de la séance : il n’y a pas forcément de texte final.","The crisis runs until the end of the session: there isn’t necessarily a final text."] ]}
+]};
+const POINTS={o:["Point d’ordre","Point of order"],p:["Point de privilège personnel","Point of personal privilege"],i:["Point d’information","Point of information"]};
+const MOTIFS=[ ["Pertinence","Relevance"],["Question suggestive","Leading question"],["Spéculation","Speculation"],["Ouï-dire","Hearsay"],["Intimidation","Badgering"],["Déformation","Misquoting"],["Authenticité","Authenticity"],["Fiabilité","Reliability"],["Anachronisme","Anachronism"] ];
+const MOT={mod:["Débat modéré","Moderated debate"],lib:["Débat libre","Free debate"],proj:["Présentation d’un projet","Introducing a draft"],clo:["Clôture du débat","Closure of debate"],aut:["Autre motion","Other motion"]};
+
+/* ---------- état ---------- */
+let uid=1;
+const S={titre:null,conf:"",type:"classique",guide:"",preset:"",dels:[],sp:[],cur:null,quest:false,et:0,tour:1,chLab:null,
+  mo:[],motion:null,votes:[],log:[],pts:{o:0,p:0,i:0},point:null,
+  o:{neutre:false,marq:true,tips:true,son:false},tab:"sp",
+  fm:{k:"mod",ti:"",by:"",pm:1,ps:0,tm:10},fv:{ti:"",k:"res",seuil:"s",v:{}},cu:{n:"",nb:3,or:"h",c:["#7a0a0a","#f8f1e2","#55187a"]},q:"",cat:0,addSp:"",yl:""};
+const del=id=>S.dels.find(d=>d.id===id);
+const nom=d=>d?(d.custom?d.n[0]:T(d.n)):"";
+const presents=()=>S.dels.filter(d=>d.st!=="a");
+const tri=l=>l.slice().sort((a,b)=>nom(a).localeCompare(nom(b),lang));
+const maj=()=>Math.floor(presents().length/2)+1, deuxTiers=()=>Math.ceil(presents().length*2/3);
+const step=()=>STEPS[S.type][S.et];
+const journal=(k,t)=>S.log.push({h:new Date(),k,t});
+const sale=()=>S.dels.length||S.mo.length||S.votes.length||S.log.length;
+
+/* drapeau : code (image), bandes (dégradé) ou sigle */
+function sigle(n){const w=n.replace(/[’']/g," ").split(/[\s-]+/).filter(x=>x&&!/^(de|du|des|la|le|les|l|d|et|of|the|and|for)$/i.test(x));
+  if(w.length===1)return w[0].length<=5?w[0]:w[0].slice(0,2);return w.map(x=>x[0]).join("").slice(0,4)}
+function fl(d,cls){const f=d.f;let h="";
+  if(typeof f==="string")h='<img src="img/drapeaux/'+f+'.svg" alt="" loading="lazy">';
+  else if(f){const c=f.slice(1),dir=f[0]==="v"?"to right":"to bottom",p=100/c.length;
+    h='<i style="background:linear-gradient('+dir+","+c.map((x,i)=>x+" "+(p*i).toFixed(2)+"% "+(p*(i+1)).toFixed(2)+"%").join(",")+')"></i>'}
+  else return '<span class="fl sg '+(cls||"")+'">'+esc(sigle(nom(d)))+"</span>";
+  return '<span class="fl '+(cls||"")+'">'+h+"</span>"}
+
+/* ---------- chrono : calculé sur l'horloge réelle ---------- */
+const C={dur:60000,acc:0,t0:0,run:false,last:0,b15:false,b0:false};
+const ecoule=()=>C.acc+(C.run?Date.now()-C.t0:0);
+function chReset(sec){if(sec!=null)C.dur=sec*1000;C.acc=0;C.run=false;C.b15=C.b0=false;wake();tick(true)}
+function chToggle(){if(C.run){C.acc=ecoule();C.run=false}else{C.t0=Date.now();C.last=C.t0;C.run=true;if(S.point){S.point=null;rStage()}}wake();tick(true)}
+function chPause(){if(C.run){C.acc=ecoule();C.run=false;tick(true)}}
+let actx=null;
+function bip(f,n){if(!S.o.son)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.32;o.type="sine";o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.3)}}catch(e){}}
+function tick(force){
+  const now=Date.now();
+  if(C.run){const dt=now-C.last;C.last=now;
+    if(S.cur){const d=del(S.cur);if(d)d.t+=dt}
+    if(S.motion)S.motion.el+=dt}
+  else if(!force)return;
+  const el=ecoule(),ring=$("#ring");if(!ring)return;
+  const tm=$(".tm",ring),fg=$(".fg",ring);let cls="",txt,fr=1;
+  if(!C.dur){txt=mmss(Math.floor(el/1000));fr=1}
+  else{const r=C.dur-el;
+    if(r>0){txt=mmss(Math.ceil(r/1000));fr=r/C.dur;if(r<=15000)cls="warn";if(r<=15000&&C.run&&!C.b15&&C.dur>20000){C.b15=true;bip(660,1)}}
+    else{txt=(r<=-1000?"+":"")+mmss(Math.floor(-r/1000));fr=0;cls="over";if(C.run&&!C.b0){C.b0=true;bip(520,2)}}}
+  tm.textContent=txt;fg.style.strokeDashoffset=(339.3*(1-fr)).toFixed(1);
+  ring.className="ring "+cls+(C.run?"":" pause");
+  const go=$("#b-go");if(go){const t=C.run?["Pause","Pause"]:(el?["Reprendre","Resume"]:["Démarrer","Start"]);if(go.dataset.t!==t[0]+lang){go.dataset.t=t[0]+lang;go.textContent=T(t)}}
+  const mb=$("#mo-bar");if(mb&&S.motion&&S.motion.tot){const m=S.motion,r=m.tot*1000-m.el;
+    $("b",mb).textContent=(r<0?"+":"")+mmss(r<0?Math.floor(-r/1000):Math.ceil(r/1000));
+    $(".br i",mb).style.transform="scaleX("+Math.max(0,Math.min(1,r/(m.tot*1000))).toFixed(4)+")";
+    mb.className="mo-bar"+(r<=0?" over":r<=15000?" warn":"")}
+}
+setInterval(tick,200);
+/* l'écran reste allumé pendant la séance */
+let verrou=null;
+async function wake(){try{if(navigator.wakeLock&&!verrou&&document.visibilityState==="visible"){verrou=await navigator.wakeLock.request("screen");verrou.addEventListener("release",()=>{verrou=null})}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&sale())wake();tick(true)});
+
+/* ---------- rendu ---------- */
+function rTop(){
+  document.body.classList.toggle("neutre",S.o.neutre);document.body.classList.toggle("conf",!!S.conf);
+  $("#marque").textContent=S.conf||(S.o.neutre?"MUN Panel":"MUN’int · Panel");
+  $("#titre").textContent=S.titre?T(S.titre):"";$("#typ").textContent=T(TYPES[S.type]);
+  const g=$("#b-guide");g.hidden=!S.guide;if(S.guide)g.setAttribute("href","guide-"+S.guide+"/");
+  document.title=(S.conf||"MUN Panel")+(S.titre?" – "+T(S.titre):"")+(S.o.neutre?"":" – MUN’int");
+  $("#marq").hidden=!S.o.marq||!presents().length}
+function rSteps(){
+  $("#steps").innerHTML=STEPS[S.type].map((s,i)=>'<button type="button" class="st'+(i===S.et?" on":i<S.et?" fait":"")+'" data-a="etape" data-v="'+i+'" data-track="panel-etape-'+S.type+"-"+(i+1)+'"'+(i===S.et?' aria-current="step"':"")+"><i>"+(i+1)+"</i>"+esc(T(s.n))+"</button>").join("");
+  const on=$("#steps .on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
+  $("#st-x").hidden=!S.mo.some(m=>m.st==="att")}
+function rStage(){
+  const s=step(),d=del(S.cur),m=S.motion,pr=tri(presents());let h="";
+  h+='<p class="sg-et"><b>'+esc(T(s.n))+(S.type==="crise"&&S.tour>1?" · "+T(["tour ","round "])+S.tour:"")+"</b>"+(m?" · "+esc(m.ti||T(MOT[m.k])):S.chLab?" · "+esc(T(S.chLab)):"")+"</p>";
+  h+='<div class="sg-who">'+(d?fl(d,"cad")+"<h1>"+esc(nom(d))+"</h1>":"<h1>"+esc(m?(m.ti||T(MOT[m.k])):T(s.n))+"</h1>")+"</div>";
+  if(d&&S.quest)h+='<p class="sg-q">'+T(["Temps cédé aux questions","Time yielded to questions"])+"</p>";
+  if(!d&&!m)h+='<p class="hint">'+esc(T(s.d))+"</p>";
+  h+='<div class="ring-w"><div class="ring pause" id="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54"/></svg><div class="tm" role="timer">0:00</div></div></div>';
+  if(m&&m.tot)h+='<div class="mo-bar" id="mo-bar"><p><span>'+T(["Temps restant de la motion","Motion time remaining"])+(m.k==="mod"&&m.per?" · "+T(["orateur ","speaker "])+Math.min(m.nsp,m.n)+" / "+m.n:"")+'</span><b></b></p><div class="br"><i></i></div></div>';
+  if(S.point)h+='<div class="ban"><span>'+esc(T(S.point))+"</span>"+B("reprendre",T(["Reprendre","Resume"]),"b sm pri")+"</div>";
+  h+='<div class="row"><button type="button" class="b pri go" id="b-go" data-a="go" data-track="panel-chrono-demarrer"></button>'+B("raz",T(["Remettre à zéro","Reset"]),"b",null,"chrono-zero")+B("moins","−15 s","b",null,"chrono-moins")+B("plus","+15 s","b",null,"chrono-plus")+"</div>";
+  const ch=m?[]:s.ch;
+  h+='<div class="row"><span class="lb">'+T(["Chrono","Timer"])+"</span>"+ch.map((c,i)=>B("ch",esc(T(c[0]))+" "+mmss(c[1]),"b sm",i,"chrono-etape")).join("")
+    +[30,60,90,120,300].map(x=>B("dur",mmss(x),"b sm",x,"chrono-"+x)).join("")+"</div>";
+  if(d){h+='<div class="row"><span class="lb">'+T(["Céder","Yield"])+"</span>"+B("yChair",T(["à la présidence","to the chair"]),"b sm")+B("yQuest",T(["aux questions","to questions"]),"b sm")
+    +'<select class="in" id="yl" aria-label="'+T(["Céder à une délégation","Yield to a delegation"])+'"><option value="">'+T(["à une délégation…","to a delegation…"])+"</option>"+pr.filter(x=>x.id!==d.id).map(x=>'<option value="'+x.id+'">'+esc(nom(x))+"</option>").join("")+"</select>"
+    +B("finOr",T(["Fin de l’intervention","End of speech"]),"b sm")+"</div>"}
+  h+='<div class="row">'+Object.keys(POINTS).map(k=>B("point",esc(T(POINTS[k])),"b sm",k,"point-"+k)).join("")
+    +(S.type==="proces"?B("objection",T(["Objection !","Objection!"]),"b sm dng"):"")+(S.type==="crise"?B("ovFlash",T(["Flash info","News flash"]),"b sm dng",null,"flash-info"):"")
+    +(m?B("finMotion",T(["Terminer la motion","End the motion"]),"b sm"):"")+"</div>";
+  if(S.o.tips)h+='<div class="tips">'+ico("tip")+'<p id="tip"></p>'+B("tipSuiv",ico("nx"),"mini",null,"conseil-suivant")+"</div>";
+  $("#stage").innerHTML=h;tick(true);rTip(true);rMarqOn()}
+/* conseils : ceux de l'étape, qui tournent lentement (pas si les animations sont coupées) */
+let tipI=0,tipK="";
+function rTip(keep){const p=$("#tip");if(!p)return;const l=step().tips,k=S.type+S.et;if(k!==tipK){tipK=k;tipI=0}else if(!keep)tipI=(tipI+1)%l.length;
+  const set=()=>{p.textContent=T(l[tipI%l.length]);p.classList.remove("out")};
+  if(keep||calme)set();else{p.classList.add("out");setTimeout(set,900)}}
+if(!calme)setInterval(()=>{if(S.o.tips&&!document.hidden&&step().tips.length>1)rTip()},14000);
+
+const TABS=[ ["sp",["Orateurs","Speakers"]],["mo",["Motions","Motions"]],["ap",["Appel","Roll call"]],["vo",["Vote","Vote"]],["re",["Récap","Summary"]] ];
+function rSide(){
+  $("#tabs").innerHTML=TABS.map(t=>'<button type="button" role="tab" class="'+(S.tab===t[0]?"on":"")+'" aria-selected="'+(S.tab===t[0])+'" data-a="tab" data-v="'+t[0]+'" data-track="panel-onglet-'+t[0]+'">'+T(t[1])+"</button>").join("");
+  $("#pane").innerHTML=({sp:pSp,mo:pMo,ap:pAp,vo:pVo,re:pRe})[S.tab]();
+  const by=$("#fm-by");if(by)by.value=S.fm.by;majMo()}
+const vide=()=>'<p class="hint">'+T(["Aucune délégation pour l’instant.","No delegation yet."])+"</p>"+B("ovDel",T(["Ajouter des délégations","Add delegations"]),"b pri",null,"delegations-ajout");
+function pSp(){
+  if(!S.dels.length)return vide();
+  const pr=tri(presents()),libres=pr.filter(d=>S.sp.indexOf(d.id)<0);
+  let h="<h2>"+T(["Liste des orateurs","Speakers’ list"])+"</h2>";
+  h+='<div class="row" style="justify-content:flex-start"><select class="in" id="add-sp" style="flex:1;min-width:150px" aria-label="'+T(["Délégation","Delegation"])+'"><option value="">'+T(["Ajouter une délégation…","Add a delegation…"])+"</option>"+libres.map(d=>'<option value="'+d.id+'">'+esc(nom(d))+"</option>").join("")+"</select>"
+    +B("spTous",T(["Toutes","All"]),"b sm")+B("spVider",T(["Vider","Clear"]),"b sm")+"</div>";
+  h+=B("spSuiv",T(["Orateur suivant","Next speaker"])+" "+ico("nx"),"b pri",null,"orateur-suivant");
+  h+=S.sp.length?'<div class="li">'+S.sp.map((id,i)=>{const d=del(id);return '<div class="it"><span class="no">'+(i+1)+"</span>"+fl(d)+'<span class="nm">'+esc(nom(d))+'</span><span class="x">'
+      +'<button type="button" class="mini" data-a="spUp" data-v="'+i+'" data-track="panel-orateur-monter" aria-label="Monter"'+(i?"":" disabled")+">"+ico("up")+'</button><button type="button" class="mini" data-a="spDn" data-v="'+i+'" data-track="panel-orateur-descendre" aria-label="Descendre"'+(i<S.sp.length-1?"":" disabled")+">"+ico("dn")
+      +'</button><button type="button" class="mini" data-a="spDel" data-v="'+i+'" data-track="panel-orateur-retirer" aria-label="Retirer">'+ico("x")+"</button></span></div>"}).join("")+"</div>"
+    :'<p class="hint">'+T(["La liste est vide.","The list is empty."])+"</p>";
+  h+="<h3>"+T(["Donner la parole directement","Give the floor directly"])+'</h3><div class="chips">'+pr.map(d=>'<button type="button" class="chip" data-a="parole" data-v="'+d.id+'" data-track="panel-parole">'+fl(d)+'<span class="n">'+esc(nom(d))+"</span></button>").join("")+"</div>";
+  return h}
+function pMo(){
+  const f=S.fm,pr=tri(presents()),att=S.mo.filter(m=>m.st==="att"),win=S.mo.filter(m=>m.st==="ado"&&!m.fin&&S.motion!==m),hist=S.mo.filter(m=>m.st!=="att");
+  let h="<h2>"+T(["Nouvelle motion","New motion"])+"</h2>";
+  h+='<div class="g2"><label class="f">'+T(["Type","Type"])+'<select class="in" id="fm-k">'+Object.keys(MOT).map(k=>'<option value="'+k+'"'+(f.k===k?" selected":"")+">"+T(MOT[k])+"</option>").join("")+"</select></label>"
+    +'<label class="f">'+T(["Proposée par","Moved by"])+'<select class="in" id="fm-by"><option value="">–</option>'+pr.map(d=>'<option value="'+d.id+'">'+esc(nom(d))+"</option>").join("")+"</select></label></div>";
+  h+='<label class="f">'+T(["Titre ou sujet","Title or topic"])+'<input class="in" id="fm-ti" maxlength="90" value="'+esc(f.ti)+'"></label>';
+  h+='<div class="g3" id="fm-t"><label class="f">'+T(["Par orateur (min)","Per speaker (min)"])+'<input class="in" id="fm-pm" type="number" min="0" max="30" value="'+f.pm+'"></label><label class="f">'+T(["Par orateur (s)","Per speaker (s)"])+'<input class="in" id="fm-ps" type="number" min="0" max="59" step="5" value="'+f.ps+'"></label><label class="f">'+T(["Temps total (min)","Total time (min)"])+'<input class="in" id="fm-tm" type="number" min="0" max="180" value="'+f.tm+'"></label></div>';
+  h+='<div class="row" style="justify-content:space-between"><span class="hint" id="fm-n"></span>'+B("moAdd",T(["Ajouter la motion","Add the motion"]),"b pri",null,"motion-ajouter")+"</div>";
+  win.forEach(m=>{h+='<div class="card win"><span class="tag ok">'+T(["Motion adoptée","Motion passed"])+"</span>"+moTxt(m)+B("moGo",T(["Lancer le chrono","Start the timer"]),"b pri",m.id,"motion-lancer")+"</div>"});
+  if(S.motion)h+='<div class="card win"><span class="tag ok">'+T(["En cours","In progress"])+"</span>"+moTxt(S.motion)+B("finMotion",T(["Terminer la motion","End the motion"]),"b sm")+"</div>";
+  if(att.length){h+="<h2>"+T(["Motions à voter","Motions to vote"])+'</h2><p class="hint">'+T(["Majorité simple : ","Simple majority: "])+maj()+T([" voix sur "," votes out of "])+presents().length+T([" présents. La première adoptée l’emporte."," present. The first to pass wins."])+"</p>";
+    att.forEach((m,i)=>{h+='<div class="card">'+moTxt(m)+'<div class="row" style="justify-content:space-between"><span class="cnt"><span class="hint">'+T(["Pour","For"])+"</span>"+'<button type="button" class="mini" data-a="moMoins" data-v="'+m.id+'" data-track="panel-motion-voix-moins" aria-label="Moins">−</button><b>'+m.pour+'</b><button type="button" class="mini" data-a="moPlus" data-v="'+m.id+'" data-track="panel-motion-voix-plus" aria-label="Plus">+</button></span>'
+      +'<span class="x" style="display:flex;gap:6px">'+B("moOui",T(["Adoptée","Passed"]),"b sm"+(m.pour>=maj()?" on":""),m.id,"motion-adoptee")+B("moNon",T(["Rejetée","Failed"]),"b sm",m.id,"motion-rejetee")+'<button type="button" class="mini" data-a="moSup" data-v="'+m.id+'" data-track="panel-motion-supprimer" aria-label="Supprimer">'+ico("x")+"</button></span></div></div>"})}
+  if(hist.length){h+="<h2>"+T(["Historique des motions","Motion history"])+"</h2>";
+    hist.slice().reverse().forEach(m=>{h+='<div class="card">'+moTag(m)+moTxt(m)+"</div>"})}
+  return h}
+const moTag=m=>m.st==="ado"?'<span class="tag ok" style="align-self:flex-start">'+T(["Adoptée","Passed"])+(m.pour?" · "+m.pour+T([" pour"," for"]):"")+"</span>":m.st==="rej"?'<span class="tag ko" style="align-self:flex-start">'+T(["Rejetée","Failed"])+(m.pour?" · "+m.pour+T([" pour"," for"]):"")+"</span>":'<span class="tag" style="align-self:flex-start">'+T(["Non votée","Not voted"])+"</span>";
+function moTxt(m){const d=del(m.by);return '<p class="tt">'+esc(m.ti||T(MOT[m.k]))+'</p><p class="mt"><span>'+T(MOT[m.k])+"</span>"+(d?"<span>"+T(["par ","by "])+esc(nom(d))+"</span>":"")
+  +(m.per?"<span>"+mmss(m.per)+T([" par orateur"," per speaker"])+"</span>":"")+(m.tot?"<span>"+mmss(m.tot)+T([" au total"," in total"])+"</span>":"")+(m.n?"<span>"+m.n+T([" orateurs"," speakers"])+"</span>":"")+"</p>"}
+function majMo(){const f=S.fm,z=$("#fm-t");if(!z)return;const avecT=f.k==="mod"||f.k==="lib"||f.k==="aut";
+  z.hidden=!avecT;$("#fm-pm").closest("label").hidden=$("#fm-ps").closest("label").hidden=f.k==="lib";
+  const per=f.pm*60+f.ps,tot=f.tm*60;
+  $("#fm-n").textContent=(f.k==="mod"||f.k==="aut")&&per>0&&tot>0?Math.floor(tot/per)+T([" orateurs"," speakers"]):""}
+function pAp(){
+  if(!S.dels.length)return vide();
+  const l=tri(S.dels),n=presents().length;
+  let h="<h2>"+T(["Appel","Roll call"])+'</h2><div class="stats"><div><b>'+n+"</b>"+T(["présents","present"])+"</div><div><b>"+(n?maj():0)+"</b>"+T(["majorité simple","simple majority"])+"</div><div><b>"+(n?deuxTiers():0)+"</b>"+T(["deux tiers","two thirds"])+"</div></div>";
+  h+='<div class="row" style="justify-content:flex-start">'+B("apTous",T(["Tous présents","All present"]),"b sm")+B("apRaz",T(["Recommencer l’appel","Restart roll call"]),"b sm")+"</div>";
+  h+='<div class="li">'+l.map(d=>'<div class="it">'+fl(d)+'<span class="nm">'+esc(nom(d))+'</span><span class="seg">'
+    +[ ["p",["Présent","Present"],"P"],["pv",["Présent et votant","Present and voting"],"PV"],["a",["Absent","Absent"],"A"] ].map(x=>'<button type="button" class="'+(d.st===x[0]?"on"+(x[0]==="a"?" non":""):"")+'" data-a="appel" data-v="'+d.id+":"+x[0]+'" data-track="panel-appel-'+x[0]+'" title="'+T(x[1])+'" aria-label="'+T(x[1])+'">'+x[2]+"</button>").join("")+"</span></div>").join("")+"</div>";
+  h+='<p class="hint">P : '+T(["présent","present"])+" · PV : "+T(["présent et votant (ne peut pas s’abstenir)","present and voting (cannot abstain)"])+" · A : "+T(["absent","absent"])+"</p>";
+  return h}
+const VK={res:["Résolution","Resolution"],dir:["Directive","Directive"],ame:["Amendement","Amendment"],ver:["Verdict","Verdict"],aut:["Autre vote","Other vote"]};
+function compte(){let p=0,c=0,a=0;presents().forEach(d=>{const v=S.fv.v[d.id];if(v==="p")p++;else if(v==="c")c++;else if(v==="a")a++});return {p,c,a,r:presents().length-p-c-a}}
+function pVo(){
+  if(!S.dels.length)return vide();
+  const f=S.fv,l=tri(presents()),k=compte(),seuil=f.seuil==="t"?deuxTiers():maj();
+  let h="<h2>"+T(["Vote nominal","Roll-call vote"])+"</h2>";
+  h+='<div class="g2"><label class="f">'+T(["Texte voté","Text voted"])+'<select class="in" id="fv-k">'+Object.keys(VK).map(x=>'<option value="'+x+'"'+(f.k===x?" selected":"")+">"+T(VK[x])+"</option>").join("")+"</select></label>"
+    +'<label class="f">'+T(["Seuil","Threshold"])+'<select class="in" id="fv-s"><option value="s"'+(f.seuil==="s"?" selected":"")+">"+T(["Majorité simple","Simple majority"])+" ("+maj()+')</option><option value="t"'+(f.seuil==="t"?" selected":"")+">"+T(["Deux tiers","Two thirds"])+" ("+deuxTiers()+")</option></select></label></div>";
+  h+='<label class="f">'+T(["Titre","Title"])+'<input class="in" id="fv-ti" maxlength="90" value="'+esc(f.ti)+'"></label>';
+  h+='<div class="stats"><div><b>'+k.p+"</b>"+T(["pour","for"])+"</div><div><b>"+k.c+"</b>"+T(["contre","against"])+"</div><div><b>"+k.a+"</b>"+T(["abstentions","abstentions"])+"</div></div>";
+  h+='<p class="hint">'+(k.r?k.r+T([" délégations n’ont pas encore voté. "," delegations have not voted yet. "]):"")+T(["Il faut ","It takes "])+seuil+T([" voix pour adopter."," votes to pass."])+" "+(k.p>=seuil?'<span class="tag ok">'+T(["Adopté","Passed"])+"</span>":k.r?"":'<span class="tag ko">'+T(["Rejeté","Failed"])+"</span>")+"</p>";
+  h+='<div class="li">'+l.map(d=>'<div class="it">'+fl(d)+'<span class="nm">'+esc(nom(d))+'</span><span class="seg">'
+    +[ ["p",["Pour","For"],"oui"],["c",["Contre","Against"],"non"],["a",["Abst.","Abst."],""] ].map(x=>'<button type="button" class="'+(f.v[d.id]===x[0]?"on "+x[2]:"")+'" data-a="voix" data-v="'+d.id+":"+x[0]+'" data-track="panel-vote-'+x[0]+'"'+(x[0]==="a"&&d.st==="pv"?" disabled title=\""+T(["Présent et votant","Present and voting"])+'"':"")+">"+T(x[1])+"</button>").join("")+"</span></div>").join("")+"</div>";
+  h+='<div class="row" style="justify-content:flex-start">'+B("voFin",T(["Enregistrer le vote","Record the vote"]),"b pri",null,"vote-enregistrer")+B("voRaz",T(["Effacer","Clear"]),"b sm",null,"vote-effacer")+"</div>";
+  if(S.votes.length){h+="<h2>"+T(["Votes de la séance","Votes of the session"])+"</h2>";S.votes.slice().reverse().forEach(v=>{h+='<div class="card"><span class="tag '+(v.ok?"ok":"ko")+'" style="align-self:flex-start">'+T(v.ok?["Adopté","Passed"]:["Rejeté","Failed"])+'</span><p class="tt">'+esc(v.ti||T(VK[v.k]))+'</p><p class="mt"><span>'+T(VK[v.k])+"</span><span>"+v.p+T([" pour"," for"])+"</span><span>"+v.c+T([" contre"," against"])+"</span><span>"+v.a+T([" abst."," abst."])+"</span><span>"+T(["seuil ","threshold "])+v.seuil+"</span></p></div>"})}
+  return h}
+function pRe(){
+  const l=S.dels.slice().sort((a,b)=>b.t-a.t),mx=Math.max(1,...l.map(d=>d.t));
+  let h="<h2>"+T(["Récap de la séance","Session summary"])+'</h2><div class="row" style="justify-content:flex-start">'+B("imprimer",T(["Imprimer le récap","Print the summary"]),"b pri")+B("neuve",T(["Nouvelle séance","New session"]),"b sm",null,"nouvelle-seance")+"</div>";
+  h+="<h3>"+T(["Temps de parole par délégation","Speaking time per delegation"])+"</h3>";
+  h+=l.length?'<div class="bars">'+l.map(d=>'<div class="l"><span>'+esc(nom(d))+(d.st==="a"?" ("+T(["absent","absent"])+")":"")+'</span><i style="width:'+Math.round(d.t/mx*100)+'%"></i><b>'+mmss(Math.round(d.t/1000))+"</b></div>").join("")+"</div>":'<p class="hint">–</p>';
+  h+="<h3>Motions</h3>"+(S.mo.length?S.mo.map(m=>'<div class="card">'+(m.st==="att"?'<span class="tag" style="align-self:flex-start">'+T(["À voter","To vote"])+"</span>":moTag(m))+moTxt(m)+"</div>").join(""):'<p class="hint">–</p>');
+  h+="<h3>Votes</h3>"+(S.votes.length?S.votes.map(v=>'<div class="card"><p class="tt">'+esc(v.ti||T(VK[v.k]))+" : "+T(v.ok?["adopté","passed"]:["rejeté","failed"])+'</p><p class="mt"><span>'+v.p+T([" pour"," for"])+"</span><span>"+v.c+T([" contre"," against"])+"</span><span>"+v.a+T([" abst."," abst."])+"</span></p></div>").join(""):'<p class="hint">–</p>');
+  h+="<h3>Points</h3><p class=\"hint\">"+Object.keys(POINTS).map(k=>T(POINTS[k])+" : "+S.pts[k]).join(" · ")+"</p>";
+  if(S.log.length)h+="<h3>"+T(["Journal","Log"])+'</h3><div class="li">'+S.log.slice().reverse().map(x=>'<p class="hint">'+heure(x.h)+" · "+esc(T(x.t))+"</p>").join("")+"</div>";
+  return h}
+const heure=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+function rImp(){
+  const l=tri(S.dels).sort((a,b)=>b.t-a.t),ST={p:["présent","present"],pv:["présent et votant","present and voting"],a:["absent","absent"]};
+  let h="<h1>"+esc(S.conf||(S.o.neutre?"MUN Panel":"MUN’int"))+"</h1><p><b>"+esc(S.titre?T(S.titre):"")+"</b></p><p>"+T(TYPES[S.type])+" · "+new Date().toLocaleDateString(lang==="en"?"en-GB":"fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+presents().length+T([" délégations présentes"," delegations present"])+"</p>";
+  h+="<h2>"+T(["Temps de parole par délégation","Speaking time per delegation"])+"</h2><table><tr><th>"+T(["Délégation","Delegation"])+"</th><th>"+T(["Appel","Roll call"])+"</th><th>"+T(["Temps de parole","Speaking time"])+"</th><th>"+T(["Interventions","Speeches"])+"</th></tr>"+l.map(d=>"<tr><td>"+esc(nom(d))+"</td><td>"+(d.st?T(ST[d.st]):"–")+"</td><td>"+mmss(Math.round(d.t/1000))+"</td><td>"+d.nb+"</td></tr>").join("")+"</table>";
+  h+="<h2>Motions</h2>"+(S.mo.length?"<table><tr><th>Motion</th><th>"+T(["Proposée par","Moved by"])+"</th><th>"+T(["Temps","Time"])+"</th><th>"+T(["Résultat","Result"])+"</th></tr>"+S.mo.map(m=>"<tr><td>"+esc(m.ti||T(MOT[m.k]))+" ("+T(MOT[m.k])+")</td><td>"+esc(nom(del(m.by))||"–")+"</td><td>"+(m.tot?mmss(m.tot):"–")+(m.per?" ("+mmss(m.per)+T([" par orateur"," per speaker"])+")":"")+"</td><td>"+T(m.st==="ado"?["Adoptée","Passed"]:m.st==="rej"?["Rejetée","Failed"]:m.st==="nv"?["Non votée","Not voted"]:["À voter","To vote"])+(m.pour?" ("+m.pour+T([" pour"," for"])+")":"")+"</td></tr>").join("")+"</table>":"<p>–</p>");
+  h+="<h2>Votes</h2>"+(S.votes.length?S.votes.map(v=>"<p><b>"+esc(v.ti||T(VK[v.k]))+"</b> ("+T(VK[v.k])+") : "+T(v.ok?["adopté","passed"]:["rejeté","failed"])+", "+v.p+T([" pour"," for"])+", "+v.c+T([" contre"," against"])+", "+v.a+T([" abstentions"," abstentions"])+", "+T(["seuil ","threshold "])+v.seuil+".<br>"+T(["Pour","For"])+" : "+(v.lp.map(esc).join(", ")||"–")+"<br>"+T(["Contre","Against"])+" : "+(v.lc.map(esc).join(", ")||"–")+"<br>"+T(["Abstention","Abstention"])+" : "+(v.la.map(esc).join(", ")||"–")+"</p>").join(""):"<p>–</p>");
+  h+="<h2>Points</h2><p>"+Object.keys(POINTS).map(k=>T(POINTS[k])+" : "+S.pts[k]).join(" · ")+"</p>";
+  if(S.log.length)h+="<h2>"+T(["Journal","Log"])+"</h2>"+S.log.map(x=>"<p>"+heure(x.h)+" · "+esc(T(x.t))+"</p>").join("");
+  $("#imp").innerHTML=h}
+/* bande défilante des délégations présentes */
+function rMarq(){
+  const pr=tri(presents()),tr=$("#marq .tr");rTop();if(!pr.length||!S.o.marq){tr.innerHTML="";return}
+  const un=pr.map(d=>'<span class="pz" data-d="'+d.id+'">'+fl(d,"cad")+esc(nom(d))+"</span>").join("");
+  const rep=calme?1:Math.max(1,Math.ceil(14/pr.length));
+  tr.innerHTML=calme?un:un.repeat(rep*2);tr.style.setProperty("--d",Math.max(24,pr.length*rep*4)+"s");rMarqOn()}
+function rMarqOn(){$$("#marq .pz").forEach(p=>p.classList.toggle("on",+p.dataset.d===S.cur))}
+function rAll(){rTop();rSteps();rStage();rSide();rMarq()}
+
+/* ---------- fenêtres ---------- */
+let ovK="";
+function ouvre(k,lg){ovK=k;$("#box").className="box"+(lg?" lg":"");$("#ov").classList.add("on");rOv()}
+function ferme(){ovK="";$("#ov").classList.remove("on");$("#box").innerHTML=""}
+const tete=t=>'<div class="box-h"><h2>'+t+"</h2>"+'<button type="button" class="b ic" data-a="ferme" data-track="panel-fermer" aria-label="Fermer">'+ico("x")+"</button></div>";
+function rOv(){const b=$("#box");if(ovK==="start")b.innerHTML=oStart();else if(ovK==="del"){b.innerHTML=oDel();const q=$("#q");q.value=S.q;rCat()}else if(ovK==="set")b.innerHTML=oSet();else if(ovK==="flash")b.innerHTML=oFlash()}
+function oStart(){
+  let h=tete(T(["Nouvelle séance","New session"]))+'<p class="hint">'+T(["Rien n’est enregistré : la séance se perd si on recharge la page.","Nothing is saved: the session is lost if the page is reloaded."])+"</p>";
+  if(D.presets.length)h+="<h3>"+T(["Simulations du club","Club simulations"])+'</h3><div class="pre">'+D.presets.map(p=>'<button type="button" data-a="preset" data-v="'+p.id+'" data-track="panel-preset-'+p.id+'"><span class="no">'+esc(p.no?"N° "+p.no:T(["Prochaine simulation","Next simulation"]))+" · "+T(TYPES[p.type])+"</span><b>"+esc(T(p.titre))+"</b><span>"+(p.dels.length?p.dels.length+T([" délégations"," delegations"]):T(["Délégations à ajouter","Delegations to add"]))+(p.guide?" · study guide":"")+"</span></button>").join("")+"</div>";
+  h+="<h3>"+T(["Séance vide","Blank session"])+'</h3><div class="row" style="justify-content:flex-start">'+Object.keys(TYPES).map(k=>B("vierge",T(TYPES[k]),"b",k,"seance-"+k)).join("")+"</div>";
+  return h}
+function oDel(){
+  let h=tete(T(["Délégations","Delegations"]));
+  h+='<div class="chips" id="mes">'+mesChips()+"</div>";
+  h+='<input class="in" id="q" type="search" autocomplete="off" placeholder="'+T(["Chercher : Allemagne, Germany, FMI…","Search: Germany, Allemagne, IMF…"])+'" aria-label="'+T(["Chercher","Search"])+'">';
+  h+='<div class="row" style="justify-content:flex-start" id="cats"></div><div class="cat" id="cat"></div>';
+  const c=S.cu;
+  h+="<h3>"+T(["Délégation sur mesure","Custom delegation"])+'</h3><div class="cu"><label class="f">'+T(["Nom","Name"])+'<input class="in" id="cu-n" maxlength="40" value="'+esc(c.n)+'"></label>'
+    +'<label class="f" style="flex:0 1 110px">'+T(["Bandes","Bands"])+'<select class="in" id="cu-nb"><option value="2"'+(c.nb===2?" selected":"")+'>2</option><option value="3"'+(c.nb===3?" selected":"")+">3</option></select></label>"
+    +'<label class="f" style="flex:0 1 150px">'+T(["Sens","Direction"])+'<select class="in" id="cu-or"><option value="h"'+(c.or==="h"?" selected":"")+">"+T(["Horizontales","Horizontal"])+'</option><option value="v"'+(c.or==="v"?" selected":"")+">"+T(["Verticales","Vertical"])+"</option></select></label>"
+    +[0,1,2].map(i=>'<input type="color" id="cu-c'+i+'" value="'+c.c[i]+'" aria-label="'+T(["Couleur ","Colour "])+(i+1)+'"'+(i===2&&c.nb===2?" hidden":"")+">").join("")
+    +'<span id="cu-pv">'+fl({f:[c.or].concat(c.c.slice(0,c.nb)),n:["",""]},"cad")+"</span>"+B("cuAdd",T(["Ajouter","Add"]),"b pri",null,"delegation-sur-mesure")+"</div>";
+  h+='<div class="row" style="justify-content:flex-end">'+B("ferme",T(["Terminé","Done"]),"b pri",null,"delegations-termine")+"</div>";
+  return h}
+const mesChips=()=>S.dels.length?tri(S.dels).map(d=>'<span class="chip">'+fl(d)+'<span class="n">'+esc(nom(d))+'</span><button type="button" data-a="delSup" data-v="'+d.id+'" data-track="panel-delegation-retirer" aria-label="Retirer">×</button></span>').join(""):'<span class="hint">'+T(["Aucune délégation : choisissez-les ci-dessous.","No delegation: pick them below."])+"</span>";
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ");
+function rCat(){
+  const q=norm(S.q.trim());
+  $("#cats").innerHTML=D.cats.map((c,i)=>B("cat",T(c.n),"b sm"+(!q&&S.cat===i?" on":""),i,"categorie-"+c.k)).join("");
+  let l=[];D.cats.forEach((c,ci)=>{if(q||ci===S.cat)c.items.forEach((it,ii)=>{if(!q||norm(it.n[0]).indexOf(q)>=0||norm(it.n[1]).indexOf(q)>=0)l.push([ci,ii,it])})});
+  const pris={};S.dels.forEach(d=>{if(d.key)pris[d.key]=1});
+  $("#cat").innerHTML=l.length?l.map(x=>'<button type="button" class="'+(pris[x[0]+":"+x[1]]?"on":"")+'" data-a="delTog" data-v="'+x[0]+":"+x[1]+'" data-track="panel-delegation-choisir">'+fl({f:x[2].f,n:x[2].n})+'<span class="n">'+esc(T(x[2].n))+"</span></button>").join(""):'<p class="hint">'+T(["Rien trouvé. Créez une délégation sur mesure ci-dessous.","Nothing found. Create a custom delegation below."])+"</p>"}
+function oSet(){
+  const o=S.o,sw=(k,t,s)=>'<label class="sw"><span>'+T(t)+(s?"<small>"+T(s)+"</small>":"")+'</span><input type="checkbox" data-o="'+k+'"'+(o[k]?" checked":"")+"></label>";
+  let h=tete(T(["Paramètres","Settings"]));
+  h+='<div class="g2"><label class="f">'+T(["Type de séance","Session type"])+'<select class="in" id="set-type">'+Object.keys(TYPES).map(k=>'<option value="'+k+'"'+(S.type===k?" selected":"")+">"+T(TYPES[k])+"</option>").join("")+"</select></label>"
+    +'<label class="f">'+T(["Sujet de la séance","Session topic"])+'<input class="in" id="set-titre" maxlength="90" value="'+esc(S.titre?T(S.titre):"")+'"></label></div>';
+  h+='<label class="f">'+T(["Nom de votre conférence (remplace le logo)","Name of your conference (replaces the logo)"])+'<input class="in" id="set-conf" maxlength="40" value="'+esc(S.conf)+'"></label>';
+  h+='<label class="sw"><span>'+T(["Style MUN’int","MUN’int style"])+"<small>"+T(["Coupé : thème neutre, sans logo ni champagne. Le lien /panel?neutre l’ouvre directement.","Off: neutral theme, no logo or champagne. The link /panel?neutre opens it directly."])+'</small></span><input type="checkbox" data-o="neutre" data-inv="1"'+(o.neutre?"":" checked")+"></label>";
+  h+=sw("marq",["Bande défilante des délégations","Scrolling band of delegations"])+sw("tips",["Conseils","Tips"],["Astuces et règles du débat, selon l’étape.","Tips and rules of debate, by step."])+sw("son",["Bip du chrono","Timer beep"],["Un bip doux à 15 secondes de la fin et à zéro.","A soft beep 15 seconds before the end and at zero."]);
+  h+='<p class="hint">'+T(["Barre espace : lancer ou mettre en pause le chrono.","Space bar: start or pause the timer."])+"</p>";
+  h+='<div class="row" style="justify-content:space-between">'+B("neuve",T(["Nouvelle séance","New session"]),"b",null,"nouvelle-seance")+B("ferme",T(["Terminé","Done"]),"b pri",null,"parametres-termine")+"</div>";
+  return h}
+function oFlash(){return tete(T(["Flash info","News flash"]))+'<label class="f">'+T(["Annonce de la cellule de crise","Announcement from the crisis team"])+'<textarea class="in" id="fl-t" rows="4" maxlength="240"></textarea></label><div class="row" style="justify-content:flex-end">'+B("flash",T(["Afficher en plein écran","Show full screen"]),"b pri",null,"flash-afficher")+"</div>"}
+function montreFlash(h,obj){const f=$("#flash");f.className="flash on"+(obj?" obj":"");f.innerHTML=h}
+function fermeFlash(){const f=$("#flash");f.className="flash";f.innerHTML=""}
+
+/* ---------- actions ---------- */
+function majUrl(){try{const p=[];if(S.o.neutre)p.push("neutre");if(S.preset)p.push("preset="+encodeURIComponent(S.preset));if(S.conf)p.push("conf="+encodeURIComponent(S.conf));history.replaceState(null,"",location.pathname+(p.length?"?"+p.join("&"):""))}catch(e){}}
+function ajoute(ci,ii){const it=D.cats[ci].items[ii],key=ci+":"+ii;if(S.dels.some(d=>d.key===key))return;S.dels.push({id:uid++,key,f:it.f,n:it.n,st:null,t:0,nb:0})}
+function retire(id){S.dels=S.dels.filter(d=>d.id!==id);S.sp=S.sp.filter(x=>x!==id);delete S.fv.v[id];if(S.cur===id){S.cur=null;S.quest=false}}
+function vider(){chReset();S.dels=[];S.sp=[];S.cur=null;S.quest=false;S.et=0;S.tour=1;S.chLab=null;S.mo=[];S.motion=null;S.votes=[];S.log=[];S.pts={o:0,p:0,i:0};S.point=null;S.fv={ti:"",k:"res",seuil:"s",v:{}};S.titre=null;S.guide="";S.preset=""}
+function entre(i){S.et=i;S.chLab=null;const s=step();if(!S.motion){if(s.ch.length){S.chLab=s.ch.length>1?s.ch[0][0]:null;chReset(s.ch[0][1])}else chReset(0)}
+  if(s.tab&&S.dels.length)S.tab=s.tab;if(S.type==="proces"&&S.fv.k==="res")S.fv.k="ver";if(S.type==="crise"&&S.fv.k==="res")S.fv.k="dir"}
+function charge(id){const p=D.presets.find(x=>x.id===id);if(!p)return false;vider();S.titre=p.titre;S.type=p.type;S.guide=p.guide;S.preset=p.id;p.dels.forEach(x=>ajoute(x[0],x[1]));S.fv.k="res";entre(0);S.tab=S.dels.length?"ap":"sp";return true}
+function parole(id,garde){const d=del(id);if(!d)return;S.cur=id;S.quest=false;d.nb++;S.sp=S.sp.filter(x=>x!==id);
+  if(S.motion&&S.motion.k==="mod")S.motion.nsp++;
+  if(!garde){const m=S.motion;chReset(m&&m.per?m.per:null)}}
+const A={
+  ferme,ovDel(){ouvre("del",true)},ovSet(){ouvre("set")},ovFlash(){ouvre("flash")},
+  plein(){const e=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else if(e.requestFullscreen)e.requestFullscreen();else document.body.classList.toggle("plein")}catch(x){document.body.classList.toggle("plein")}},
+  preset(b){charge(b.dataset.v);ferme();majUrl();rAll();if(!S.dels.length)ouvre("del",true)},
+  vierge(b){vider();S.type=b.dataset.v;entre(0);ferme();majUrl();rAll();ouvre("del",true)},
+  neuve(){if(sale()&&!confirm(T(["Effacer la séance en cours ?","Erase the current session?"])))return;vider();entre(0);majUrl();rAll();ouvre("start")},
+  suiv(){const n=STEPS[S.type].length;if(S.et<n-1)entre(S.et+1);else if(S.type==="crise"){S.tour++;entre(1)}else return;journal("e",step().n);rAll()},
+  etape(b){entre(+b.dataset.v);rAll()},
+  tab(b){S.tab=b.dataset.v;rSide()},
+  go(){chToggle()},raz(){chReset();},moins(){C.dur=Math.max(0,C.dur-15000);C.b0=C.b15=false;tick(true)},plus(){C.dur+=15000;C.b0=C.b15=false;tick(true)},
+  dur(b){S.chLab=null;chReset(+b.dataset.v);rStage()},
+  ch(b){const c=step().ch[+b.dataset.v];S.chLab=c[0];chReset(c[1]);rStage()},
+  point(b){const k=b.dataset.v;chPause();S.pts[k]++;S.point=POINTS[k];journal("p",POINTS[k]);rStage();if(S.tab==="re")rSide()},
+  reprendre(){S.point=null;rStage();if(!C.run)chToggle()},
+  objection(){chPause();journal("o",["Objection","Objection"]);
+    montreFlash("<h2>"+T(["Objection !","Objection!"])+'</h2><div class="row">'+MOTIFS.map((m,i)=>B("motif",T(m),"b",i,"objection-motif")).join("")+'</div><p id="ob-m"></p><div class="row">'+B("objFin",T(["Retenue","Sustained"]),"b pri",1,"objection-retenue")+B("objFin",T(["Rejetée","Overruled"]),"b",0,"objection-rejetee")+"</div>",true)},
+  motif(b){$("#ob-m").textContent=T(MOTIFS[+b.dataset.v]);$("#ob-m").dataset.i=b.dataset.v},
+  objFin(b){const i=$("#ob-m").dataset.i,m=i!=null?MOTIFS[+i]:null,ok=b.dataset.v==="1";
+    journal("o",["Objection"+(m?" ("+m[0]+")":"")+(ok?" retenue":" rejetée"),"Objection"+(m?" ("+m[1]+")":"")+(ok?" sustained":" overruled")]);fermeFlash();if(S.tab==="re")rSide()},
+  flash(){const t=$("#fl-t").value.trim();if(!t)return;chPause();journal("f",["Flash info : "+t,"News flash: "+t]);ferme();
+    montreFlash("<h2>"+T(["Flash info","News flash"])+"</h2><p>"+esc(t)+'</p><div class="row">'+B("flashFin",T(["Fermer","Close"]),"b",null,"flash-fermer")+"</div>");if(S.tab==="re")rSide()},
+  flashFin(){fermeFlash()},
+  tipSuiv(){rTip()},
+  /* orateurs */
+  spTous(){tri(presents()).forEach(d=>{if(S.sp.indexOf(d.id)<0&&d.id!==S.cur)S.sp.push(d.id)});rSide()},
+  spVider(){S.sp=[];rSide()},
+  spUp(b){const i=+b.dataset.v;if(i>0){const x=S.sp.splice(i,1)[0];S.sp.splice(i-1,0,x);rSide()}},
+  spDn(b){const i=+b.dataset.v;if(i<S.sp.length-1){const x=S.sp.splice(i,1)[0];S.sp.splice(i+1,0,x);rSide()}},
+  spDel(b){S.sp.splice(+b.dataset.v,1);rSide()},
+  spSuiv(){if(!S.sp.length){S.cur=null;S.quest=false;chReset();rStage();return}parole(S.sp[0]);rStage();rSide()},
+  parole(b){parole(+b.dataset.v);rStage();rSide()},
+  yChair(){const d=del(S.cur);journal("y",[nom(d)+" cède son temps à la présidence",nom(d)+" yields to the chair"]);S.cur=null;S.quest=false;chReset();rStage()},
+  yQuest(){const d=del(S.cur);S.quest=true;journal("y",[nom(d)+" cède son temps aux questions",nom(d)+" yields to questions"]);rStage()},
+  finOr(){S.cur=null;S.quest=false;chReset();rStage()},
+  /* motions */
+  moAdd(){const f=S.fm,per=f.k==="mod"||f.k==="aut"?f.pm*60+f.ps:0,tot=f.k==="mod"||f.k==="lib"||f.k==="aut"?f.tm*60:0;
+    if(f.k==="mod"&&(!per||!tot||per>tot))return;if(f.k==="lib"&&!tot)return;
+    S.mo.push({id:uid++,k:f.k,ti:f.ti.trim(),by:+f.by||0,per,tot,n:per&&tot?Math.floor(tot/per):0,st:"att",pour:0,el:0,nsp:0,fin:false});f.ti="";rSide();rSteps()},
+  moPlus(b){const m=S.mo.find(x=>x.id===+b.dataset.v);if(m.pour<presents().length)m.pour++;rSide()},
+  moMoins(b){const m=S.mo.find(x=>x.id===+b.dataset.v);if(m.pour>0)m.pour--;rSide()},
+  moOui(b){const m=S.mo.find(x=>x.id===+b.dataset.v);m.st="ado";S.mo.forEach(x=>{if(x.st==="att")x.st="nv"});journal("m",["Motion adoptée : "+(m.ti||MOT[m.k][0]),"Motion passed: "+(m.ti||MOT[m.k][1])]);rSide();rSteps()},
+  moNon(b){const m=S.mo.find(x=>x.id===+b.dataset.v);m.st="rej";rSide();rSteps()},
+  moSup(b){S.mo=S.mo.filter(x=>x.id!==+b.dataset.v);rSide();rSteps()},
+  moGo(b){const m=S.mo.find(x=>x.id===+b.dataset.v);if(S.motion)S.motion.fin=true;S.motion=m;S.cur=null;S.quest=false;S.chLab=null;
+    if(m.k==="mod"||(m.k==="aut"&&m.per))chReset(m.per);else if(m.tot)chReset(m.tot);else chReset(0);
+    if(m.k==="mod")S.tab="sp";rStage();rSide();if(m.k!=="mod")chToggle()},
+  finMotion(){if(S.motion){S.motion.fin=true;S.motion=null}S.cur=null;S.quest=false;entre(S.et);rStage();rSide()},
+  /* appel */
+  appel(b){const p=b.dataset.v.split(":"),d=del(+p[0]);d.st=d.st===p[1]?null:p[1];if(d.st==="a"){S.sp=S.sp.filter(x=>x!==d.id);if(S.cur===d.id){S.cur=null;S.quest=false;rStage()}}rSide();rMarq()},
+  apTous(){S.dels.forEach(d=>{if(!d.st)d.st="p"});rSide();rMarq()},
+  apRaz(){S.dels.forEach(d=>d.st=null);rSide();rMarq()},
+  /* vote */
+  voix(b){const p=b.dataset.v.split(":");if(S.fv.v[p[0]]===p[1])delete S.fv.v[p[0]];else S.fv.v[p[0]]=p[1];rSide()},
+  voRaz(){S.fv.v={};S.fv.ti="";rSide()},
+  voFin(){const f=S.fv,k=compte();if(!(k.p+k.c+k.a))return;const seuil=f.seuil==="t"?deuxTiers():maj(),qui=x=>tri(presents()).filter(d=>f.v[d.id]===x).map(nom);
+    const v={ti:f.ti.trim(),k:f.k,seuil,p:k.p,c:k.c,a:k.a,ok:k.p>=seuil,lp:qui("p"),lc:qui("c"),la:qui("a")};S.votes.push(v);
+    journal("v",[(v.ti||VK[v.k][0])+(v.ok?" : adopté":" : rejeté")+" ("+v.p+" pour, "+v.c+" contre)",(v.ti||VK[v.k][1])+(v.ok?": passed":": failed")+" ("+v.p+" for, "+v.c+" against)"]);f.v={};f.ti="";rSide()},
+  imprimer(){rImp();window.print()},
+  /* délégations */
+  cat(b){S.cat=+b.dataset.v;S.q="";$("#q").value="";rCat()},
+  delTog(b){const p=b.dataset.v.split(":"),key=b.dataset.v,d=S.dels.find(x=>x.key===key);if(d)retire(d.id);else ajoute(+p[0],+p[1]);$("#mes").innerHTML=mesChips();rCat();rAll()},
+  delSup(b){retire(+b.dataset.v);$("#mes").innerHTML=mesChips();rCat();rAll()},
+  cuAdd(){const c=S.cu,n=c.n.trim();if(!n)return;S.dels.push({id:uid++,key:"",custom:true,f:[c.or].concat(c.c.slice(0,c.nb)),n:[n,n],st:null,t:0,nb:0});c.n="";$("#cu-n").value="";$("#mes").innerHTML=mesChips();rAll()}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled&&A[b.dataset.a]){A[b.dataset.a](b);if(sale())wake()}
+  else if(e.target.id==="ov"&&ovK!=="start")ferme()});
+/* champs : l'état suit la saisie, sans tout redessiner */
+document.addEventListener("input",e=>{const t=e.target,id=t.id,num=(v,mx)=>Math.max(0,Math.min(mx,parseInt(v,10)||0));
+  if(id==="q"){S.q=t.value;rCat()}
+  else if(id==="fm-ti")S.fm.ti=t.value;else if(id==="fm-pm"){S.fm.pm=num(t.value,30);majMo()}else if(id==="fm-ps"){S.fm.ps=num(t.value,59);majMo()}else if(id==="fm-tm"){S.fm.tm=num(t.value,180);majMo()}
+  else if(id==="fv-ti")S.fv.ti=t.value;
+  else if(id==="cu-n")S.cu.n=t.value;else if(/^cu-c\d$/.test(id)){S.cu.c[+id.slice(4)]=t.value;cuPv()}
+  else if(id==="set-conf"){S.conf=t.value.trim();rTop();majUrl()}
+  else if(id==="set-titre"){const v=t.value.trim();S.titre=v?[v,v]:null;rTop()}});
+function cuPv(){const c=S.cu;$("#cu-pv").innerHTML=fl({f:[c.or].concat(c.c.slice(0,c.nb)),n:["",""]},"cad");$("#cu-c2").hidden=c.nb===2}
+document.addEventListener("change",e=>{const t=e.target,id=t.id;
+  if(id==="fm-k"){S.fm.k=t.value;majMo()}else if(id==="fm-by")S.fm.by=t.value;
+  else if(id==="fv-k")S.fv.k=t.value;else if(id==="fv-s"){S.fv.seuil=t.value;rSide()}
+  else if(id==="add-sp"){const v=+t.value;if(v&&S.sp.indexOf(v)<0)S.sp.push(v);rSide()}
+  else if(id==="yl"){const a=del(S.cur),b=del(+t.value);if(a&&b){journal("y",[nom(a)+" cède son temps à "+nom(b),nom(a)+" yields to "+nom(b)]);parole(b.id,true);rStage();rSide()}}
+  else if(id==="cu-nb"){S.cu.nb=+t.value;cuPv()}else if(id==="cu-or"){S.cu.or=t.value;cuPv()}
+  else if(id==="set-type"){S.type=t.value;S.tour=1;entre(0);rAll()}
+  else if(t.dataset.o){const k=t.dataset.o;S.o[k]=t.dataset.inv?!t.checked:t.checked;if(k==="neutre")majUrl();if(k==="son"&&S.o.son)bip(660,1);rAll()}});
+/* clavier : espace = chrono, Échap = fermer */
+document.addEventListener("keydown",e=>{const t=e.target,champ=/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+  if(e.key==="Escape"){if($("#flash").classList.contains("on")){if(!$("#flash").classList.contains("obj"))fermeFlash()}else if(ovK&&ovK!=="start")ferme();return}
+  if((e.key===" "||e.code==="Space")&&!champ&&!ovK&&!$("#flash").classList.contains("on")&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(t.blur&&t!==document.body)t.blur();if(!e.repeat){chToggle();track("panel-chrono-espace")}}});
+document.addEventListener("fullscreenchange",()=>document.body.classList.toggle("plein",!!document.fullscreenElement));
+/* alerte avant de quitter ou recharger : la séance n'est pas enregistrée */
+window.addEventListener("beforeunload",e=>{if(sale()){e.preventDefault();e.returnValue=""}});
+
+/* ---------- langue (seule chose mémorisée) ---------- */
+function setLang(l){lang=l==="en"?"en":"fr";document.documentElement.lang=lang;document.body.classList.toggle("lang-fr",lang==="fr");document.body.classList.toggle("lang-en",lang==="en");
+  $("#b-fr").classList.toggle("on",lang==="fr");$("#b-en").classList.toggle("on",lang==="en");try{localStorage.setItem("munint-lang",lang)}catch(e){}rAll();if(ovK)rOv()}
+$("#b-fr").addEventListener("click",()=>setLang("fr"));$("#b-en").addEventListener("click",()=>setLang("en"));
+try{const s=localStorage.getItem("munint-lang");if(s==="en")lang="en"}catch(e){}
+
+/* ---------- départ : /panel?neutre, /panel?preset=04, /panel?conf=… ---------- */
+const P=new URLSearchParams(location.search);
+if(P.has("neutre"))S.o.neutre=true;
+if(P.get("conf"))S.conf=P.get("conf").slice(0,40);
+const pre=P.get("preset");
+if(!(pre&&charge(pre)))entre(0);
+setLang(lang);majUrl();
+if(!S.preset)ouvre("start");else if(!S.dels.length)ouvre("del",true);
 }
 </script>
 </body>

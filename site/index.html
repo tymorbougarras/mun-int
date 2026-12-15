@@ -254,6 +254,8 @@ body.home .foot{display:none}
 .ph-head+.band:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(70% 380px at 50% 0%,rgba(255,250,236,.7),transparent 75%)}
 .ph-head h1{position:relative;z-index:2;font-size:clamp(46px,7.4vw,112px);line-height:.98}
 .ph-head h1 .A{display:inline}
+.ph-head .wrap:has(.panel-b){display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 28px}
+.panel-b{position:relative;z-index:2;color:var(--lil);margin-bottom:clamp(4px,1vw,14px)}
 
 .ph-head .mix .S{color:var(--lil)}
 .ph-head .mix .A{color:#fff}
@@ -1206,6 +1208,7 @@ body.menu-on .menu .contact3{opacity:1;transform:none}
 <main class="page" id="p-simulations">
 <section class="ph-head"><div class="wrap">
   <h1 class="mix rise d1"><span class="A"><span class="fr">Nos</span><span class="en">Our</span></span> <span class="S">simulations</span></h1>
+  <a class="btn ghost panel-b rise d2" href="panel/" data-track="simulations-mun-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 4 6 6M10 7.5l6 6M11.8 5.7l-4 4 6 6 4-4M9.8 11.7 3 18.5 5.5 21l6.8-6.8M14 21h7"/></svg>MUN Panel</a>
 </div></section>
 
 <section class="paper band"><div class="wrap"><div class="sims"><article class="sim" id="sim-04"><div class="sim-p"><div class="hang"><svg class="str" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 36 L100 5 L196 36"/><circle cx="100" cy="5" r="4"/></svg><div class="fr-frame"><div><img src="img/affiche_g20.jpg" alt="Affiche : La crise financière de 2008" loading="lazy"></div></div></div></div><div class="sim-card"><div class="meta"><span class="no">N° 04</span><span class="fmt"><span class="fr">Classique · G20</span><span class="en">Classic · G20</span></span></div><h3><span class="fr">La crise financière de 2008</span><span class="en">The 2008 financial crisis</span></h3><p class="w"><span><span class="fr">Jeu. 3 déc. 2026</span><span class="en">Thu. 3 Dec 2026</span></span><span>18h – 20h</span><span>Amphi 10</span></p><p class="d"><span class="fr">Washington, 14 novembre 2008. Les vingt délégations du G20 doivent s’accorder sur une déclaration commune pour sauver l’économie mondiale et éviter une nouvelle crise.</span><span class="en">Washington, 14 November 2008. The twenty G20 delegations must agree on a joint declaration to rescue the world economy and prevent another crisis.</span></p><ul class="awards"><li class="aw b" data-who="zeinab"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#7a0a0a"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c"/><circle cx="12" cy="15" r="7.2" fill="#d9b46a" stroke="#a37a34" stroke-width="1.2"/><circle cx="12" cy="15" r="5.2" fill="none" stroke="#fff3d6" stroke-width=".8" opacity=".7"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#fff8e6"/></svg></span><span class="who"><b>Zeinab</b><em>Best Delegate</em></span><span class="dl"><span><span class="fr">Japon</span><span class="en">Japan</span></span><span class="fl"><img src="img/drapeaux/jp.svg" alt="" width="30" height="22" loading="lazy"></span></span></li><li class="aw m" data-who="timothé"><span class="sy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#4a185c" opacity=".35"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#4a185c" opacity=".55"/><circle cx="12" cy="15" r="7.2" fill="#f3ecf6" stroke="#4a185c" stroke-width="1.4"/><path d="M12 11.3l1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 17.23l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z" fill="#4a185c"/></svg></span><span class="who"><b>Timothé</b><em><span class="fr">Mention honorable</span><span class="en">Honourable mention</span></em></span><span class="dl"><span><span class="fr">États-Unis</span><span class="en">United States</span></span><span class="fl"><img src="img/drapeaux/us.svg" alt="" width="30" height="22" loading="lazy"></span></span></li></ul><div class="sim-go"><a class="btn ink sm" href="guide-g20/" data-track="galerie-guide-g20"><span class="fr">Lire le study guide</span><span class="en">Read the study guide</span> →</a></div></div></article>
@@ -1387,6 +1390,7 @@ function go(h,anim){
 const racine=new URL("./",document.baseURI).pathname;
 const urlDe=h=>h==="accueil"?"./":h+"/";
 function pageDeLUrl(){const hs=location.hash.slice(1);
+  if(/\/panel$/.test(location.pathname)){location.replace(location.pathname+"/"+location.search);return "accueil"}
   if(hs&&(pages.indexOf(hs)>=0||alias[hs])){try{history.replaceState(null,"",urlDe(hs))}catch(e){}return hs}
   let p=location.pathname;p=p.indexOf(racine)===0?p.slice(racine.length):"";p=p.replace(/index\.html$/,"").replace(/\/+$/,"");
   if(p&&pages.indexOf(p)<0&&!alias[p]){try{history.replaceState(null,"","./")}catch(e){}return "accueil"}
@@ -1770,3 +1774,4 @@ go(pageDeLUrl());
 </script>
 </body>
 </html>
+

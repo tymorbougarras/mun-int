@@ -14,7 +14,7 @@ for(const [n,opt] of [['pc',{viewport:{width:1440,height:900},deviceScaleFactor:
     const wide=[...on.querySelectorAll('*')].filter(e=>{const s=getComputedStyle(e);if(s.position==='fixed'||e.closest('.marq,.ghost-word,.rd-scroll,.subnav,.tabs'))return false;const r=e.getBoundingClientRect();return r.width>0&&(r.right>W+1||r.left<-1)}).slice(0,4).map(e=>e.tagName+'.'+e.className+' '+Math.round(e.getBoundingClientRect().right));
     const imgs=[...document.querySelectorAll('img')].filter(i=>i.getAttribute("src")&&i.complete&&i.naturalWidth===0&&i.loading!=="lazy").map(i=>i.src);
     const ids=new Set([...document.querySelectorAll('main.page')].map(m=>m.id.slice(2)));const al=["mun-classique","mun-proces","mun-crise"];
-    const dead=[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(v=>/^#|^[a-z0-9-]+\/$/.test(v)).map(v=>v.replace(/^#|\/$/g,'')).filter(h=>h&&!ids.has(h)&&!al.includes(h));
+    const dead=[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(v=>/^#|^[a-z0-9-]+\/$/.test(v)).map(v=>v.replace(/^#|\/$/g,'')).filter(h=>h&&!ids.has(h)&&!al.includes(h)&&h!=="panel");
     const nolink=[...document.querySelectorAll('a')].filter(a=>!a.getAttribute('href')).map(a=>a.outerHTML.slice(0,80));
     return {page:on.id,over:document.documentElement.scrollWidth-W,wide,imgs,dead:[...new Set(dead)],nolink,h:document.documentElement.scrollHeight,vh:innerHeight}});
   rep.push(n+' '+pg+' '+JSON.stringify(r));
@@ -47,6 +47,12 @@ for(const [n,opt] of [['pc',{viewport:{width:1440,height:900},deviceScaleFactor:
  // navigation par clic avec rideau
  await p.goto(URL);await p.waitForTimeout(2300);
  if(n==='pc'){await p.click('.links a[href="contact/"]');await p.waitForTimeout(2300);rep.push(n+' clic nav -> '+await p.evaluate(()=>document.querySelector('main.page.on').id+' '+location.pathname));}
+ // MUN Panel (page à part) : départ, preset G20, débordements, boutons sans data-track. Parcours complet : tests/panel.js
+ await p.goto(URL+'panel/');await p.waitForTimeout(700);await p.screenshot({path:`apercus/v3-${n}-panel-depart.png`});
+ await p.click('[data-a="preset"][data-v="04"]');await p.click('[data-a="etape"][data-v="2"]');await p.click('[data-a="spTous"]');await p.click('[data-a="spSuiv"]');await p.waitForTimeout(500);
+ rep.push(n+' panel '+JSON.stringify(await p.evaluate(()=>({over:document.documentElement.scrollWidth-innerWidth,delegations:document.querySelectorAll('#pane .chip').length,
+   imgs:[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.loading!=="lazy").map(i=>i.src),sansTrack:[...document.querySelectorAll('button,a')].filter(e=>!e.dataset.track).length}))));
+ await p.screenshot({path:`apercus/v3-${n}-panel.png`,fullPage:true});
  await c.close();
 }
 console.log(rep.join('\n'));console.log('ERREURS:',JSON.stringify(errs));await b.close()})();
