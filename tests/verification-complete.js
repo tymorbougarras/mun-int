@@ -49,8 +49,8 @@ for(const [n,opt] of [['pc',{viewport:{width:1440,height:900},deviceScaleFactor:
  if(n==='pc'){await p.click('.links a[href="contact/"]');await p.waitForTimeout(2300);rep.push(n+' clic nav -> '+await p.evaluate(()=>document.querySelector('main.page.on').id+' '+location.pathname));}
  // MUN Panel (page à part) : départ, preset G20, débordements, boutons sans data-track. Parcours complet : tests/panel.js
  await p.goto(URL+'panel/');await p.waitForTimeout(700);await p.screenshot({path:`apercus/v3-${n}-panel-depart.png`});
- await p.click('[data-a="preset"][data-v="04"]');await p.click('[data-a="etape"][data-v="2"]');await p.click('[data-a="spTous"]');await p.click('[data-a="spSuiv"]');await p.waitForTimeout(500);
- rep.push(n+' panel '+JSON.stringify(await p.evaluate(()=>({over:document.documentElement.scrollWidth-innerWidth,delegations:document.querySelectorAll('#pane .chip').length,
+ await p.click('[data-a="preset"][data-v="04"]');await p.waitForTimeout(400);await p.click('[data-a="suiv"]');await p.click('[data-a="suiv"]');await p.click('[data-a="spTous"]');await p.click('[data-a="spSuiv"]');await p.waitForTimeout(500);
+ rep.push(n+' panel '+JSON.stringify(await p.evaluate(()=>({over:document.documentElement.scrollWidth-innerWidth,delegations:document.querySelectorAll('#pane .it').length,
    imgs:[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.loading!=="lazy").map(i=>i.src),sansTrack:[...document.querySelectorAll('button,a')].filter(e=>!e.dataset.track).length}))));
  await p.screenshot({path:`apercus/v3-${n}-panel.png`,fullPage:true});
  await c.close();
