@@ -313,6 +313,9 @@ body.scroll .fr{display:block;border-radius:10px}
 body.scroll #uiNav button{display:none}
 body.scroll .fr .hd>*,body.scroll .fr .bd>*,body.scroll .fr .cv>*{animation:none}
 @media(prefers-reduced-motion:reduce){.fr.cur *{animation:none!important}}
+*,*::before,*::after{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+::selection{background:transparent;color:inherit}
+:focus:not(:focus-visible){outline:none}
 @media print{
  html,body{background:#07090e;overflow:visible;height:auto}
  .ui,#bar{display:none!important}
@@ -417,6 +420,7 @@ $('#deck').addEventListener('touchend',e=>{if(document.body.classList.contains('
 $('#deck').addEventListener('click',e=>{if(document.body.classList.contains('scroll'))return;go(cur+(e.clientX>(document.documentElement.clientWidth||innerWidth)*.3?1:-1))});
 let idle=0;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(!document.body.classList.contains('scroll'))document.body.classList.add('idle')},3500)};
 ['mousemove','touchstart','keydown'].forEach(t=>addEventListener(t,wake,{passive:true}));
+['selectstart','copy','cut','dragstart','contextmenu'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 addEventListener('resize',fit);addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1,false));
 fit();go((parseInt(location.hash.slice(1))||1)-1,false);wake();
 }
