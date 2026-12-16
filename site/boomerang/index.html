@@ -883,6 +883,15 @@ body[data-view=home] #foot{display:none}
 @media(hover:hover) and (pointer:fine){.anim .iph.ph2{animation:ph2 13s ease-in-out infinite}}
 @keyframes ph2{0%,100%{transform:perspective(1400px) rotateX(6deg) rotateY(-17deg) rotateZ(-3deg)}50%{transform:perspective(1400px) rotateX(6deg) rotateY(-3deg) rotateZ(-3deg)}}
 @media(hover:none){.scr .gl:not(.sheet){-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* ===== nothing on the page can be selected or copied (except what you type in a field) ===== */
+*,*::before,*::after{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text}
+::selection{background:transparent;color:inherit}
+input::selection,textarea::selection{background:rgba(91,141,255,.35)}
+:focus:not(:focus-visible){outline:none}
+img,svg,a{-webkit-user-drag:none}
+/* full reset button of the demo remote */
+#dev .dfr{width:100%;margin-top:14px;background:rgba(255,69,58,.16);box-shadow:inset 0 0 0 1px rgba(255,69,58,.45);color:#ff9d96}
 </style>
 </head>
 <body>
@@ -1245,7 +1254,7 @@ body[data-view=home] #foot{display:none}
     <h4>Simulate a finder</h4>
     <div class="dg"><button data-d="scan">Scans the sticker</button><button data-d="msg">Sends a message</button><button data-d="notify">Taps “Notify me”</button><button data-d="scan10">+10 scans</button></div>
     <h4>Data</h4>
-    <div class="dg"><button data-d="add">Add a sticker</button><button data-d="color">Next sticker colour</button><button data-d="clear">Empty inbox</button><button data-d="reset">Reset everything</button></div>
+    <div class="dg"><button data-d="add">Add a sticker</button><button data-d="color">Next sticker colour</button><button data-d="clear">Empty inbox</button><button data-d="reset">Reset the data</button></div>
   </section>
   <section data-pane="pages" hidden>
     <h4>Website</h4>
@@ -1267,6 +1276,7 @@ body[data-view=home] #foot{display:none}
     <h4>Panel</h4>
     <div class="dg"><button data-d="hide">Hide the Dev button</button><button data-d="close">Close</button></div>
   </section>
+  <button class="dfr" data-d="full">Full reset: everything back to the very start</button>
   <p class="dft">Shortcuts: type “boom” to open or close, N for the next step. On a phone, tap the footer logo 3 times.</p>
 </aside>
 <div id="rc" hidden role="status"><span class="rcw" id="rcWho"></span><span class="rct" id="rcTxt"></span><button id="rcNext">Next</button><button class="rci" id="rcOpen" aria-label="Open the demo remote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg></button><button class="rci" id="rcX" aria-label="Stop the story">×</button></div>
@@ -1706,6 +1716,7 @@ $('#rcNext').onclick=()=>stAuto?play():stNext();
 $('#rcOpen').onclick=()=>{devT(true);devTab('story')};
 $('#rcX').onclick=()=>{if(!$('#scan').hidden)scanStop();stReset();toast('Story stopped. The sticker is private again')};
 $('#devBtn').onclick=()=>devT();
+['selectstart','copy','cut','dragstart','contextmenu'].forEach(t=>document.addEventListener(t,e=>{if(!e.target.closest||!e.target.closest('input,textarea'))e.preventDefault()}));
 let typed='';addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Escape')devT(false);
  if((e.key==='n'||e.key==='N')&&typed.slice(-3).toLowerCase()!=='boo'&&(!$('#dev').hidden||!$('#rc').hidden)&&$('#scan').hidden){stNext();typed='';return}
  typed=(typed+e.key).slice(-4).toLowerCase();if(typed==='boom'){$('#devBtn').hidden=false;devT()}});
@@ -1742,6 +1753,7 @@ const intro=()=>{itv.forEach(clearTimeout);const sp=$('#splash');sp.getAnimation
 const motion=on=>{document.body.classList.toggle('anim',on);document.body.classList.toggle('noanim',!on);R0.classList.toggle('force',on)};
 $('#dev').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;const d=b.dataset.d,i=S.sel,ph=innerWidth<=900;
  if(ph&&['site','account','phone','login','logout','buy','found','discover','go-order','go-faq'].includes(d))devT(false);
+ if(d==='full'){try{localStorage.removeItem('boomTheme')}catch(x){}try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}scrollTo(0,0);location.reload();return}
  if(d==='next')return stNext();
  if(d==='play')return play();
  if(d.startsWith('st-')){if(stp<0)stI=S.sel;stAuto=false;return stRun(+d.slice(3))}
