@@ -832,6 +832,51 @@ body[data-view=home] #foot{display:none}
 #scan .sc-row button:active{transform:scale(.96)}
 @media(max-height:520px){#scan .sc-zoom{display:none}#scan footer{gap:8px;padding-bottom:10px}}
 @media(max-width:430px){#scan .sc-t{display:none}}
+/* ===== demo remote v2: tabs, story steps, mini remote ===== */
+#dev{padding-bottom:14px}
+#dev .dh{gap:10px}
+#dev .dh h3{font:800 16px Montserrat,sans-serif;margin-right:auto}
+#dev .dst{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.08);font:700 12px "Open Sans",sans-serif;color:#cfd6e6;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+#dev .dst::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#34c759}
+#dev .dst.pending::before{background:#ffb020}#dev .dst.lost::before{background:#ff453a}
+#dev .dtabs{position:sticky;top:64px;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:14px;background:rgba(30,32,40,.96);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);margin-bottom:10px}
+#dev .dtabs button{position:relative;z-index:1;min-height:36px;background:none;box-shadow:none;border-radius:10px;color:#aab2c3;font-size:13px;font-weight:700;transition:color .25s}
+#dev .dtabs button[aria-selected=true]{color:#fff}
+#dev .dlens{position:absolute;z-index:0;left:4px;top:4px;bottom:4px;width:calc(25% - 2px);border-radius:10px;background:linear-gradient(180deg,#3d74ff,#1650e6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:transform .4s var(--spring)}
+#dev section>p{margin:2px 0 10px}
+#dev section>h4:first-child{margin-top:4px}
+#dev .dsteps{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+#dev .dsteps button{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:left;min-height:46px;padding:6px 10px 6px 8px;font-weight:600;line-height:1.3}
+#dev .dsteps i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 12.5px Montserrat,sans-serif;font-style:normal;background:rgba(255,255,255,.1);transition:background .3s}
+#dev .dsteps em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 7px;border-radius:999px;background:rgba(91,141,255,.18);color:#a9c3ff}
+#dev .dsteps em.ow{background:rgba(52,199,89,.16);color:#7fe3a0}
+#dev .dsteps li.done button{opacity:.62}
+#dev .dsteps li.done i{background:#34c759;color:#04230e}
+#dev .dsteps li.now button{background:rgba(22,80,230,.32);box-shadow:inset 0 0 0 1.5px #5b8dff}
+#dev .dsteps li.now i{background:#fff;color:#0b2a8f}
+#dev .dg+.dg{margin-top:6px}
+#dev section .w{margin-top:0}
+#dev button:disabled{opacity:.45}
+#dev .dsw{display:flex;flex-wrap:wrap;gap:8px}
+#dev .dsw button{width:36px;min-height:36px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),inset 0 2px 3px rgba(255,255,255,.4),inset 0 -3px 5px rgba(0,0,0,.2)}
+#dev .dsw button[aria-pressed=true]{outline:2.5px solid #fff;outline-offset:2px}
+#dev .dft{margin:14px 0 0;font-size:12px;color:#7d8698}
+@media(max-width:900px){#dev{max-height:74dvh}}
+/* mini remote: stays on screen while the story plays */
+#rc{position:fixed;z-index:60;left:20px;bottom:20px;display:flex;align-items:center;gap:10px;max-width:min(520px,calc(100vw - 40px));min-height:56px;padding:8px 8px 8px 12px;border-radius:999px;color:#fff;background:rgba(14,15,20,.78);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.1),0 18px 44px -14px rgba(0,0,0,.7);animation:rcIn .5s var(--spring) both}
+@keyframes rcIn{from{transform:translateY(30px) scale(.9);opacity:0}}
+#rc .rcw{flex:none;font:800 11px Montserrat,sans-serif;padding:5px 9px;border-radius:999px;background:rgba(91,141,255,.22);color:#a9c3ff}
+#rc .rcw.ow{background:rgba(52,199,89,.18);color:#7fe3a0}
+#rc .rct{flex:1;min-width:0;font:600 13.5px/1.3 "Open Sans",sans-serif}
+#rc button{flex:none;min-height:40px;border:0;border-radius:999px;padding:0 16px;background:linear-gradient(180deg,#3d74ff,#1650e6);color:#fff;font:700 14px "Open Sans",sans-serif;cursor:pointer;transition:transform .3s var(--spring)}
+#rc button:active{transform:scale(.93)}
+#rc button:disabled{opacity:.5}
+#rc .rci{width:40px;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:20px}
+#rc .rci svg{width:18px;height:18px}
+@media(max-width:900px){#rc{left:12px;right:12px;max-width:none;bottom:calc(88px + env(safe-area-inset-bottom,0px));border-radius:24px;display:grid;grid-template-columns:1fr auto auto auto;gap:8px;padding:12px 10px 10px 14px}
+ #rc .rct{grid-column:1/-1;font-size:14px}#rc .rcw{justify-self:start;align-self:center}}
+@media(min-width:1100px){body.dev-on .view,body.dev-on #foot{margin-right:404px}}
+.dev-on #rc{display:none}
 </style>
 </head>
 <body>
@@ -855,7 +900,7 @@ body[data-view=home] #foot{display:none}
     </div>
     <div class="nr">
       <button class="ib" id="themeBtn" aria-label="Switch light or dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
-      <button class="ib" id="devBtn" aria-expanded="false" aria-controls="dev" aria-label="Developer cheat panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg></button>
+      <button class="ib" id="devBtn" aria-expanded="false" aria-controls="dev" aria-label="Demo remote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg></button>
       <a class="ib av" href="#account" id="navAcct" aria-label="My account">A</a>
       <a class="btn sm" href="#buy" data-throw>Buy · €4</a>
     </div>
@@ -1175,32 +1220,50 @@ body[data-view=home] #foot{display:none}
 <div class="tabs" id="tabs"><span class="lens" id="tlens"></span><a href="#top" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#discover" data-t="discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Discover</a><button id="tScan" aria-label="Scan a sticker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button><a href="#buy" data-t="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0"/></svg>Buy</a><a href="#account" data-t="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</a></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<aside id="dev" hidden aria-label="Developer cheat panel">
-  <div class="dh"><h3>&lt;/&gt; Dev cheat panel</h3><button class="dx" data-d="close" aria-label="Close">×</button></div>
-  <p>Controls the mock-up. Nothing is really sent. Type “boom” to open or close.</p>
-  <button class="w" data-d="play">Play the full lost-and-found scenario</button>
-  <button class="w" data-d="slides" style="margin-top:8px">Open the slides</button>
-  <h4>Go to</h4>
-  <div class="dg t3"><button data-d="site">Home</button><button data-d="buy">Buy</button><button data-d="found">Found</button><button data-d="discover">Discover</button><button data-d="account">Account</button><button data-d="phone">Finder page</button></div>
-  <h4>Session</h4>
-  <div class="dg"><button data-d="login" id="dIn">Signed in</button><button data-d="logout" id="dOut">Signed out</button></div>
-  <h4>Target sticker</h4>
-  <select id="dSel" aria-label="Target sticker"></select>
-  <h4>Force its state</h4>
-  <div class="dg t3"><button data-d="m-private" id="dm-private">Private</button><button data-d="m-pending" id="dm-pending">Pending</button><button data-d="m-lost" id="dm-lost">Lost</button></div>
-  <h4>Simulate the owner</h4>
-  <div class="dg"><button data-d="lostmail">Emails “LOST”</button><button data-d="confirm">Clicks confirm link</button><button data-d="foundmail">Emails “FOUND”</button><button data-d="fake">Stranger fakes “LOST”</button></div>
-  <h4>Simulate a finder</h4>
-  <div class="dg"><button data-d="scan">Scans the sticker</button><button data-d="msg">Sends a message</button><button data-d="notify">Taps “Notify me”</button><button data-d="scan10">+10 scans</button></div>
-  <h4>Data</h4>
-  <div class="dg"><button data-d="add">Add a sticker</button><button data-d="color">Next colour</button><button data-d="clear">Empty inbox</button><button data-d="reset">Reset demo</button></div>
-  <h4>Look</h4>
-  <div class="dg"><button data-d="theme" id="dTheme">Light mode</button><button data-d="phonecol">Next phone colour</button></div>
-  <h4>Animation</h4>
-  <div class="dg t3"><button data-d="intro">Replay launch</button><button data-d="scanner">Camera scan</button><button data-d="anim" id="dAnim">Motion on</button></div>
-  <h4>Panel</h4>
-  <div class="dg"><button data-d="hide">Hide Dev button</button><button data-d="close">Close</button></div>
+<aside id="dev" hidden aria-label="Demo remote">
+  <div class="dh"><h3>Demo remote</h3><span class="dst" id="dStat"></span><button class="dx" data-d="close" aria-label="Close">×</button></div>
+  <div class="dtabs" role="tablist"><span class="dlens" id="dLens"></span><button role="tab" data-tab="story" aria-selected="true">Story</button><button role="tab" data-tab="state" aria-selected="false">States</button><button role="tab" data-tab="pages" aria-selected="false">Pages</button><button role="tab" data-tab="look" aria-selected="false">Look</button></div>
+  <section data-pane="story">
+    <p>The whole lost-and-found story on the sample account, step by step or on its own. Nothing is really sent.</p>
+    <ol class="dsteps" id="dSteps"></ol>
+    <div class="dg"><button class="w" data-d="next" id="dNext">Start the story</button><button data-d="play" id="dPlay">Auto play</button></div>
+    <div class="dg"><button data-d="restart">Restart</button><button data-d="slides">Open the slides</button></div>
+  </section>
+  <section data-pane="state" hidden>
+    <h4>Target sticker</h4>
+    <select id="dSel" aria-label="Target sticker"></select>
+    <h4>Force its state</h4>
+    <div class="dg t3"><button data-d="m-private" id="dm-private">Private</button><button data-d="m-pending" id="dm-pending">Pending</button><button data-d="m-lost" id="dm-lost">Lost</button></div>
+    <h4>Simulate the owner</h4>
+    <div class="dg"><button data-d="lostmail">Emails “LOST”</button><button data-d="confirm">Clicks confirm link</button><button data-d="foundmail">Emails “FOUND”</button><button data-d="fake">Stranger fakes “LOST”</button></div>
+    <h4>Simulate a finder</h4>
+    <div class="dg"><button data-d="scan">Scans the sticker</button><button data-d="msg">Sends a message</button><button data-d="notify">Taps “Notify me”</button><button data-d="scan10">+10 scans</button></div>
+    <h4>Data</h4>
+    <div class="dg"><button data-d="add">Add a sticker</button><button data-d="color">Next sticker colour</button><button data-d="clear">Empty inbox</button><button data-d="reset">Reset everything</button></div>
+  </section>
+  <section data-pane="pages" hidden>
+    <h4>Website</h4>
+    <div class="dg t3"><button data-d="site">Home</button><button data-d="buy">Buy</button><button data-d="found">I found</button><button data-d="discover">Discover</button><button data-d="account">Account</button><button data-d="slides">Slides</button></div>
+    <h4>Jump to a screen</h4>
+    <div class="dg"><button data-d="phone">Finder's phone page</button><button data-d="scanner">Camera scan</button><button data-d="go-order">Order box</button><button data-d="go-faq">Questions</button></div>
+    <h4>Account session</h4>
+    <div class="dg"><button data-d="login" id="dIn">Signed in</button><button data-d="logout" id="dOut">Signed out</button></div>
+  </section>
+  <section data-pane="look" hidden>
+    <h4>Theme</h4>
+    <div class="dg"><button data-d="th-dark" id="dThD">Dark</button><button data-d="th-light" id="dThL">Light</button></div>
+    <h4>Phone colour</h4>
+    <div class="dsw" id="dPh"></div>
+    <h4>Camera scan</h4>
+    <div class="dg"><button data-d="cam-demo" id="dCamD">Demo scene</button><button data-d="cam-live" id="dCamL">Real camera</button></div>
+    <h4>Animation</h4>
+    <div class="dg"><button data-d="intro">Replay launch</button><button data-d="anim" id="dAnim">Motion on</button></div>
+    <h4>Panel</h4>
+    <div class="dg"><button data-d="hide">Hide the Dev button</button><button data-d="close">Close</button></div>
+  </section>
+  <p class="dft">Shortcuts: type “boom” to open or close, N for the next step. On a phone, tap the footer logo 3 times.</p>
 </aside>
+<div id="rc" hidden role="status"><span class="rcw" id="rcWho"></span><span class="rct" id="rcTxt"></span><button id="rcNext">Next</button><button class="rci" id="rcOpen" aria-label="Open the demo remote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg></button><button class="rci" id="rcX" aria-label="Stop the story">×</button></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1385,7 +1448,7 @@ const scanOpen=(s,cb)=>{const o=$('#scan'),k=$('#scanStk'),v=$('#scanVid'),w=$('
   const t0=Date.now(),look=()=>{if(my!==tok)return;if(Date.now()-t0>6000){v.pause();return done()}
    if(bd&&v.readyState>1)bd.detect(v).then(r=>{if(my!==tok)return;if(r.length){v.pause();done()}else st1=setTimeout(look,250)},()=>{st1=setTimeout(look,250)});else st1=setTimeout(look,250)};look()};
  if(camLive&&camOK())navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(live,()=>{camLive=false;toast('Camera not available: showing the demo scene');scanOpen(s,cb)});else sim()};
-$('#scanX').onclick=scanStop;
+$('#scanX').onclick=()=>{scanStop();stFree()};
 $('#scanSw').onclick=()=>{camLive=!camLive;if(scanArgs)scanOpen(...scanArgs)};
 $('#scanTorch').onclick=e=>{const on=$('#scan').classList.toggle('torch');e.currentTarget.setAttribute('aria-pressed',on)};
 
@@ -1463,6 +1526,7 @@ $('#mLost').onclick=()=>{setMode(S.sel,'lost');render()};
 $('#objName').oninput=e=>{cur().name=e.target.value;render()};
 K.forEach(k=>$('#c-'+k[0]).onchange=e=>{cur().on[k[0]]=e.target.checked;if(cur().mode!=='lost')setMode(S.sel,'lost');render()});
 
+let devSync=()=>{};
 const render=()=>{
  if(!S.st.length)S.st.push(init().st[0]);
  if(S.sel>=S.st.length)S.sel=0;
@@ -1472,11 +1536,7 @@ const render=()=>{
  if(document.activeElement!==$('#objName'))$('#objName').value=s.name;
  K.forEach(k=>$('#c-'+k[0]).checked=s.on[k[0]]);
  $('#navAcct').textContent=S.logged?U.name[0]:'?';
- $('#dSel').innerHTML=S.st.map((x,i)=>`<option value="${i}"${i===S.sel?' selected':''}>${esc(x.name)} · ${x.id}</option>`).join('');
- ['private','pending','lost'].forEach(m=>$('#dm-'+m).setAttribute('aria-pressed',s.mode===m));
- $('#dIn').setAttribute('aria-pressed',S.logged);$('#dOut').setAttribute('aria-pressed',!S.logged);
- $('#dAnim').setAttribute('aria-pressed',anim());
- $('#dTheme').textContent=R0.dataset.theme==='light'?'Dark mode':'Light mode';
+ devSync();
  fitPhones();
 };
 
@@ -1590,15 +1650,61 @@ $('#ff').onsubmit=e=>{e.preventDefault();const v=$('#fid').value.toUpperCase().r
 $('#fscan').onclick=()=>scanOpen(cur(),()=>openFinder(S.sel));
 
 /* dev panel */
-const devT=o=>{const d=$('#dev');d.hidden=o===undefined?!d.hidden:!o;$('#devBtn').setAttribute('aria-expanded',!d.hidden);document.body.classList.toggle('dev-on',!d.hidden)};
+/* demo remote: panel, tabs, story engine, mini remote */
+const STORY=[['Finder','A stranger finds the object and scans its sticker','ph'],['Finder','The page is private, so they tap “Notify me”','ph'],['Owner',`${U.name} notices the loss and emails “LOST”`,'ow'],['Owner',`${U.name} clicks the link in our reply to confirm`,'ow'],['Finder','Lost mode is on: the finder sees the contacts and writes','ph'],['Owner',`${U.name} gets the object back and emails “FOUND”`,'ow']],SN=STORY.length;
+let stp=-1,stK=0,stI=0,stBusy=false,stAuto=false,timers=[];
+const devT=o=>{const d=$('#dev');d.hidden=o===undefined?!d.hidden:!o;$('#devBtn').setAttribute('aria-expanded',!d.hidden);document.body.classList.toggle('dev-on',!d.hidden);if(!d.hidden)devSync();if(innerWidth>=1100)dispatchEvent(new Event('resize'))};
+const devTab=t=>{const bs=$$('#dev .dtabs button');bs.forEach((b,k)=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);if(on)$('#dLens').style.transform=`translateX(${k*100}%)`});$$('#dev [data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t);$('#dev').scrollTop=0};
+$('#dev .dtabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)devTab(b.dataset.tab)});
+$('#dPh').innerHTML=PH.map((c,k)=>`<button data-d="ph-${k}" aria-label="${c[0]}" title="${c[0]}" style="background:${c[1]}"></button>`).join('');
+devSync=()=>{const s=cur();if(!s)return;
+ const st=$('#dStat');st.textContent=`${s.name} · ${L[s.mode].toLowerCase()}`;st.className='dst '+s.mode;
+ $('#dSteps').innerHTML=STORY.map((x,k)=>`<li class="${k<=stp?'done':''}${k===(stBusy?stK:stp+1)?' now':''}"><button data-d="st-${k}"${stBusy?' disabled':''}><i>${k<=stp?'✓':k+1}</i><span>${esc(x[1])}</span><em class="${x[2]}">${x[0]}</em></button></li>`).join('');
+ const end=stp>=SN-1;$('#dNext').textContent=stp<0?'Start the story':end?'Play it again':`Next step (${stp+2}/${SN})`;$('#dNext').disabled=stBusy;
+ $('#dPlay').textContent=stAuto?'Pause':'Auto play';$('#dPlay').setAttribute('aria-pressed',stAuto);
+ const on=stp>=0||stBusy||stAuto,rc=$('#rc');rc.hidden=!on;
+ if(on){const k=stBusy?stK:Math.max(0,stp),x=STORY[k];$('#rcWho').textContent=`${k+1}/${SN} ${x[0]}`;$('#rcWho').className='rcw '+x[2];$('#rcTxt').textContent=x[1];$('#rcNext').textContent=stAuto?'Pause':end&&!stBusy?'Again':'Next';$('#rcNext').disabled=stBusy&&!stAuto}
+ $('#dSel').innerHTML=S.st.map((x,i)=>`<option value="${i}"${i===S.sel?' selected':''}>${esc(x.name)} · ${x.id}</option>`).join('');
+ ['private','pending','lost'].forEach(m=>$('#dm-'+m).setAttribute('aria-pressed',s.mode===m));
+ $('#dIn').setAttribute('aria-pressed',S.logged);$('#dOut').setAttribute('aria-pressed',!S.logged);
+ $('#dAnim').setAttribute('aria-pressed',anim());$('#dAnim').textContent=anim()?'Motion on':'Motion off';
+ const lt=R0.dataset.theme==='light';$('#dThD').setAttribute('aria-pressed',!lt);$('#dThL').setAttribute('aria-pressed',lt);
+ $$('#dPh button').forEach((b,k)=>b.setAttribute('aria-pressed',k===phi));
+ $('#dCamD').setAttribute('aria-pressed',!camLive);$('#dCamL').setAttribute('aria-pressed',camLive);$('#dCamL').disabled=!camOK()};
+const stFree=()=>{if(stBusy||stAuto){stBusy=false;stAuto=false;timers.forEach(clearTimeout);timers=[];devSync()}};
+const stReset=()=>{timers.forEach(clearTimeout);timers=[];stp=-1;stBusy=false;stAuto=false;const s=S.st[stI];if(s){setMode(stI,'private');s.watch=0}S.decl=-1;render()};
+/* bring the part of the account page where the step happens on screen */
+const stSee=w=>{const el=w==='ph'?$('#acctPhone'):($('#acctMain .oc.sel')||$('#acctMain'));if(!el||view!=='account')return;
+ const r=el.getBoundingClientRect(),top=84,bot=innerHeight-(innerWidth<=900?170:30);
+ if(r.top>=top&&r.bottom<=bot)return;
+ scrollTo({top:Math.max(0,scrollY+r.top-Math.max(top,w==='ph'?(bot+top-r.height)/2:top+(innerWidth<=900?76:16))),behavior:anim()?'smooth':'auto'})};
+const stQueue=()=>{if(stp>=SN-1){stAuto=false;devSync();toast('End of the story: the object is back');return}timers.push(setTimeout(()=>stRun(stp+1),anim()?2600:900))};
+const stRun=k=>{if(stBusy||k<0||k>=SN)return;if(stp<0||!S.st[stI])stI=S.sel;const i=stI,s=S.st[i],w=STORY[k][2];
+ stBusy=true;stK=k;S.logged=true;S.sel=i;S.decl=-1;S.edit=-1;
+ const need=k<3?'private':k===3?'pending':'lost';if(s.mode!==need){s.mode=need;if(need==='lost')s.lostAt=today()}
+ if(k<2){S.pv='';S.pc=''}if(k===0)s.watch=0;
+ if(innerWidth<=900)devT(false);
+ const away=view!=='account';if(away)go('#account');render();
+ const end=()=>{stp=k;stBusy=false;render();if(stAuto)stQueue()};
+ const acts=[
+  ()=>scanOpen(s,()=>{A.scan(i);end()}),
+  ()=>{quiet=true;A.notify(i);quiet=false;S.pv='notified';toast('A finder is waiting for the contacts');end()},
+  ()=>{A.lostmail(i);end()},
+  ()=>{A.confirm(i);end()},
+  ()=>{S.pv='msg';S.pc='';render();timers.push(setTimeout(()=>{A.msg(i,`Hi, I found your ${s.name.toLowerCase()} near the library. Where can I leave it?`);S.pv='sent';end()},anim()?1500:250))},
+  ()=>{A.foundmail(i);end()}];
+ timers.push(setTimeout(()=>{stSee(w);timers.push(setTimeout(acts[k],k===0?250:anim()?650:120))},away?(anim()?1250:80):0))};
+const stNext=()=>{if(stBusy)return;if(stp>=SN-1)stReset();stRun(stp+1)};
+const play=()=>{if(stAuto){stAuto=false;timers.forEach(clearTimeout);timers=[];if(!$('#scan').hidden)scanStop();stBusy=false;devSync();return}stAuto=true;if(stBusy){devSync();return}if(stp>=SN-1)stReset();stAuto=true;stRun(stp+1)};
+$('#rcNext').onclick=()=>stAuto?play():stNext();
+$('#rcOpen').onclick=()=>{devT(true);devTab('story')};
+$('#rcX').onclick=()=>{if(!$('#scan').hidden)scanStop();stReset();toast('Story stopped. The sticker is private again')};
 $('#devBtn').onclick=()=>devT();
-let typed='';addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='Escape')devT(false);typed=(typed+e.key).slice(-4).toLowerCase();if(typed==='boom'){$('#devBtn').hidden=false;devT()}});
+let typed='';addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Escape')devT(false);
+ if((e.key==='n'||e.key==='N')&&typed.slice(-3).toLowerCase()!=='boo'&&(!$('#dev').hidden||!$('#rc').hidden)&&$('#scan').hidden){stNext();typed='';return}
+ typed=(typed+e.key).slice(-4).toLowerCase();if(typed==='boom'){$('#devBtn').hidden=false;devT()}});
 let taps=0,tapT=0;$('#fBrand').addEventListener('click',()=>{clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(++taps>=3){taps=0;$('#devBtn').hidden=false;devT(true)}});
-$('#dSel').onchange=e=>{S.sel=+e.target.value;S.pv='';S.pc='';render()};
-let timers=[];
-const play=()=>{timers.forEach(clearTimeout);const i=S.sel,s=S.st[i];setMode(i,'private');go('#account');devT(false);render();toast(`Scenario: ${U.name} loses “${s.name}”`);
- const seq=[[1400,()=>scanOpen(s,()=>{A.scan(i);render()})],[5900,()=>A.notify(i)],[7800,()=>A.lostmail(i)],[10200,()=>A.confirm(i)],[12800,()=>A.msg(i)],[15600,()=>A.foundmail(i)],[18200,()=>toast('End of scenario: the object is back')]];
- timers=seq.map(([t,f])=>setTimeout(()=>{f();render()},t))};
+$('#dSel').onchange=e=>{S.sel=+e.target.value;S.pv='';S.pc='';if(stp<0)stI=S.sel;render()};
 
 /* launch: the boomerang leaves the frame and comes back */
 let itv=[];
@@ -1628,24 +1734,29 @@ const intro=()=>{itv.forEach(clearTimeout);const sp=$('#splash');sp.getAnimation
  $$('#splash .tg3 span').forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,delay:T1+250+i*160,easing:EASE,fill:'forwards'}));
  itv=[setTimeout(end,T1+1500)]};
 const motion=on=>{document.body.classList.toggle('anim',on);document.body.classList.toggle('noanim',!on);R0.classList.toggle('force',on)};
-$('#dev').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=b.dataset.d,i=S.sel;
- if(innerWidth<=900&&['site','account','phone','login','logout','buy','found','discover'].includes(d))devT(false);
+$('#dev').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;const d=b.dataset.d,i=S.sel,ph=innerWidth<=900;
+ if(ph&&['site','account','phone','login','logout','buy','found','discover','go-order','go-faq'].includes(d))devT(false);
+ if(d==='next')return stNext();
  if(d==='play')return play();
+ if(d.startsWith('st-')){if(stp<0)stI=S.sel;stAuto=false;return stRun(+d.slice(3))}
+ if(d==='restart'){if(!$('#scan').hidden)scanStop();stReset();toast('Story back to the start');return}
  if(d==='slides'){devT(false);location.href='slides/index.html';return}
  if(d==='site')go('#top');else if(d==='buy'||d==='found'||d==='discover')go('#'+d);else if(d==='account')go('#account');
- else if(d==='phone'){if(view==='account')$('#acctPhone').scrollIntoView({block:'center'});else go('#demo')}
+ else if(d==='phone'){S.logged=true;const was=view;go('#account');render();setTimeout(()=>stSee('ph'),was==='account'?0:anim()?1250:80)}
+ else if(d==='go-order')go('#order');else if(d==='go-faq')go('#faq');
  else if(d==='login'){S.logged=true;go('#account')}else if(d==='logout'){S.logged=false;S.login='';go('#account')}
  else if(d.startsWith('m-'))setMode(i,d.slice(2));
  else if(d==='scan10')A.scan(i,10);
- else if(d==='add'){const nm=['Backpack','Headphones','Student card','Bike','Umbrella','Charger'];S.st.push({id:newId(),name:nm[S.st.length%nm.length],ci:Math.random()*C.length|0,mode:'private',on:{call:false,email:true,insta:true,linkedin:false},scans:0,watch:0});S.sel=S.st.length-1;ev('Sticker added from the dev panel.')}
- else if(d==='color')cur().ci=(cur().ci+1)%C.length;
- else if(d==='clear')S.msgs=[];
- else if(d==='reset'){timers.forEach(clearTimeout);S=init();seen.clear();toast('Demo reset')}
- else if(d==='theme'){setTheme(R0.dataset.theme==='light'?'dark':'light');return}
- else if(d==='phonecol'){setPhone((phi+1)%PH.length);go('#top');return}
+ else if(d==='add'){const nm=['Backpack','Headphones','Student card','Bike','Umbrella','Charger'];S.st.push({id:newId(),name:nm[S.st.length%nm.length],ci:Math.random()*C.length|0,mode:'private',on:{call:false,email:true,insta:true,linkedin:false},scans:0,watch:0});S.sel=S.st.length-1;ev('Sticker added from the demo remote.');toast('Sticker added to the account')}
+ else if(d==='color'){cur().ci=(cur().ci+1)%C.length;toast(`${cur().name}: ${C[cur().ci].n} sticker`)}
+ else if(d==='clear'){S.msgs=[];toast('Inbox emptied')}
+ else if(d==='reset'){timers.forEach(clearTimeout);timers=[];if(!$('#scan').hidden)scanStop();S=init();seen.clear();stp=-1;stBusy=false;stAuto=false;stI=0;toast('Demo reset')}
+ else if(d==='th-dark'||d==='th-light'){setTheme(d.slice(3));setTimeout(devSync,60);return}
+ else if(d.startsWith('ph-')){setPhone(+d.slice(3));devSync();toast(`Phone colour: ${PH[phi][0]}`);return}
+ else if(d==='cam-demo'||d==='cam-live'){camLive=d==='cam-live'&&camOK();devSync();toast(camLive?'Scans now use the real camera':'Scans now play the demo scene');return}
  else if(d==='intro'){devT(false);motion(true);intro()}
  else if(d==='scanner'){devT(false);scanOpen(cur(),()=>{A.scan(i);render()});return}
- else if(d==='anim')motion(!anim());
+ else if(d==='anim'){motion(!anim());toast(anim()?'Animations on':'Animations off')}
  else if(d==='hide'){$('#devBtn').hidden=true;devT(false);toast('Type “boom” or tap the footer logo 3 times to bring it back')}
  else if(d==='close')devT(false);
  else if(A[d])A[d](i);
