@@ -957,7 +957,7 @@ body[data-view=home] #foot{display:none}
     </div>
     <div class="dc">
       <div class="panel">
-        <label class="f">Object name<input type="text" id="objName" value="Pierre's keys" maxlength="28"></label>
+        <label class="f">Object name<input type="text" id="objName" value="Alex's keys" maxlength="28"></label>
         <p class="ph5">Contacts shown in lost mode</p>
         <div id="chips"></div>
       </div>
@@ -979,7 +979,7 @@ body[data-view=home] #foot{display:none}
     <div class="mailw">
       <div class="env" aria-label="Example email">
         <div class="eh"><span>New message</span><button aria-label="Send" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
-        <div class="r"><span>From</span>pierre@example.com</div>
+        <div class="r"><span>From</span>alex@example.com</div>
         <div class="r"><span>To</span>contact@example.com</div>
         <div class="r"><span>Subject</span><span class="typ" id="typ">LOST 7KQ2-91XA</span></div>
         <div class="bd">Nothing else to write. Send “FOUND 7KQ2-91XA” when you have it back.</div>
@@ -1166,14 +1166,14 @@ const mqHalf=`<span>${MQ.map(t=>`${t}<svg viewBox="0 0 331 296" aria-hidden="tru
 $('#mq').innerHTML=mqHalf+mqHalf;
 
 /* state */
-const U={name:'Pierre',email:'pierre@example.com'};
+const U={name:'Alex',email:'alex@example.com'};
 const K=[['call','Call or text'],['email','Email'],['insta','Instagram'],['linkedin','LinkedIn']];
 const L={private:'PRIVATE',pending:'CONFIRMING',lost:'LOST'};
 const now=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 let n=0;
 const init=()=>({logged:true,login:'',sel:0,adding:null,decl:-1,edit:-1,pv:'',pc:'',ban:null,
- st:[{id:'7KQ2-91XA',name:"Pierre's keys",ci:0,mode:'private',on:{call:true,email:true,insta:true,linkedin:true},scans:3,watch:0},
+ st:[{id:'7KQ2-91XA',name:"Alex's keys",ci:0,mode:'private',on:{call:true,email:true,insta:true,linkedin:true},scans:3,watch:0},
   {id:'M4TZ-28LC',name:'Laptop',ci:7,mode:'private',on:{call:false,email:true,insta:false,linkedin:true},scans:0,watch:0},
   {id:'R9WD-55HE',name:'Water bottle',ci:3,mode:'lost',lostAt:'yesterday',on:{call:false,email:false,insta:true,linkedin:false},scans:1,watch:0}],
  msgs:[{n:++n,sid:'R9WD-55HE',text:'Hi! I think I saw your bottle in room B204. It is on the window sill.',t:'Yesterday',un:true}],
@@ -1188,7 +1188,7 @@ const newId=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=k=>Array.from({len
 
 /* finder page inside the phone */
 const objIco=n=>/key/i.test(n)?'key':/laptop|computer|mac/i.test(n)?'laptop':/bottle|flask/i.test(n)?'bottle':/bag|backpack|wallet/i.test(n)?'bag':'tag';
-const SUB={call:'+33 6 •• •• •• 12',email:'pierre@example.com',insta:'@pierre.example',linkedin:'Pierre Example'};
+const SUB={call:'+33 6 •• •• •• 12',email:'alex@example.com',insta:'@alex.example',linkedin:'Alex Example'};
 const ICK={call:['phone','linear-gradient(180deg,#4a7bff,#1650e6)'],email:['mail','linear-gradient(180deg,#6f9bff,#3b6fe8)'],insta:['at','linear-gradient(180deg,#2a3656,#0a0f1e)'],linkedin:['work','linear-gradient(180deg,#2347b8,#0b2a8f)']};
 const QUICK=['I left it at the front desk','Where can we meet?','I am on campus until 6 pm'];
 const sbarH=`<div class="sbar"><span>9:41</span><span class="isl"></span><span class="ics"><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .7 3.5L2 4.9a8.6 8.6 0 0 1 6-2.4zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.3-1.4A6.8 6.8 0 0 0 8 4.3a6.8 6.8 0 0 0-4.7 1.8l1.3 1.4C5.5 6.7 6.7 6.2 8 6.2zM8 8.6l-2 2L8 12.5l2-1.9z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="rgba(255,255,255,.5)"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/><rect x="24.5" y="4" width="2" height="4" rx="1" fill="rgba(255,255,255,.5)"/></svg></span></div>`;
