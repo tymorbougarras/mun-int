@@ -736,17 +736,24 @@ body[data-view=home] #foot{display:none}
 #scan .scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #scan .cam{position:absolute;left:50%;top:50%;width:0;height:0;animation:scSway 5.5s ease-in-out infinite alternate}
 @keyframes scSway{0%{transform:translate(-5px,3px) rotate(-.5deg)}35%{transform:translate(4px,-4px) rotate(.3deg)}70%{transform:translate(-2px,5px) rotate(.55deg)}100%{transform:translate(5px,-2px) rotate(-.25deg)}}
-#scan .world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform,filter}
+#scan .world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
 #scan.live .cam{display:none}
 /* desk */
-#scan .desk{position:absolute;left:-2400px;top:-2400px;width:4800px;height:4800px;background-color:#a8713f;
+#scan .desk{position:absolute;left:-1500px;top:-1500px;width:3000px;height:3000px;background-color:#a8713f;
  background-image:
   repeating-linear-gradient(0deg,rgba(40,20,6,0) 0 418px,rgba(40,20,6,.5) 418px 420px,rgba(255,230,190,.1) 420px 422px),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='420'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .11' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .11 0 0 0 0 .04 1.9 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='700' height='420' filter='url(%23w)'/%3E%3C/svg%3E"),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E"),
   linear-gradient(90deg,#b27a45,#a36c3b 30%,#b58050 62%,#9c6636)}
-#scan .lgt{position:absolute;left:-2400px;top:-2400px;width:4800px;height:4800px;pointer-events:none;mix-blend-mode:soft-light;
- background:radial-gradient(900px 760px at 46% 44%,rgba(255,236,200,.75),rgba(255,236,200,0) 70%),linear-gradient(118deg,rgba(255,244,220,.25) 30%,rgba(0,0,0,.55) 72%)}
+/* out of focus, the grain of the wood melts away: a smooth copy fades over it (no blur filter on this big surface) */
+#scan .desk::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#a9743f,#9d683a 30%,#ab7748 62%,#966234);opacity:0;transition:opacity .45s}
+#scan[data-f="3"] .desk::before{opacity:.9}#scan[data-f="2"] .desk::before{opacity:.7}#scan[data-f="1"] .desk::before{opacity:.35}
+#scan .desk::after{content:"";position:absolute;inset:0;background:radial-gradient(46% 40% at 50% 48%,rgba(255,238,205,.26),rgba(255,238,205,0) 72%),linear-gradient(118deg,rgba(255,244,220,.05) 30%,rgba(0,0,0,.34) 80%)}
+/* focus: the blur sits on each object, never on the whole scene */
+#scan .scp,#scan .scph{transition:filter .4s}
+#scan[data-f="3"] .scp,#scan[data-f="3"] .scph{filter:blur(8px)}
+#scan[data-f="2"] .scp,#scan[data-f="2"] .scph{filter:blur(4px)}
+#scan[data-f="1"] .scp,#scan[data-f="1"] .scph{filter:blur(1.8px)}
 /* props */
 #scan .scp{position:absolute}
 #scan .lap{left:-820px;top:-960px;width:640px;height:470px;border-radius:30px;transform:rotate(7deg);background:linear-gradient(140deg,#e3e6ea,#b9bec6 55%,#a4a9b2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5),inset 0 -6px 10px rgba(0,0,0,.12),0 26px 40px -6px rgba(0,0,0,.5),0 6px 10px rgba(0,0,0,.3)}
@@ -766,9 +773,11 @@ body[data-view=home] #foot{display:none}
 #scan .idc span{position:absolute;left:156px;height:16px;border-radius:8px;background:#c5ccdb}
 #scan .idc span:nth-of-type(1){top:96px;width:200px;background:#8f99ae}#scan .idc span:nth-of-type(2){top:132px;width:150px}#scan .idc span:nth-of-type(3){top:168px;width:180px}
 /* the phone lying on the desk */
-#scan .scph{--w:300px;position:absolute;left:-150px;top:-308px;transform:rotate(-7deg);transition:none;
+#scan .scph{--w:300px;position:absolute;left:-150px;top:-308px;transform:rotate(-7deg);transition:filter .4s;
  box-shadow:0 0 0 .5px rgba(0,0,0,.4),0 3px 4px rgba(0,0,0,.45),0 16px 26px -2px rgba(0,0,0,.5),0 44px 60px -14px rgba(0,0,0,.45)}
 #scan .scph .stk{transition:none}
+#scan .scph .back{-webkit-mask-image:none;mask-image:none}
+#scan .scph .back::before,#scan .scph .back::after{display:none}
 #scan .scph .stk .qr{position:relative}
 #scan .qrb{position:absolute;inset:-1em;pointer-events:none;opacity:0;transform:scale(1.35)}
 #scan .qrb i{position:absolute;width:2.6em;height:2.6em;border:.42em solid #ffd60a;filter:drop-shadow(0 0 .25em rgba(0,0,0,.35))}
@@ -777,19 +786,29 @@ body[data-view=home] #foot{display:none}
 #scan .qrb i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 1.1em}
 #scan .qrb i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 1.1em 0}
 #scan.lock .qrb{opacity:1;transform:scale(1);transition:transform .38s var(--spring),opacity .15s}
-/* lens: grain, vignette, flashlight */
-#scan .grain{position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");animation:scGrain .5s steps(4) infinite}
-@keyframes scGrain{25%{background-position:40px -30px}50%{background-position:-60px 20px}75%{background-position:20px 70px}}
+#scan .qrm{position:absolute;inset:.6em;pointer-events:none}
+#scan .qrm i{position:absolute;width:27%;height:27%;border:.3em solid #ffd60a;border-radius:.5em;opacity:0;transform:scale(1.6)}
+#scan .qrm i:nth-child(1){left:-2%;top:-2%}#scan .qrm i:nth-child(2){right:-2%;top:-2%}#scan .qrm i:nth-child(3){left:-2%;bottom:-2%}
+#scan.read .qrm i{animation:scMk .5s var(--spring) both}#scan.read .qrm i:nth-child(2){animation-delay:.14s}#scan.read .qrm i:nth-child(3){animation-delay:.28s}
+@keyframes scMk{to{opacity:1;transform:scale(1)}}
+#scan.lock .qrm{opacity:0;transition:opacity .2s}
+/* lens: exposure, grain, vignette, flashlight, shutter */
+#scan .expo{position:absolute;inset:0;pointer-events:none;background:#fff6e6;opacity:0;transition:opacity 1s ease-out}
+#scan[data-x="1"] .expo{opacity:.42}
+#scan .shut{position:absolute;inset:0;pointer-events:none;background:#000;opacity:0;transition:opacity .45s ease-out}
+#scan[data-x="2"] .shut{opacity:1;transition:none}
+#scan .grain{position:absolute;inset:0;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 #scan .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 46%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6)),linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 62%,rgba(0,0,0,.8))}
-#scan .torchfx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;mix-blend-mode:screen;background:radial-gradient(60% 42% at 50% 46%,rgba(255,250,235,.55),rgba(255,250,235,0) 72%)}
+#scan .torchfx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(60% 42% at 50% 46%,rgba(255,250,235,.3),rgba(255,250,235,0) 72%)}
 #scan.torch .torchfx{opacity:1}
-#scan.live .grain,#scan.live .torchfx{display:none}
+#scan.live .grain,#scan.live .torchfx,#scan.live .expo{display:none}
 /* focus square (tap to focus) */
 #scan .foc{position:absolute;left:50%;top:46%;width:92px;height:92px;margin:-46px 0 0 -46px;border:1.5px solid #ffd60a;border-radius:4px;opacity:0;pointer-events:none}
 #scan .foc::before,#scan .foc::after{content:"";position:absolute;background:#ffd60a}
 #scan .foc::before{left:50%;top:-1px;width:1.5px;height:8px;box-shadow:0 84px 0 #ffd60a}
 #scan .foc::after{top:50%;left:-1px;height:1.5px;width:8px;box-shadow:84px 0 0 #ffd60a}
-#scan .foc.on{animation:scFoc .8s ease-out both}
+#scan .foc.on{animation:scFoc 1.1s ease-out both}
+#scan .foc i{position:absolute;left:calc(100% + 10px);top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#ffd60a;box-shadow:0 -13px 0 -6px #ffd60a,0 13px 0 -6px #ffd60a,13px 0 0 -6px #ffd60a,-13px 0 0 -6px #ffd60a,9px 9px 0 -6px #ffd60a,-9px 9px 0 -6px #ffd60a,9px -9px 0 -6px #ffd60a,-9px -9px 0 -6px #ffd60a}
 #scan.lock .foc{display:none}
 @keyframes scFoc{0%{opacity:0;transform:scale(1.7)}18%{opacity:1;transform:scale(1)}40%{opacity:.45}55%{opacity:1}75%{opacity:.5}88%{opacity:1}100%{opacity:0;transform:scale(1)}}
 /* live camera viewfinder */
@@ -804,6 +823,8 @@ body[data-view=home] #foot{display:none}
 /* detected link pill */
 #scan .qpill{position:absolute;left:50%;top:60%;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px 0 11px;border-radius:999px;background:#ffd60a;color:#1a1400;font:700 15px "Open Sans",sans-serif;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.45);opacity:0;transform:translate(-50%,10px) scale(.7);pointer-events:none}
 #scan .qpill svg{width:20px;height:20px}
+#scan .qpill b{width:15px;height:15px;border-radius:50%;border:2.5px solid rgba(26,20,0,.25);border-top-color:#1a1400;animation:spin .7s linear infinite}
+#scan.okd .qpill b{display:none}
 #scan.lock .qpill{opacity:1;transform:translate(-50%,0) scale(1);transition:transform .4s var(--spring) .12s,opacity .2s .12s}
 #scan.tap .qpill{transform:translate(-50%,0) scale(.9);background:#e6bf00;transition:transform .14s,background .14s}
 #scan .fls2{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
@@ -825,7 +846,7 @@ body[data-view=home] #foot{display:none}
 #scan .sc-zoom{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(20,20,22,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #scan .sc-zoom span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 11.5px "Open Sans",sans-serif;color:#fff;transition:all .3s var(--spring)}
 #scan .sc-zoom span.on{background:rgba(0,0,0,.55);color:#ffd60a;width:38px;height:38px;margin:-3px 0;font-size:12.5px}
-#scan.live .sc-zoom{display:none}
+#scan.live .sc-zoom,#scan.live #scanSkip,#scan.lock #scanSkip{display:none}
 #scan .sc-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #scan .sc-row button{min-height:46px;padding:0 22px;border-radius:999px;border:0;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#fff;font:700 15px "Open Sans",sans-serif;cursor:pointer}
 #scan .sc-row button svg{width:18px;height:18px}
@@ -1212,12 +1233,11 @@ img,svg,a{-webkit-user-drag:none}
           <div class="stk" id="scanStk"></div>
         </div>
       </div>
-      <div class="lgt"></div>
     </div></div>
-    <div class="grain"></div><div class="vig"></div><div class="torchfx"></div>
-    <div class="foc" id="scanFoc"></div>
+    <div class="expo"></div><div class="grain"></div><div class="vig"></div><div class="torchfx"></div><div class="shut"></div>
+    <div class="foc" id="scanFoc"><i></i></div>
     <div class="vf"><i></i><i></i><i></i><i></i></div>
-    <div class="qpill" id="scanPill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>boomerang.example</span></div>
+    <div class="qpill" id="scanPill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>boomerang.example</span><b></b></div>
     <div class="fls2"></div>
   </div>
   <header>
@@ -1228,7 +1248,7 @@ img,svg,a{-webkit-user-drag:none}
   <footer>
     <p id="scanTxt"></p>
     <div class="sc-zoom" aria-hidden="true"><span>.5</span><span class="on" id="scanZ1">1×</span><span id="scanZ2">2</span></div>
-    <div class="sc-row"><button id="scanX">Cancel</button><button id="scanSw" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Use my camera</span></button></div>
+    <div class="sc-row"><button id="scanX">Cancel</button><button id="scanSkip">Skip</button><button id="scanSw" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Use my camera</span></button></div>
   </footer>
 </div>
 
@@ -1426,38 +1446,55 @@ const A={
  fake(i){const s=S.st[i];ev(`Email “LOST ${s.id}” from stranger@example.com rejected: sender does not match.`);toast('Fake email rejected. The sticker stays private')}
 };
 
-/* camera scanner v2: a filmed-looking demo scene by default, the real camera on request */
-let st1=0,st2=0,stream=null,tok=0,camLive=false,scanArgs=null,scTm=[];
-const scClr=()=>{clearTimeout(st1);clearTimeout(st2);scTm.forEach(clearTimeout);scTm=[]};
-const scanStop=()=>{scClr();tok++;stream?.getTracks().forEach(t=>t.stop());stream=null;const v=$('#scanVid');v.srcObject=null;v.hidden=true;const o=$('#scan');o.hidden=true;o.classList.remove('out','lock','tap','torch');R0.classList.remove('lockd')};
+/* camera scanner v3: a filmed-looking demo scene by default (search, approach, focus, read, open), the real camera on request */
+let st1=0,st2=0,stream=null,tok=0,camLive=false,scanArgs=null,scTm=[],scSkip=null;
+const scClr=()=>{clearTimeout(st1);clearTimeout(st2);scTm.forEach(clearTimeout);scTm=[];scSkip=null};
+const scanStop=()=>{scClr();tok++;stream?.getTracks().forEach(t=>t.stop());stream=null;const v=$('#scanVid');v.srcObject=null;v.hidden=true;const o=$('#scan');o.hidden=true;o.classList.remove('out','lock','tap','torch','read','okd');$('#scanWorld').getAnimations().forEach(a=>a.cancel());R0.classList.remove('lockd')};
 const camOK=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&isSecureContext);
 const scanOpen=(s,cb)=>{const o=$('#scan'),k=$('#scanStk'),v=$('#scanVid'),w=$('#scanWorld'),ph=$('#scanPh'),sc=$('#scanScene'),my=++tok;scanArgs=[s,cb];scClr();
  stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;v.hidden=true;
- fill(k,C[s.ci],s.id);const qb=document.createElement('div');qb.className='qrb';qb.innerHTML='<i></i><i></i><i></i><i></i>';k.querySelector('.qr').appendChild(qb);
+ fill(k,C[s.ci],s.id);const qr0=k.querySelector('.qr');qr0.insertAdjacentHTML('beforeend','<div class="qrm"><i></i><i></i><i></i></div><div class="qrb"><i></i><i></i><i></i><i></i></div>');
  ph.style.setProperty('--c',PH[phi][1]);ph.style.setProperty('--f',PH[phi][2]);
- o.classList.remove('lock','live','out','tap','torch');$('#scanTorch').setAttribute('aria-pressed','false');o.hidden=false;R0.classList.add('lockd');
- const txt=t=>{$('#scanTxt').textContent=t},mode=(t)=>{$('#scanMode b').textContent=t};
- $('#scanZ1').classList.add('on');$('#scanZ2').classList.remove('on');$('#scanFoc').classList.remove('on');
+ o.classList.remove('lock','live','out','tap','torch','read','okd');o.dataset.f='0';o.dataset.x='0';$('#scanTorch').setAttribute('aria-pressed','false');o.hidden=false;R0.classList.add('lockd');
+ const txt=t=>{$('#scanTxt').textContent=t},mode=t=>{$('#scanMode b').textContent=t},at=(ms,f)=>scTm.push(setTimeout(()=>{if(my===tok)f()},ms));
+ const z1=$('#scanZ1'),z2=$('#scanZ2');z1.classList.add('on');z2.classList.remove('on');z1.textContent='1×';z2.textContent='2';$('#scanFoc').classList.remove('on');
  const sw=$('#scanSw');sw.hidden=!camOK();sw.querySelector('span').textContent=camLive?'Use the demo scene':'Use my camera';
  txt('Point the camera at the QR code');
- const fin=()=>{if(my!==tok)return;o.classList.add('tap');scTm.push(setTimeout(()=>{if(my!==tok)return;o.classList.add('out');scTm.push(setTimeout(()=>{if(my!==tok)return;scanStop();cb&&cb()},300))},260))};
- const done=()=>{if(my!==tok)return;o.classList.add('lock');txt(`Sticker ${s.id} detected`);navigator.vibrate?.(60);st2=setTimeout(fin,850)};
+ const fin=()=>{if(my!==tok)return;o.classList.add('tap');txt('Opening the Boomerang page…');at(320,()=>{o.classList.add('out');at(300,()=>{scanStop();cb&&cb()})})};
+ const done=()=>{if(my!==tok)return;scSkip=null;o.classList.remove('read');o.classList.add('lock');o.dataset.f='0';txt(`Sticker ${s.id} detected`);navigator.vibrate?.(60);at(650,()=>o.classList.add('okd'));st2=setTimeout(fin,1500)};
  const sim=()=>{if(my!==tok)return;mode('Demo camera');
   const W=sc.clientWidth,H=sc.clientHeight,s0=Math.min(H/1020,W/560),cy=-.075*H;
-  /* where the QR code sits in the scene, measured with the camera at rest */
-  w.getAnimations().forEach(a=>a.cancel());w.style.transition='none';w.style.transform='none';w.style.filter='none';
-  const q=k.querySelector('.qr').getBoundingClientRect(),o0=w.getBoundingClientRect(),vx=q.left+q.width/2-o0.left,vy=q.top+q.height/2-o0.top;
-  const S2=Math.min(s0*1.75,Math.min(W*.58,H*.29)/q.width),T=(S,x,y,r)=>`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${S.toFixed(4)}) rotate(${r}deg)`;
-  const A=T(s0*.8,W*.2,cy-H*.12,-9),B=T(s0,-s0*vx*.5,cy-s0*vy*.6,-2),Cc=T(S2,-S2*vx,cy-S2*vy,0);
+  /* where things sit in the scene, measured with the camera at rest */
+  w.getAnimations().forEach(a=>a.cancel());w.style.transition='none';w.style.transform='none';
+  const q=qr0.getBoundingClientRect(),o0=w.getBoundingClientRect(),vx=q.left+q.width/2-o0.left,vy=q.top+q.height/2-o0.top;
+  const S2=Math.min(s0*1.75,Math.min(W*.58,H*.29)/q.width),S0=s0*.86,rad=Math.PI/180;
+  /* camera pose: the point (x,y) of the desk at the centre of the screen, at scale S, tilted by r degrees */
+  const T=(S,x,y,r,dx=0,dy=0)=>{const c=Math.cos(r*rad),n=Math.sin(r*rad);return `translate(${(dx-S*(c*x-n*y)).toFixed(1)}px,${(cy+dy-S*(n*x+c*y)).toFixed(1)}px) scale(${S.toFixed(4)}) rotate(${r}deg)`};
+  const hw=W/2/S0,hh=H/2/S0,dk=$('#scan .desk').style;dk.left=(-hw-330)+'px';dk.width=(2*hw+1010)+'px';dk.top=(-hh-420)+'px';dk.height=(2*hh+1000)+'px';
+  const end=T(S2,vx,vy,0);
   $('#scanFoc').style.top=$('#scan .vf').style.top=(H/2+cy)+'px';$('#scanPill').style.top=(H/2+cy+S2*(k.getBoundingClientRect().bottom-o0.top-vy)+12)+'px';
-  if(!anim()){w.style.transform=Cc;st1=setTimeout(done,900);return}
-  w.style.transform=A;w.style.filter='blur(9px) brightness(1.45) saturate(.9)';void w.offsetWidth;
-  w.style.transition='transform 1.1s cubic-bezier(.3,.1,.2,1),filter 1.1s ease-out';w.style.transform=B;w.style.filter='blur(4px) brightness(1.05) saturate(1)';
-  scTm.push(setTimeout(()=>{if(my!==tok)return;w.style.transition='transform .85s cubic-bezier(.45,0,.15,1),filter .5s';w.style.transform=Cc;$('#scanZ1').classList.remove('on');$('#scanZ2').classList.add('on');$('#scanZ2').textContent='2×';$('#scanZ1').textContent='1'},1150));
-  scTm.push(setTimeout(()=>{if(my!==tok)return;txt('Focusing…');const f=$('#scanFoc');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
-   w.style.transition='transform .85s cubic-bezier(.45,0,.15,1)';w.style.filter='none';
-   w.animate([{filter:'blur(4px) brightness(1.05)'},{filter:'blur(0px) brightness(1)',offset:.42},{filter:'blur(2.6px) brightness(1.02)',offset:.66},{filter:'blur(0px) brightness(1)'}],{duration:720,easing:'ease-in-out'})},1850));
-  st1=setTimeout(done,2650)};
+  if(!anim()){w.style.transform=end;st1=setTimeout(done,900);return}
+  scSkip=()=>{scClr();w.getAnimations().forEach(a=>a.cancel());w.style.transform=end;o.dataset.x='0';z1.classList.remove('on');z2.classList.add('on');z2.textContent='2×';z1.textContent='1';$('#scanFoc').classList.remove('on');done()};
+  /* 1. the camera opens on the wrong part of the desk, out of focus and too bright */
+  o.dataset.x='2';o.dataset.f='3';w.style.transform=T(S0,330,250,-11);void w.offsetWidth;
+  at(120,()=>o.dataset.x='1');
+  /* 2. it looks around, finds the phone, then comes closer: one continuous move */
+  at(350,()=>{w.animate([
+    {transform:T(S0,330,250,-11),easing:'cubic-bezier(.45,0,.4,1)'},
+    {transform:T(S0*1.02,250,170,-8),offset:.16,easing:'cubic-bezier(.45,0,.3,1)'},
+    {transform:T(s0,30,-20,-3),offset:.44,easing:'ease-in-out'},
+    {transform:T(s0*1.04,vx*.5,vy*.5,-2,6,-4),offset:.56,easing:'cubic-bezier(.5,0,.2,1)'},
+    {transform:T(S2*.94,vx,vy,1,-12,9),offset:.84,easing:'ease-out'},
+    {transform:end}],{duration:4500,fill:'forwards'})});
+  at(1000,()=>{o.dataset.x='0';o.dataset.f='2'});
+  at(2300,()=>txt('Sticker in view. Move closer'));
+  [[2950,'1.3×'],[3350,'1.6×'],[3750,'1.8×'],[4150,'2×']].forEach(([t,l],i)=>at(t,()=>{if(!i){z1.classList.remove('on');z2.classList.add('on');z1.textContent='1'}z2.textContent=l}));
+  /* 3. autofocus: sharp, a little soft again, then sharp for good */
+  at(4500,()=>{txt('Hold steady. Focusing…');const f=$('#scanFoc');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');o.dataset.f='0'});
+  at(4950,()=>o.dataset.f='1');at(5250,()=>o.dataset.f='0');
+  /* 4. the three corner marks of the QR code are found, then the code is read */
+  at(5550,()=>{txt('Reading the QR code…');o.classList.add('read')});
+  st1=setTimeout(done,6350)};
  const live=m=>{if(my!==tok){m.getTracks().forEach(t=>t.stop());return}scClr();stream=m;v.srcObject=m;v.hidden=false;v.play().catch(()=>{});o.classList.add('live');mode('Live camera');
   $('#scanFoc').style.top=$('#scan .vf').style.top='46%';$('#scanPill').style.top='calc(46% + 120px)';
   let bd=null;try{bd=new BarcodeDetector({formats:['qr_code']})}catch(e){}
@@ -1465,6 +1502,7 @@ const scanOpen=(s,cb)=>{const o=$('#scan'),k=$('#scanStk'),v=$('#scanVid'),w=$('
    if(bd&&v.readyState>1)bd.detect(v).then(r=>{if(my!==tok)return;if(r.length){v.pause();done()}else st1=setTimeout(look,250)},()=>{st1=setTimeout(look,250)});else st1=setTimeout(look,250)};look()};
  if(camLive&&camOK())navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(live,()=>{camLive=false;toast('Camera not available: showing the demo scene');scanOpen(s,cb)});else sim()};
 $('#scanX').onclick=()=>{scanStop();stFree()};
+$('#scanSkip').onclick=()=>scSkip&&scSkip();
 $('#scanSw').onclick=()=>{camLive=!camLive;if(scanArgs)scanOpen(...scanArgs)};
 $('#scanTorch').onclick=e=>{const on=$('#scan').classList.toggle('torch');e.currentTarget.setAttribute('aria-pressed',on)};
 
