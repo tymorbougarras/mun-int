@@ -653,7 +653,7 @@ html.vt-run *{transition:none!important}
 .final h2{text-align:center}.final .paths{margin-top:30px}
 .phead{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(30px,5vw,60px)}
 .phead h1{font:900 clamp(44px,7vw,92px)/.98 Montserrat,sans-serif;letter-spacing:-.035em;margin-top:18px}
-.phead h1 span{color:var(--acc)}
+.phead h1 .hi>span{color:var(--acc)}
 .crumb{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--mut);padding:8px 14px 8px 10px;border-radius:999px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--gline);transition:color .2s}
 .crumb svg{width:18px;height:18px}.crumb:hover{color:var(--ink)}
 .hchips,.toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
@@ -683,8 +683,76 @@ html.vt-run *{transition:none!important}
 .cta-band .logo,.cta-band>svg{width:84px;height:75px;margin-bottom:10px}
 .cta-band .cta{justify-content:center}
 .cta-band .lead{margin-inline:auto}
-.phead h1 .wd>span{color:inherit}.phead h1 .wd:last-child>span{color:var(--acc)}
 .ag .phw{grid-area:auto}
+/* v5: one-screen landing */
+:root[data-theme=light]{--brk:#1647d6}
+.lp{min-height:calc(100svh - 68px);padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(20px,3vw,40px)}
+.lp .in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"copy stage" "q q";row-gap:clamp(22px,3.2vw,44px);align-items:center}
+.lp .hcopy{grid-area:copy}.lp .stage{grid-area:stage}.lp .lpq{grid-area:q}
+.lp .hl{font-size:clamp(54px,7vw,104px)}
+.lp .lead{max-width:50ch}
+.lp .iph{--w:min(210px,20vw)}
+.lp .pw{padding:6px 40px 30px}
+.lp .badge{width:84px;height:84px;font-size:26px}
+.lpk{font:800 clamp(19px,1.8vw,24px) Montserrat,sans-serif;margin-bottom:16px}
+.lp .paths{margin-top:0}
+.lp .path{min-height:0;padding:24px}
+.lp .path .pi{width:56px;height:56px;border-radius:17px;margin-bottom:4px}.lp .path .pi svg{width:29px;height:29px}
+.lp .path .pt{font-size:clamp(23px,2.1vw,28px)}
+@media(max-width:900px){.lp{min-height:calc(100svh - 68px - 96px);align-items:flex-start;padding-top:26px}.lp .in{grid-template-columns:1fr;grid-template-areas:"copy" "q"}.lp .stage{display:none}.lp .hl{font-size:clamp(46px,14.5vw,72px)}.lp .lead{font-size:16.5px;margin-top:14px}
+ .lp .path{padding:16px 18px;row-gap:2px;border-radius:26px}.lp .path .pd{margin-top:6px;font-size:14.5px}.lp .path .pc{display:none}.lp .path .pt{font-size:22px}
+ .lp .path{grid-template-columns:52px minmax(0,1fr) 22px}.lp .path .pi{width:52px;height:52px}.lp .path::after{content:"";position:static;z-index:auto;background:none;grid-column:3;grid-row:1/3;align-self:center;width:11px;height:11px;border-top:2.6px solid currentColor;border-right:2.6px solid currentColor;transform:rotate(45deg);opacity:.8}}
+@media(max-width:900px) and (max-height:700px){.lp .path .pd{display:none}}
+body[data-view=home] #foot{display:none}
+@media(hover:none){.iph{transform:rotate(-4deg)}}
+.iph .back{-webkit-mask-image:-webkit-radial-gradient(white,black);isolation:isolate}
+/* buy */
+.shopst{align-self:start;position:sticky;top:96px}
+.shopst .iph{--w:min(250px,58vw)}
+.swhead{display:flex;justify-content:space-between;align-items:baseline;margin-top:28px;font-size:14px;font-weight:700;color:var(--mut)}
+.swhead b{color:var(--ink);font-size:17px}
+.sw{margin-top:10px}
+.buy{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 16px;padding:20px;margin-top:22px}
+.buy .bq,.buy .bt{display:grid;gap:6px}.buy .bt{justify-items:end}
+.bl{font-size:13px;font-weight:700;color:var(--mut)}
+.total{font:800 40px/1 Montserrat,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.buy .btn{grid-column:1/-1}
+.qty{justify-self:start}
+.specs{margin-top:16px}
+@media(max-width:900px){.shopst{position:relative;top:0}.buy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.total{text-align:right}}
+.phone{transform-origin:top center}
+
+/* v6 */
+.lp .in{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-areas:"copy stage";align-items:center}
+.lp .hl{font-size:clamp(50px,min(6.6vw,11.5vh),104px)}
+.lp .iph{--w:min(270px,22vw,34vh)}
+.lp .pw{padding:10px 40px 44px}
+.lp .lpk{margin-top:clamp(20px,3.4vh,36px);margin-bottom:14px}
+.lp .paths{grid-template-columns:1fr;gap:12px;max-width:600px}
+.lp .path{min-height:0;padding:16px 20px;border-radius:26px;grid-template-columns:54px minmax(0,1fr) 22px;column-gap:16px;row-gap:1px;align-items:center;align-content:center}
+.lp .path .pi{grid-row:1/4;width:54px;height:54px;border-radius:17px;margin:0}.lp .path .pi svg{width:28px;height:28px}
+.lp .path .pk{align-self:end;font-size:13px}
+.lp .path .pt{font-size:clamp(20px,2vw,24px)}
+.lp .path .pd{grid-column:2;margin:0;font-size:14.5px}
+.lp .path .pc{display:none}
+.lp .path::after{content:"";position:static;z-index:auto;inset:auto;background:none;grid-column:3;grid-row:1/4;align-self:center;width:11px;height:11px;border-top:2.6px solid currentColor;border-right:2.6px solid currentColor;transform:rotate(45deg);opacity:.75;transition:transform .4s var(--spring)}
+@media(hover:hover){.lp .path:hover{transform:translateX(8px)}.lp .path:hover::after{transform:translateX(5px) rotate(45deg)}}
+@media(max-width:900px){.lp .in{grid-template-columns:1fr;grid-template-areas:"copy"}.lp .hl{font-size:clamp(44px,14.5vw,72px)}.lp .path{padding:14px 16px;grid-template-columns:50px minmax(0,1fr) 20px}.lp .path .pi{width:50px;height:50px}.lp .path .pd{display:none}.lp .paths{max-width:none}}
+@media(max-width:900px) and (min-height:800px){.lp .path .pd{display:block}}
+@media(max-width:900px) and (max-height:690px){.lp .lead{display:none}}
+.phead + .band{padding-top:clamp(16px,3vw,40px)}
+#bgfx::after{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+#bgfx i:nth-child(1){background:radial-gradient(closest-side,var(--glow1),rgba(22,80,230,.1) 55%,rgba(22,80,230,0))}
+#bgfx i:nth-child(2){background:radial-gradient(closest-side,var(--glow2),rgba(91,141,255,.05) 55%,rgba(91,141,255,0))}
+.lp{padding-top:clamp(14px,2.6vh,40px);padding-bottom:clamp(14px,2.6vh,40px)}
+.lp .hl{font-size:clamp(46px,min(6.4vw,10.5vh),104px)}
+.lp .lead{margin-top:clamp(10px,1.8vh,18px)}
+.lp .lpk{margin-top:clamp(14px,2.6vh,34px);margin-bottom:clamp(8px,1.4vh,14px)}
+.lp .paths{gap:clamp(8px,1.3vh,12px)}
+.lp .path{padding:clamp(10px,1.6vh,16px) 20px}
+@media(max-width:900px){.lp .hl{font-size:clamp(42px,min(14.5vw,8.6vh),72px)}.lp .path{padding:clamp(10px,1.5vh,14px) 16px}.lp .path .pd{display:none}}
+@media(max-width:900px) and (min-height:900px){.lp .path .pd{display:block}}
+@media(min-width:901px) and (max-height:720px){.lp .path .pd{display:none}}
 </style>
 </head>
 <body>
@@ -716,69 +784,27 @@ html.vt-run *{transition:none!important}
 </nav>
 
 <main class="view" id="home">
-<header class="hero band" id="top" data-tone="base">
+<header class="hero band lp" id="top" data-tone="base">
   <div class="in">
     <div class="hcopy">
-      <p class="eyebrow"><span class="logo"></span><span id="wordmark">Boomerang</span></p>
       <h1 class="hl">Lost it?<br><span>Get it back.</span></h1>
-      <p class="lead">A €4 QR sticker for your keys, phone, laptop or bottle. Whoever finds your object scans it and reaches you in seconds, without ever seeing your number.</p>
-      <div class="cta">
-        <a class="btn big shine halo" href="#buy" data-throw>Get my sticker · €4</a>
-        <a class="btn ghost big" href="#found">I found an object</a>
-      </div>
-      <div class="facts"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No battery</span><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No app for the finder</span><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No subscription</span></div>
+      <p class="lead">A €4 QR sticker for your keys, phone or laptop. Whoever finds your object scans it and reaches you, without ever seeing your number.</p>
+      <p class="lpk">What brings you here?</p>
+      <div class="paths" id="paths"><a class="path p-buy" href="#buy" data-path="buy"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span class="pk">€4 · 9 colours</span><span class="pt">Protect my things</span><span class="pd">Choose a colour, stick it on your keys or laptop, and you are covered for good.</span><span class="pc">Buy a sticker<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="path p-found" href="#found" data-path="found"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span><span class="pk">No app needed</span><span class="pt">I found an object</span><span class="pd">Scan the sticker or type its ID. We put you in touch with the owner.</span><span class="pc">Return it<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="path p-disc" href="#discover" data-path="discover"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span><span class="pk">2 minute tour</span><span class="pt">Discover Boomerang</span><span class="pd">How it works, how your privacy is kept, and why it beats a tracker.</span><span class="pc">Take the tour<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     </div>
-    <div class="stage" id="stage">
-      <div class="pw" id="pw" aria-hidden="true">
-        <div class="iph" id="iph">
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="pw" id="pw">
+        <div class="iph">
           <i class="sbtn p"></i><i class="sbtn v1"></i><i class="sbtn v2"></i><i class="sbtn v3"></i>
           <div class="back">
             <div class="cm"><span class="ln a"><i></i></span><span class="ln b"><i></i></span><span class="ln c"><i></i></span><span class="fl"></span><span class="mc"></span><span class="ldr"></span></div>
-            <div class="stk" id="heroStk"></div>
+            <div class="stk hstk"></div>
           </div>
         </div>
-        <div class="badge gl">€4</div>
-      </div>
-      <div class="picks gl" role="group" aria-label="Try the colours">
-        <div><span>Phone <b id="hpn1">Boomerang blue</b></span><div class="dots" id="hpw"></div></div>
-        <div><span>Sticker <b id="hpn2">White</b></span><div class="dots" id="hsw"></div></div>
       </div>
     </div>
   </div>
-  <a class="scrollcue" href="#paths" aria-label="Scroll down"><i></i>Scroll</a>
 </header>
-<div class="marq" aria-hidden="true"><div class="mq" id="mq"></div></div>
-<section class="band" id="paths" data-tone="alt">
-  <div class="in">
-    <h2>What brings you here?</h2>
-    <p class="lead">Three ways in. Pick yours.</p>
-    <div class="paths"><a class="path p-buy" href="#buy" data-path="buy"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span class="pk">€4 · 9 colours</span><span class="pt">Protect my things</span><span class="pd">Choose a colour, stick it on your keys or laptop, and you are covered for good.</span><span class="pc">Buy a sticker<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="path p-found" href="#found" data-path="found"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span><span class="pk">No app needed</span><span class="pt">I found an object</span><span class="pd">Scan the sticker or type its ID. We put you in touch with the owner.</span><span class="pc">Return it<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="path p-disc" href="#discover" data-path="discover"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span><span class="pk">2 minute tour</span><span class="pt">Discover Boomerang</span><span class="pd">How it works, how your privacy is kept, and why it beats a tracker.</span><span class="pc">Take the tour<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
-  </div>
-</section>
-<section class="band proof" data-tone="blue">
-  <div class="in">
-    <div>
-      <p class="big" id="big">40%</p>
-      <p class="lead" style="margin-top:8px">of “lost” wallets came back when the owner's email was visible, even with no money inside. Showing how to reach the owner changes everything.</p>
-    </div>
-    <div>
-      <div class="pr" id="pr"></div>
-      <p class="src">Share of objects that got back to their owner. Préfecture de Police (Paris, 2015), L'Essentiel (Nice, 2025), Cohn et al., Science, 2019. The studies measure different things, so this shows a trend.</p>
-    </div>
-  </div>
-</section>
-<section class="band" id="minihow" data-tone="base">
-  <div class="in">
-    <h2>Twenty seconds to understand it</h2>
-    <div class="mini3">
-      <div><span class="mn">1</span><h3>Stick it</h3><p>On anything you could lose. No battery, nothing to charge.</p></div>
-      <div><span class="mn">2</span><h3>Someone scans it</h3><p>The finder opens a web page. No app, no account.</p></div>
-      <div><span class="mn">3</span><h3>You get it back</h3><p>They message you, or see the contacts you chose once you declare it lost.</p></div>
-    </div>
-    <a class="more" href="#discover">See the full tour<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </div>
-</section>
-<section class="band final" data-tone="deep"><div class="in cta-band"><span class="logo"></span><h2>Never lose it for good</h2><p class="lead">One sticker, €4, and whoever finds your keys knows how to bring them back.</p><div class="cta"><a class="btn big shine halo" href="#buy" data-throw>Get my sticker · €4</a><a class="btn ghost big" href="#discover">Take the tour</a></div></div></section>
 </main>
 <main class="view" id="buy" hidden>
 <header class="band phead" data-tone="base">
@@ -790,22 +816,35 @@ html.vt-run *{transition:none!important}
 </header>
 <section class="band shop" id="stickers" data-tone="base">
   <div class="in">
-    <div class="pv" id="pv"><div class="stk" id="pvStk"></div></div>
+    <div class="stage shopst">
+      <div class="pw" aria-hidden="true">
+        <div class="iph ph2">
+          <i class="sbtn p"></i><i class="sbtn v1"></i><i class="sbtn v2"></i><i class="sbtn v3"></i>
+          <div class="back">
+            <div class="cm"><span class="ln a"><i></i></span><span class="ln b"><i></i></span><span class="ln c"><i></i></span><span class="fl"></span><span class="mc"></span><span class="ldr"></span></div>
+            <div class="stk hstk"></div>
+          </div>
+        </div>
+      </div>
+      <div class="picks gl" role="group" aria-label="Phone colour">
+        <div><span>Try it on your phone <b id="hpn1">Boomerang blue</b></span><div class="dots" id="hpw"></div></div>
+      </div>
+    </div>
     <div>
       <h2>Pick your colour</h2>
       <p class="lead">Nine colours, same design. The QR code always sits on white in a blue frame, so it scans on every colour.</p>
+      <div class="swhead"><span>Sticker colour</span><b id="cname">White</b></div>
       <div class="sw" id="sw" role="group" aria-label="Sticker colour"></div>
-      <p class="cname" id="cname">White</p>
+      <div class="buy">
+        <div class="bq"><span class="bl">Quantity</span><div class="qty"><button id="qm" aria-label="One less">−</button><output id="qv">1</output><button id="qp" aria-label="One more">+</button></div></div>
+        <div class="bt"><span class="bl">Total</span><span class="total" id="tot">€4</span></div>
+        <button class="btn big halo" id="order">Order now</button>
+        <p class="msg" id="omsg">€4 per sticker, delivery included in this mock-up. Pack prices are still being tested with our student survey.</p>
+      </div>
       <div class="specs">
         <div><b>About 3 × 4 cm</b><span>Small enough to stay discreet.</span></div>
         <div><b>Waterproof</b><span>And the ID can be typed by hand if it gets damaged.</span></div>
         <div><b>Contact on it</b><span>You always know how to declare a loss.</span></div>
-      </div>
-      <div class="buy">
-        <div class="qty"><button id="qm" aria-label="One less">−</button><output id="qv">1</output><button id="qp" aria-label="One more">+</button></div>
-        <span class="total" id="tot">€4</span>
-        <button class="btn big halo" id="order">Order now</button>
-        <p class="msg" id="omsg">€4 per sticker. Pack prices are still being tested with our student survey.</p>
       </div>
     </div>
   </div>
@@ -891,9 +930,10 @@ html.vt-run *{transition:none!important}
   <div class="in">
     <a class="crumb" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
     <h1>How Boomerang <span>works</span></h1>
-    <p class="lead">A sticker, a web page and one email. Here is everything, step by step.</p><nav class="toc" aria-label="On this page"><a href="#how">Steps</a><a href="#demo">Finder page</a><a href="#lost">Lost mode</a><a href="#why2">Why us</a><a href="#faq">FAQ</a></nav>
+    <p class="lead">A sticker, a web page and one email. Here is everything, step by step.</p><div class="toc"><a href="#how">Steps</a><a href="#demo">Finder page</a><a href="#lost">Lost mode</a><a href="#why2">Why us</a><a href="#faq">FAQ</a></div>
   </div>
 </header>
+<div class="marq" aria-hidden="true"><div class="mq" id="mq"></div></div>
 <section class="band" id="how" data-tone="base">
   <div class="in">
     <h2>Four steps, one object back</h2>
@@ -952,11 +992,11 @@ html.vt-run *{transition:none!important}
 <section class="band proof" data-tone="blue">
   <div class="in">
     <div>
-      <p class="big" id="big2">40%</p>
+      <p class="big" id="big">40%</p>
       <p class="lead" style="margin-top:8px">of “lost” wallets came back when the owner's email was visible, even with no money inside. Showing how to reach the owner changes everything.</p>
     </div>
     <div>
-      <div class="pr" id="pr2"></div>
+      <div class="pr" id="pr"></div>
       <p class="src">Share of objects that got back to their owner. Préfecture de Police (Paris, 2015), L'Essentiel (Nice, 2025), Cohn et al., Science, 2019. The studies measure different things, so this shows a trend.</p>
     </div>
   </div>
@@ -1303,14 +1343,14 @@ const render=()=>{
 };
 
 /* phones scale to the space they have */
-const fitPhones=()=>$$('.phone').forEach(p=>{const w=p.parentElement.clientWidth;if(w>0)p.style.zoom=Math.min(1,w/362).toFixed(3)});
+const fitPhones=()=>$$('.phone').forEach(p=>{const w=p.parentElement.clientWidth;if(w<=0)return;const z=Math.min(1,w/362);p.style.transform=z<1?`scale(${z.toFixed(4)})`:'';p.style.marginBottom=z<1?(-752*(1-z)).toFixed(1)+'px':'';p.style.marginInline=z<1?(-362*(1-z)/2).toFixed(1)+'px':''});
 addEventListener('resize',()=>{fitPhones();tones()});
 
 /* pages: home, buy, found, discover, account */
 const VIEWS=['home','buy','found','discover','account'];
 let view='',lastPt=null;
 const pageOf=h=>{const id=(h||'').slice(1);if(!id||id==='top')return['home',null];if(VIEWS.includes(id))return[id,null];const el=document.getElementById(id),v=el&&el.closest('.view');return v?[v.id,el]:['home',null]};
-const swap=(v,el)=>{const changed=v!==view;VIEWS.forEach(x=>document.getElementById(x).hidden=x!==v);view=v;
+const swap=(v,el)=>{const changed=v!==view;document.body.dataset.view=v;VIEWS.forEach(x=>document.getElementById(x).hidden=x!==v);view=v;
  if(changed){scrollTo(0,0);fitPhones();const m=$('#'+v);m.classList.remove('vin');void m.offsetWidth;if(anim())m.classList.add('vin')}
  if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:!changed&&anim()?'smooth':'auto'}));
  tabSync();tone='';tones()};
@@ -1361,14 +1401,12 @@ let ci=0,q=1,phi=0;
 const PH=[['Boomerang blue','#2f5de8','#8197e3'],['Midnight','#23283a','#4c5368'],['Silver','#e9ebee','#c7cbd1'],['Natural titanium','#c9c3b8','#a8a197'],['Sky','#b7cde9','#9fb5d2'],['Pink','#f1cdd5','#dcb3bc'],['Sage','#c3d1bb','#a7b69f'],['Orange','#f28a3f','#e0a074']];
 $('#sw').innerHTML=C.map((c,i)=>`<button aria-label="${c.n}" aria-pressed="${!i}" style="background:${c.clear?'repeating-linear-gradient(45deg,#c9b5e8 0 6px,#e9e0f7 6px 12px)':c.b}" data-i="${i}"></button>`).join('');
 $('#hpw').innerHTML=PH.map((c,i)=>`<button aria-label="${c[0]} phone" aria-pressed="${!i}" data-i="${i}" style="background:radial-gradient(circle at 35% 30%,color-mix(in srgb,${c[1]} 70%,#fff),${c[1]} 60%,color-mix(in srgb,${c[1]} 80%,#000))"></button>`).join('');
-$('#hsw').innerHTML=C.map((c,i)=>`<button aria-label="${c.n} sticker" aria-pressed="${!i}" data-i="${i}" style="background:${c.clear?'repeating-linear-gradient(45deg,#c9b5e8 0 4px,#e9e0f7 4px 8px)':c.b}"></button>`).join('');
-const pop=el=>{if(anim())el.animate([{transform:'translateX(-50%) rotate(3deg) scale(1)'},{transform:'translateX(-50%) rotate(-4deg) scale(1.08)'},{transform:'translateX(-50%) rotate(3deg) scale(1)'}],{duration:520,easing:SPRING})};
-const pick=(i,from)=>{ci=i;const p=$('#pvStk');fill(p,C[i]);p.classList.remove('peel');void p.offsetWidth;if(anim())p.classList.add('peel');$('#pv').style.setProperty('--g',C[i].g);$('#cname').textContent=C[i].clear?'Clear (shown on a purple case)':C[i].n;
- $$('#sw button,#hsw button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));fill($('#heroStk'),C[i]);if(from)pop($('#heroStk'));$('#hpn2').textContent=C[i].n};
-const setPhone=i=>{phi=i;const c=PH[i],f=$('#iph');f.style.setProperty('--c',c[1]);f.style.setProperty('--f',c[2]);$$('#hpw button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===i));$('#hpn1').textContent=c[0];
- if(anim())f.animate([{filter:'brightness(1)'},{filter:'brightness(1.35)'},{filter:'brightness(1)'}],{duration:600})};
+const pick=i=>{ci=i;$('#cname').textContent=C[i].clear?'Clear (shown on a purple case)':C[i].n;
+ $$('#sw button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+ $$('.hstk').forEach(k=>{fill(k,C[i]);if(anim()&&k.offsetParent&&view)k.animate([{transform:'translateX(-50%) rotate(3deg) scale(1)'},{transform:'translateX(-50%) rotate(-5deg) scale(1.1)'},{transform:'translateX(-50%) rotate(3deg) scale(1)'}],{duration:560,easing:SPRING})})};
+const setPhone=i=>{phi=i;const c=PH[i];$$('.iph').forEach(f=>{f.style.setProperty('--c',c[1]);f.style.setProperty('--f',c[2]);if(anim()&&f.offsetParent)f.animate([{filter:'brightness(1)'},{filter:'brightness(1.3)'},{filter:'brightness(1)'}],{duration:600})});
+ $$('#hpw button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===i));$('#hpn1').textContent=c[0]};
 $('#hpw').onclick=e=>{const b=e.target.closest('button');if(b)setPhone(+b.dataset.i)};
-$('#hsw').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i,1)};
 $('#sw').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
 pick(0);setPhone(0);
 const upd=()=>{$('#qv').textContent=q;const t=$('#tot');t.textContent='€'+q*4;if(anim())t.animate([{transform:'scale(1.25)',color:'var(--acc)'},{transform:'none'}],{duration:420,easing:SPRING})};
@@ -1388,7 +1426,7 @@ const wh=W.map(w=>`<div><h3>${sv(w[0],2)}${w[1]}</h3><p>${w[2]}</p></div>`).join
 
 /* proof bars */
 const PR=[['Paris lost property office',23,'23%','lo'],['Nice lost property office',27.5,'25–30%','lo'],['Wallet with the owner\'s email, no cash',40,'40%',''],['Same wallet with $13.45 inside',51,'51%','']];
-const prh=PR.map(r=>`<div class="${r[3]}"><div class="tp"><span>${r[0]}</span><em>${r[2]}</em></div><div class="tr"><i style="width:${r[1]/51*100}%"></i></div></div>`).join('');$('#pr').innerHTML=prh;$('#pr2').innerHTML=prh;
+const prh=PR.map(r=>`<div class="${r[3]}"><div class="tp"><span>${r[0]}</span><em>${r[2]}</em></div><div class="tr"><i style="width:${r[1]/51*100}%"></i></div></div>`).join('');$('#pr').innerHTML=prh;
 
 /* faq */
 const Q=[
@@ -1427,12 +1465,10 @@ const play=()=>{timers.forEach(clearTimeout);const i=S.sel,s=S.st[i];setMode(i,'
 /* launch: the boomerang leaves the frame and comes back */
 let itv=[];
 const wm=$('#splash .wm2');wm.innerHTML=[...wm.textContent].map(c=>`<span>${c}</span>`).join('');
-const hw=$('#wordmark');hw.innerHTML=[...hw.textContent].map(c=>`<span class="ch">${c}</span>`).join('');
-const heroIn=()=>{if(!anim())return;
- $$('#wordmark .ch').forEach((c,i)=>c.animate([{transform:'translateY(70%) rotate(10deg)',opacity:0},{transform:'none',opacity:1}],{duration:900,delay:i*45,easing:EASE,fill:'backwards'}));
- $$('.hero .hl,.hero .lead,.hero .cta,.hero .facts').forEach((el,i)=>el.animate([{transform:'translateY(26px)',opacity:0},{transform:'none',opacity:1}],{duration:900,delay:250+i*110,easing:EASE,fill:'backwards'}));
- $('#pw').animate([{transform:'translateY(80px) rotate(8deg) scale(.9)',opacity:0},{transform:'none',opacity:1}],{duration:1300,delay:150,easing:SPRING,fill:'backwards'});
- $('.picks').animate([{transform:'translateY(30px)',opacity:0},{transform:'none',opacity:1}],{duration:900,delay:600,easing:EASE,fill:'backwards'})};
+const heroIn=()=>{if(!anim()||view!=='home')return;
+ $$('.lp .hl,.lp .lead,.lp .lpk').forEach((el,i)=>el.animate([{transform:'translateY(30px)',opacity:0},{transform:'none',opacity:1}],{duration:900,delay:i*110,easing:EASE,fill:'backwards'}));
+ $$('.lp .path').forEach((el,i)=>el.animate([{transform:'translateY(50px) scale(.94)',opacity:0},{transform:'none',opacity:1}],{duration:900,delay:380+i*130,easing:SPRING,fill:'backwards'}));
+ $('#pw').animate([{transform:'translateY(80px) rotate(8deg) scale(.9)',opacity:0},{transform:'none',opacity:1}],{duration:1300,delay:150,easing:SPRING,fill:'backwards'})};
 const intro=()=>{itv.forEach(clearTimeout);const sp=$('#splash');sp.getAnimations({subtree:true}).forEach(a=>a.cancel());sp.classList.remove('out');sp.hidden=false;R0.classList.add('lockd');
  let ended=false;
  const end=()=>{if(ended)return;ended=true;itv.forEach(clearTimeout);sp.classList.add('out');R0.classList.remove('lockd');heroIn();itv=[setTimeout(()=>{sp.hidden=true;sp.classList.remove('out')},950)]};
@@ -1477,7 +1513,7 @@ $('#dev').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!
  render()});
 
 /* hero phone follows the pointer */
-const iph=$('#iph');let tx=0,ty=0,cx=0,cy=0,hov=false;
+const iphs=$$('.iph');let tx=0,ty=0,cx=0,cy=0,hov=false;
 $('#stage').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=$('#stage').getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;hov=true});
 $('#stage').addEventListener('pointerleave',()=>{hov=false;tx=ty=0});
 
@@ -1488,17 +1524,17 @@ const loop=t=>{const dt=Math.min(50,t-lastT);lastT=t;const y=scrollY,dy=y-lastY;
  const H=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${H>0?Math.min(1,y/H):0})`;
  if(anim()){
   blobs[0].style.transform=`translate3d(0,${(-y*.08).toFixed(1)}px,0)`;blobs[1].style.transform=`translate3d(0,${(-y*.18).toFixed(1)}px,0)`;
+  if(view==='buy'&&iphs[1]){iphs[1].style.setProperty('--ry',(-10+Math.sin(t/1900)*7).toFixed(2)+'deg');iphs[1].style.setProperty('--lx',(25+Math.sin(t/1900)*30).toFixed(1)+'%')}
   if(view==='home'||view==='discover'){
    if(view==='home'&&y<innerHeight*1.2){const f=Math.sin(t/1600)*8;cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
-    pw.style.transform=`translate3d(0,${(f+y*.12).toFixed(1)}px,0) rotate(${(y*.012).toFixed(2)}deg)`;
-    iph.style.setProperty('--ry',(-12+cx*26+Math.sin(t/2300)*3).toFixed(2)+'deg');iph.style.setProperty('--rx',(6-cy*18).toFixed(2)+'deg');
-    iph.style.setProperty('--lx',(25+cx*70).toFixed(1)+'%');iph.style.setProperty('--ly',(cy*60).toFixed(1)+'%')}
-   if(view==='home'){const half=mq.scrollWidth/2;mx-=(0.5+Math.min(14,Math.abs(vel)*.35))*(dt/16)*(vel<-0.5?-1:1);if(half){if(mx<-half)mx+=half;if(mx>0)mx-=half}mq.style.transform=`translate3d(${mx.toFixed(1)}px,0,0) skewX(${Math.max(-8,Math.min(8,-vel*.25)).toFixed(2)}deg)`}
+    pw.style.transform=`translate3d(0,${f.toFixed(1)}px,0)`;
+    iphs[0].style.setProperty('--ry',(-12+cx*26+Math.sin(t/2300)*3).toFixed(2)+'deg');iphs[0].style.setProperty('--rx',(6-cy*18).toFixed(2)+'deg');
+    iphs[0].style.setProperty('--lx',(25+cx*70).toFixed(1)+'%');iphs[0].style.setProperty('--ly',(cy*60).toFixed(1)+'%')}
+   if(view==='discover'){const half=mq.scrollWidth/2;mx-=(0.5+Math.min(14,Math.abs(vel)*.35))*(dt/16)*(vel<-0.5?-1:1);if(half){if(mx<-half)mx+=half;if(mx>0)mx-=half}mq.style.transform=`translate3d(${mx.toFixed(1)}px,0,0) skewX(${Math.max(-8,Math.min(8,-vel*.25)).toFixed(2)}deg)`}
    const r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.62-r.top)/r.height));tl.style.setProperty('--p',p.toFixed(3));
    tl.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('lit',p>=(innerWidth>900?i/4+.02:i/3.6+.02)));
   }
  }else tl.style.setProperty('--p',1);
- if(Math.abs(y-tabY)>40){tabsEl.classList.toggle('hide',y>tabY&&y>300&&$('#dev').hidden);tabY=y}
  requestAnimationFrame(loop)};
 let sq=0;addEventListener('scroll',()=>{if(!sq)sq=requestAnimationFrame(()=>{sq=0;tabSync();tones()})},{passive:true});
 
@@ -1512,7 +1548,8 @@ const mailRun=()=>{mailT.forEach(clearTimeout);const ty=$('#typ'),txt='LOST 7KQ2
 /* reveal on scroll */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const count=el=>{const end=parseInt(el.textContent),t0=performance.now(),step=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(end*(1-(1-p)**3))+'%';if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
-const splitH=h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="wd"><span style="transition-delay:${i*60}ms">${esc(w)}</span></span>`).join(' ');h.classList.add('split')};
+const splitH=h=>{let i=0;const w=(t,hi)=>t.trim().split(/\s+/).filter(Boolean).map(x=>`<span class="wd${hi?' hi':''}"><span style="transition-delay:${(i++)*60}ms">${esc(x)}</span></span>`).join(' ');
+ h.innerHTML=[...h.childNodes].map(n=>n.nodeType===3?w(n.textContent):n.tagName==='BR'?'<br>':w(n.textContent,1)).join(' ');h.classList.add('split')};
 if(!calm&&'IntersectionObserver' in window){
  document.body.classList.add('anim');
  $$('.view:not(#account) h2,.phead h1').forEach(h=>{if(!h.closest('.found'))splitH(h)});
@@ -1523,7 +1560,7 @@ if(!calm&&'IntersectionObserver' in window){
   const k=per.get(el.parentNode)||0;per.set(el.parentNode,k+1);el.classList.add('rv');el.style.transitionDelay=Math.min(k,7)*80+'ms';io.observe(el)});
  const mo=new IntersectionObserver(es=>es.forEach(e=>{mailOn=e.isIntersecting;if(mailOn)mailRun();else mailT.forEach(clearTimeout)}),{threshold:.3});mo.observe($('#lost'));
  render();show();intro();
-}else{document.body.classList.add('noanim');$('#typ').textContent='LOST 7KQ2-91XA';$$('#flow>div')[1]?.classList.add('on2');render();show()}
+}else{$('#splash').hidden=true;document.body.classList.add('noanim');$('#typ').textContent='LOST 7KQ2-91XA';$$('#flow>div')[1]?.classList.add('on2');render();show()}
 requestAnimationFrame(loop);
 addEventListener('load',fitPhones);
 }
