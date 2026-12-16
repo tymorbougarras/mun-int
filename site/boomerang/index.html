@@ -957,7 +957,7 @@ body[data-view=home] #foot{display:none}
     </div>
     <div class="dc">
       <div class="panel">
-        <label class="f">Object name<input type="text" id="objName" value="Alex's keys" maxlength="28"></label>
+        <label class="f">Object name<input type="text" id="objName" value="Pierre's keys" maxlength="28"></label>
         <p class="ph5">Contacts shown in lost mode</p>
         <div id="chips"></div>
       </div>
@@ -979,7 +979,7 @@ body[data-view=home] #foot{display:none}
     <div class="mailw">
       <div class="env" aria-label="Example email">
         <div class="eh"><span>New message</span><button aria-label="Send" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
-        <div class="r"><span>From</span>alex@example.com</div>
+        <div class="r"><span>From</span>pierre@example.com</div>
         <div class="r"><span>To</span>contact@example.com</div>
         <div class="r"><span>Subject</span><span class="typ" id="typ">LOST 7KQ2-91XA</span></div>
         <div class="bd">Nothing else to write. Send “FOUND 7KQ2-91XA” when you have it back.</div>
@@ -1069,6 +1069,7 @@ body[data-view=home] #foot{display:none}
   <div class="dh"><h3>&lt;/&gt; Dev cheat panel</h3><button class="dx" data-d="close" aria-label="Close">×</button></div>
   <p>Controls the mock-up. Nothing is really sent. Type “boom” to open or close.</p>
   <button class="w" data-d="play">Play the full lost-and-found scenario</button>
+  <button class="w" data-d="slides" style="margin-top:8px">Open the slides</button>
   <h4>Go to</h4>
   <div class="dg t3"><button data-d="site">Home</button><button data-d="buy">Buy</button><button data-d="found">Found</button><button data-d="discover">Discover</button><button data-d="account">Account</button><button data-d="phone">Finder page</button></div>
   <h4>Session</h4>
@@ -1165,14 +1166,14 @@ const mqHalf=`<span>${MQ.map(t=>`${t}<svg viewBox="0 0 331 296" aria-hidden="tru
 $('#mq').innerHTML=mqHalf+mqHalf;
 
 /* state */
-const U={name:'Alex',email:'alex@example.com'};
+const U={name:'Pierre',email:'pierre@example.com'};
 const K=[['call','Call or text'],['email','Email'],['insta','Instagram'],['linkedin','LinkedIn']];
 const L={private:'PRIVATE',pending:'CONFIRMING',lost:'LOST'};
 const now=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 let n=0;
 const init=()=>({logged:true,login:'',sel:0,adding:null,decl:-1,edit:-1,pv:'',pc:'',ban:null,
- st:[{id:'7KQ2-91XA',name:"Alex's keys",ci:0,mode:'private',on:{call:true,email:true,insta:true,linkedin:true},scans:3,watch:0},
+ st:[{id:'7KQ2-91XA',name:"Pierre's keys",ci:0,mode:'private',on:{call:true,email:true,insta:true,linkedin:true},scans:3,watch:0},
   {id:'M4TZ-28LC',name:'Laptop',ci:7,mode:'private',on:{call:false,email:true,insta:false,linkedin:true},scans:0,watch:0},
   {id:'R9WD-55HE',name:'Water bottle',ci:3,mode:'lost',lostAt:'yesterday',on:{call:false,email:false,insta:true,linkedin:false},scans:1,watch:0}],
  msgs:[{n:++n,sid:'R9WD-55HE',text:'Hi! I think I saw your bottle in room B204. It is on the window sill.',t:'Yesterday',un:true}],
@@ -1187,7 +1188,7 @@ const newId=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=k=>Array.from({len
 
 /* finder page inside the phone */
 const objIco=n=>/key/i.test(n)?'key':/laptop|computer|mac/i.test(n)?'laptop':/bottle|flask/i.test(n)?'bottle':/bag|backpack|wallet/i.test(n)?'bag':'tag';
-const SUB={call:'+33 6 •• •• •• 12',email:'alex@example.com',insta:'@alex.example',linkedin:'Alex Example'};
+const SUB={call:'+33 6 •• •• •• 12',email:'pierre@example.com',insta:'@pierre.example',linkedin:'Pierre Example'};
 const ICK={call:['phone','linear-gradient(180deg,#4a7bff,#1650e6)'],email:['mail','linear-gradient(180deg,#6f9bff,#3b6fe8)'],insta:['at','linear-gradient(180deg,#2a3656,#0a0f1e)'],linkedin:['work','linear-gradient(180deg,#2347b8,#0b2a8f)']};
 const QUICK=['I left it at the front desk','Where can we meet?','I am on campus until 6 pm'];
 const sbarH=`<div class="sbar"><span>9:41</span><span class="isl"></span><span class="ics"><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .7 3.5L2 4.9a8.6 8.6 0 0 1 6-2.4zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.3-1.4A6.8 6.8 0 0 0 8 4.3a6.8 6.8 0 0 0-4.7 1.8l1.3 1.4C5.5 6.7 6.7 6.2 8 6.2zM8 8.6l-2 2L8 12.5l2-1.9z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="rgba(255,255,255,.5)"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/><rect x="24.5" y="4" width="2" height="4" rx="1" fill="rgba(255,255,255,.5)"/></svg></span></div>`;
@@ -1212,7 +1213,7 @@ const phone=el=>{
  }
  p+=`<p class="fine">Sticker ${s.id} · Boomerang never asks for a payment or a password.</p>`;
  let o='';
- if(S.pv==='msg')o+=`<button class="dim" data-p="close" aria-label="Close"></button><div class="sheet gl"><i class="grab"></i><h5>Message ${U.name}</h5><p>Relayed by Boomerang. ${U.name} will not see your number.</p><textarea class="gin" rows="3" placeholder="Hi, I found your ${esc(s.name.trim().toLowerCase()||'object')}…" aria-label="Your message"></textarea><div class="qr2">${QUICK.map(q=>`<button class="gl" data-p="q">${q}</button>`).join('')}</div><button class="gl tint wide" data-p="send" style="margin:0">${sv('send',2.2)}Send</button></div>`;
+ if(S.pv==='msg')o+=`<button class="dim" data-p="close" aria-label="Close"></button><div class="sheet gl"><i class="grab"></i><h5>Message ${U.name}</h5><p>Relayed by Boomerang. ${U.name} will not see your number.</p><textarea class="gin" rows="3" placeholder="Hi, I found your ${objIco(s.name)==='tag'?'object':objIco(s.name)==='key'?'keys':objIco(s.name)}…" aria-label="Your message"></textarea><div class="qr2">${QUICK.map(q=>`<button class="gl" data-p="q">${q}</button>`).join('')}</div><button class="gl tint wide" data-p="send" style="margin:0">${sv('send',2.2)}Send</button></div>`;
  if(S.pc)o+=`<button class="dim" data-p="close" aria-label="Close"></button><div class="alrt gl"><b>Open ${esc(S.pc)}?</b><p>This opens ${esc(S.pc)} to reach ${U.name}. Not connected in this mock-up.</p><div class="ab"><button class="gl" data-p="close">Cancel</button><button class="gl tint" data-p="open">Open</button></div></div>`;
  if(S.ban)o+=`<div class="ban gl"><span class="ti">${logo('#fff')}</span><div><b>Boomerang</b><small>now</small><br>${esc(S.ban.x)}</div></div>`;
  const sig=s.id+lost;
@@ -1493,6 +1494,7 @@ const motion=on=>{document.body.classList.toggle('anim',on);document.body.classL
 $('#dev').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=b.dataset.d,i=S.sel;
  if(innerWidth<=900&&['site','account','phone','login','logout','buy','found','discover'].includes(d))devT(false);
  if(d==='play')return play();
+ if(d==='slides'){devT(false);location.href='slides/index.html';return}
  if(d==='site')go('#top');else if(d==='buy'||d==='found'||d==='discover')go('#'+d);else if(d==='account')go('#account');
  else if(d==='phone'){if(view==='account')$('#acctPhone').scrollIntoView({block:'center'});else go('#demo')}
  else if(d==='login'){S.logged=true;go('#account')}else if(d==='logout'){S.logged=false;S.login='';go('#account')}
