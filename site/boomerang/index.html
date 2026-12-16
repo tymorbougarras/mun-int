@@ -16,7 +16,7 @@
 /* theme before first paint: saved choice, else the viewer's, else dark (the brand) */
 (function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('boomTheme')}catch(e){}
  if(t!=='light'&&t!=='dark')t=r.getAttribute('data-theme')==='light'?'light':'dark';r.setAttribute('data-theme',t);
- if(navigator.userAgentData)r.classList.add('refr')})();
+ if(navigator.userAgentData&&matchMedia('(hover:hover) and (pointer:fine)').matches)r.classList.add('refr')})();
 </script>
 <style>
 :root{color-scheme:dark;
@@ -748,7 +748,7 @@ body[data-view=home] #foot{display:none}
 #scan .lgt{position:absolute;left:-2400px;top:-2400px;width:4800px;height:4800px;pointer-events:none;mix-blend-mode:soft-light;
  background:radial-gradient(900px 760px at 46% 44%,rgba(255,236,200,.75),rgba(255,236,200,0) 70%),linear-gradient(118deg,rgba(255,244,220,.25) 30%,rgba(0,0,0,.55) 72%)}
 /* props */
-#scan .pr{position:absolute}
+#scan .scp{position:absolute}
 #scan .lap{left:-820px;top:-960px;width:640px;height:470px;border-radius:30px;transform:rotate(7deg);background:linear-gradient(140deg,#e3e6ea,#b9bec6 55%,#a4a9b2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5),inset 0 -6px 10px rgba(0,0,0,.12),0 26px 40px -6px rgba(0,0,0,.5),0 6px 10px rgba(0,0,0,.3)}
 #scan .lap i{position:absolute;right:120px;bottom:150px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2f4f6,#c9cdd3 70%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 #scan .cup{left:190px;top:-690px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fbfaf6 0 55%,#e6e2d9 70%,#d2cdc2);box-shadow:0 22px 34px -4px rgba(0,0,0,.5),0 5px 8px rgba(0,0,0,.28),inset 0 0 0 2px rgba(255,255,255,.6)}
@@ -877,6 +877,12 @@ body[data-view=home] #foot{display:none}
  #rc .rct{grid-column:1/-1;font-size:14px}#rc .rcw{justify-self:start;align-self:center}}
 @media(min-width:1100px){body.dev-on .view,body.dev-on #foot{margin-right:404px}}
 .dev-on #rc{display:none}
+/* ===== fluidity: idle motion stays on the compositor, glass is lighter on touch screens ===== */
+.anim .lp .pw{animation:pwF 9s ease-in-out infinite}
+@keyframes pwF{0%,100%{transform:translate3d(0,-7px,0)}50%{transform:translate3d(0,8px,0)}}
+@media(hover:hover) and (pointer:fine){.anim .iph.ph2{animation:ph2 13s ease-in-out infinite}}
+@keyframes ph2{0%,100%{transform:perspective(1400px) rotateX(6deg) rotateY(-17deg) rotateZ(-3deg)}50%{transform:perspective(1400px) rotateX(6deg) rotateY(-3deg) rotateZ(-3deg)}}
+@media(hover:none){.scr .gl:not(.sheet){-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -1185,11 +1191,11 @@ body[data-view=home] #foot{display:none}
     <video id="scanVid" playsinline muted hidden></video>
     <div class="cam"><div class="world" id="scanWorld">
       <div class="desk"></div>
-      <div class="pr lap"><i></i></div>
-      <div class="pr cup"><b></b><i></i></div>
-      <div class="pr nb"><i></i><b></b></div>
-      <div class="pr pen"></div>
-      <div class="pr idc"><i></i><b></b><span></span><span></span><span></span></div>
+      <div class="scp lap"><i></i></div>
+      <div class="scp cup"><b></b><i></i></div>
+      <div class="scp nb"><i></i><b></b></div>
+      <div class="scp pen"></div>
+      <div class="scp idc"><i></i><b></b><span></span><span></span><span></span></div>
       <div class="iph scph" id="scanPh">
         <i class="sbtn p"></i><i class="sbtn v1"></i><i class="sbtn v2"></i><i class="sbtn v3"></i>
         <div class="back">
@@ -1763,30 +1769,28 @@ $('#dev').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!
  render()});
 
 /* hero phone follows the pointer */
-const iphs=$$('.iph');let tx=0,ty=0,cx=0,cy=0,hov=false;
-$('#stage').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=$('#stage').getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;hov=true});
-$('#stage').addEventListener('pointerleave',()=>{hov=false;tx=ty=0});
+/* hero phone follows the mouse (desktop only): work happens only while the pointer moves */
+const iphs=$$('.iph');let hq=0;
+$('#stage').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!anim()||hq)return;hq=requestAnimationFrame(()=>{hq=0;const r=$('#stage').getBoundingClientRect(),tx=(e.clientX-r.left)/r.width-.5,ty=(e.clientY-r.top)/r.height-.5,p=iphs[0].style;
+ p.setProperty('--ry',(-12+tx*26).toFixed(1)+'deg');p.setProperty('--rx',(6-ty*18).toFixed(1)+'deg');p.setProperty('--lx',(25+tx*70).toFixed(0)+'%');p.setProperty('--ly',(ty*60).toFixed(0)+'%')})});
+$('#stage').addEventListener('pointerleave',()=>{const p=iphs[0].style;['--ry','--rx','--lx','--ly'].forEach(k=>p.removeProperty(k))});
 
-/* scroll-driven effects in one loop */
-const prog=$('#prog'),pw=$('#pw'),mq=$('#mq'),tl=$('#steps'),tabsEl=$('#tabs'),blobs=$$('#bgfx i');
-let lastY=scrollY,vel=0,mx=0,lastT=performance.now(),tabY=scrollY;
-const loop=t=>{const dt=Math.min(50,t-lastT);lastT=t;const y=scrollY,dy=y-lastY;lastY=y;vel+= (dy-vel)*.2;
- const H=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${H>0?Math.min(1,y/H):0})`;
- if(anim()){
-  blobs[0].style.transform=`translate3d(0,${(-y*.08).toFixed(1)}px,0)`;blobs[1].style.transform=`translate3d(0,${(-y*.18).toFixed(1)}px,0)`;
-  if(view==='buy'&&iphs[1]){iphs[1].style.setProperty('--ry',(-10+Math.sin(t/1900)*7).toFixed(2)+'deg');iphs[1].style.setProperty('--lx',(25+Math.sin(t/1900)*30).toFixed(1)+'%')}
-  if(view==='home'||view==='discover'){
-   if(view==='home'&&y<innerHeight*1.2){const f=Math.sin(t/1600)*8;cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
-    pw.style.transform=`translate3d(0,${f.toFixed(1)}px,0)`;
-    iphs[0].style.setProperty('--ry',(-12+cx*26+Math.sin(t/2300)*3).toFixed(2)+'deg');iphs[0].style.setProperty('--rx',(6-cy*18).toFixed(2)+'deg');
-    iphs[0].style.setProperty('--lx',(25+cx*70).toFixed(1)+'%');iphs[0].style.setProperty('--ly',(cy*60).toFixed(1)+'%')}
-   if(view==='discover'){const half=mq.scrollWidth/2;mx-=(0.5+Math.min(14,Math.abs(vel)*.35))*(dt/16)*(vel<-0.5?-1:1);if(half){if(mx<-half)mx+=half;if(mx>0)mx-=half}mq.style.transform=`translate3d(${mx.toFixed(1)}px,0,0) skewX(${Math.max(-8,Math.min(8,-vel*.25)).toFixed(2)}deg)`}
-   const r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.62-r.top)/r.height));tl.style.setProperty('--p',p.toFixed(3));
-   tl.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('lit',p>=(innerWidth>900?i/4+.02:i/3.6+.02)));
-  }
- }else tl.style.setProperty('--p',1);
- requestAnimationFrame(loop)};
-let sq=0;addEventListener('scroll',()=>{if(!sq)sq=requestAnimationFrame(()=>{sq=0;tabSync();tones()})},{passive:true});
+/* scroll-driven effects: computed on scroll only, never while the page is still */
+const prog=$('#prog'),mq=$('#mq'),tl=$('#steps'),tabsEl=$('#tabs'),blobs=$$('#bgfx i'),tlSteps=[...tl.querySelectorAll('.step')];
+let lastY=scrollY,vel=0,mx=0,lastT=0,mqOn=false,mqRaf=0,lastP=-1;
+const scrollFx=()=>{const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${H>0?Math.min(1,y/H):0})`;
+ if(!anim()){if(lastP!==1){lastP=1;tl.style.setProperty('--p',1)}return}
+ blobs[0].style.transform=`translate3d(0,${(-y*.08).toFixed(1)}px,0)`;blobs[1].style.transform=`translate3d(0,${(-y*.18).toFixed(1)}px,0)`;
+ if(view==='discover'){const r=tl.getBoundingClientRect();if(r.height){const p=+Math.max(0,Math.min(1,(innerHeight*.62-r.top)/r.height)).toFixed(2);
+  if(p!==lastP){lastP=p;tl.style.setProperty('--p',p);tlSteps.forEach((s,i)=>s.classList.toggle('lit',p>=(innerWidth>900?i/4+.02:i/3.6+.02)))}}}};
+/* the marquee is the only thing that moves on its own: it runs only while it is on screen */
+const mqLoop=t=>{mqRaf=0;if(!mqOn||!anim()||view!=='discover'||document.hidden)return;const dt=lastT?Math.min(50,t-lastT):16;lastT=t;const y=scrollY,dy=y-lastY;lastY=y;vel+=(dy-vel)*.2;
+ const half=mq.scrollWidth/2;mx-=(0.5+Math.min(14,Math.abs(vel)*.35))*(dt/16)*(vel<-0.5?-1:1);if(half){if(mx<-half)mx+=half;if(mx>0)mx-=half}
+ mq.style.transform=`translate3d(${mx.toFixed(1)}px,0,0) skewX(${Math.max(-8,Math.min(8,-vel*.25)).toFixed(2)}deg)`;mqRaf=requestAnimationFrame(mqLoop)};
+const mqKick=()=>{if(!mqRaf&&mqOn){lastT=0;lastY=scrollY;mqRaf=requestAnimationFrame(mqLoop)}};
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{mqOn=es[0].isIntersecting;mqKick()}).observe(mq.parentElement);
+document.addEventListener('visibilitychange',mqKick);
+let sq=0;addEventListener('scroll',()=>{if(!sq)sq=requestAnimationFrame(()=>{sq=0;tabSync();tones();scrollFx();mqKick()})},{passive:true});
 
 /* email typing, steps light up one after the other */
 let mailOn=false,mailT=[];
@@ -1811,7 +1815,7 @@ if(!calm&&'IntersectionObserver' in window){
  const mo=new IntersectionObserver(es=>es.forEach(e=>{mailOn=e.isIntersecting;if(mailOn)mailRun();else mailT.forEach(clearTimeout)}),{threshold:.3});mo.observe($('#lost'));
  render();show();intro();
 }else{$('#splash').hidden=true;document.body.classList.add('noanim');$('#typ').textContent='LOST 7KQ2-91XA';$$('#flow>div')[1]?.classList.add('on2');render();show()}
-requestAnimationFrame(loop);
+scrollFx();
 addEventListener('load',fitPhones);
 }
 </script>
